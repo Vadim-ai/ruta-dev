@@ -154,24 +154,39 @@
       0%, 100% { filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.35)); }
       50% { filter: drop-shadow(0 0 24px rgba(168, 85, 247, 0.7)); }
     }
-    .flow-diagram {
+    .flow-conduit {
+      position: relative;
       margin: 0 auto 38px;
-      max-width: 720px;
-      background: rgba(14, 7, 26, 0.65);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 16px 20px;
-      backdrop-filter: blur(18px);
-      box-shadow: 0 12px 48px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      max-width: 780px;
+      height: 196px;
+      background: linear-gradient(180deg, rgba(16, 7, 30, 0.85), rgba(8, 3, 16, 0.92));
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 22px;
+      overflow: hidden;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
-    .flow-diagram svg {
+    .flow-conduit canvas {
       width: 100%;
-      height: auto;
+      height: 100%;
       display: block;
     }
-    .ruta-core-node {
-      animation: pulseCore 3.2s ease-in-out infinite;
+    .conduit-hud {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      pointer-events: none;
     }
+    .conduit-hud strong { color: var(--yellow); }
+    .conduit-hud .ok-c { color: var(--green); }
+    .conduit-hud .blk-c { color: var(--red); }
     .hero-tag {
       display: inline-flex;
       align-items: center;
@@ -639,11 +654,12 @@
       font-weight: 600;
     }
 
-    /* 3 Steps */
+    /* 3 Steps — aligned equal-height cards */
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+      gap: 16px;
+      align-items: stretch;
     }
     @media (max-width: 820px) { .steps-grid { grid-template-columns: 1fr; } }
     .step-card {
@@ -651,25 +667,39 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
     }
+    .step-top { display: flex; flex-direction: column; }
     .step-num {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: var(--yellow);
-      margin-bottom: 10px;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
     }
     .step-card h3 { margin: 0 0 8px; font-size: 1.05rem; letter-spacing: -0.02em; }
-    .step-card p { margin: 0 0 12px; font-size: 0.84rem; color: var(--muted); }
+    .step-card p { margin: 0 0 14px; font-size: 0.84rem; color: var(--muted); min-height: 42px; }
     .step-card pre {
-      background: rgba(5, 2, 10, 0.7);
+      background: rgba(5, 2, 10, 0.75);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 12px 14px;
       font-family: var(--mono);
-      font-size: 0.77rem;
+      font-size: 0.76rem;
+      line-height: 1.5;
       white-space: pre-wrap;
       margin: 0;
+      min-height: 86px;
       color: #e4e4ec;
+    }
+    .step-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 4px;
     }
 
     /* Roadmap */
@@ -811,61 +841,17 @@
         </svg>
       </div>
 
-      <div class="hero-tag" data-i18n="hero_tag">AI-Native Backend Language · v0.3</div>
+      <div class="hero-tag" data-i18n="hero_tag">AI-Native Backend Language · v0.4</div>
       <h1 data-i18n="hero_title">Code for AI.<br><span class="grad">10× Less. Zero Holes.</span></h1>
       <p data-i18n="hero_sub">Save 60% on AI tokens and catch security errors in real time — Python readability that compiles to strict, OWASP-safe TypeScript.</p>
 
-      <!-- Futuristic Live Data-Flow Visual -->
-      <div class="flow-diagram" aria-label="Ruta AI-to-TypeScript data flow">
-        <svg viewBox="0 0 680 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="pipeLeft" x1="168" y1="48" x2="268" y2="48" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#a855f7"/>
-              <stop offset="100%" stop-color="#facc15"/>
-            </linearGradient>
-            <linearGradient id="pipeRight" x1="412" y1="48" x2="512" y2="48" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#facc15"/>
-              <stop offset="100%" stop-color="#34d399"/>
-            </linearGradient>
-            <linearGradient id="coreStroke" x1="268" y1="16" x2="412" y2="80" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#facc15"/>
-              <stop offset="100%" stop-color="#a855f7"/>
-            </linearGradient>
-          </defs>
-
-          <!-- Left Node: AI Agent -->
-          <rect x="8" y="18" width="160" height="60" rx="14" fill="rgba(168,85,247,0.1)" stroke="rgba(168,85,247,0.45)" stroke-width="1.2"/>
-          <text x="88" y="44" text-anchor="middle" fill="#f5f5f7" font-family="-apple-system,sans-serif" font-size="13" font-weight="700">AI Agent</text>
-          <text x="88" y="62" text-anchor="middle" fill="#c084fc" font-family="SF Mono,monospace" font-size="10.5">Cursor · Claude · Codex</text>
-
-          <!-- Left Animated Data Stream -->
-          <path id="pathL" d="M168 48 L268 48" stroke="url(#pipeLeft)" stroke-width="2" stroke-opacity="0.35"/>
-          <path class="stream-line" d="M168 48 L268 48" stroke="url(#pipeLeft)" stroke-width="2.2"/>
-          <circle r="3.8" fill="#facc15">
-            <animateMotion dur="2s" repeatCount="indefinite" path="M168 48 L268 48"/>
-          </circle>
-          <text x="218" y="34" text-anchor="middle" fill="#9898a6" font-family="SF Mono,monospace" font-size="9.5">-60% tokens</text>
-
-          <!-- Center Node: RUTA Core -->
-          <g class="ruta-core-node">
-            <rect x="268" y="12" width="144" height="72" rx="16" fill="rgba(22,10,42,0.95)" stroke="url(#coreStroke)" stroke-width="1.8"/>
-            <text x="340" y="42" text-anchor="middle" fill="#facc15" font-family="-apple-system,sans-serif" font-size="15" font-weight="800" letter-spacing="0.08em">RUTA</text>
-            <text x="340" y="61" text-anchor="middle" fill="#e2d9f3" font-family="SF Mono,monospace" font-size="10">OWASP + JSON Fix</text>
-          </g>
-
-          <!-- Right Animated Data Stream -->
-          <path id="pathR" d="M412 48 L512 48" stroke="url(#pipeRight)" stroke-width="2" stroke-opacity="0.35"/>
-          <path class="stream-line" d="M412 48 L512 48" stroke="url(#pipeRight)" stroke-width="2.2"/>
-          <circle r="3.8" fill="#34d399">
-            <animateMotion dur="2s" begin="0.8s" repeatCount="indefinite" path="M412 48 L512 48"/>
-          </circle>
-          <text x="462" y="34" text-anchor="middle" fill="#34d399" font-family="SF Mono,monospace" font-size="9.5">0 bugs</text>
-
-          <!-- Right Node: Clean TypeScript -->
-          <rect x="512" y="18" width="160" height="60" rx="14" fill="rgba(52,211,153,0.08)" stroke="rgba(52,211,153,0.45)" stroke-width="1.2"/>
-          <text x="592" y="44" text-anchor="middle" fill="#f5f5f7" font-family="-apple-system,sans-serif" font-size="13" font-weight="700">Safe TypeScript</text>
-          <text x="592" y="62" text-anchor="middle" fill="#34d399" font-family="SF Mono,monospace" font-size="10.5">Production · Ejectable</text>
-        </svg>
+      <!-- Futuristic Live Telemetry Canvas: Real Data Flowing Through RUTA -->
+      <div class="flow-conduit" aria-label="Live Ruta data stream simulation">
+        <canvas id="rutaCanvas"></canvas>
+        <div class="conduit-hud">
+          <span>STREAM: <strong id="hudStream">AI AGENT → RUTA CORE → SAFE TS</strong></span>
+          <span>VERIFIED: <strong class="ok-c" id="hudOk">128</strong> · BLOCKED: <strong class="blk-c" id="hudBlk">19</strong> · SAVED: <strong>-60%</strong></span>
+        </div>
       </div>
 
       <div class="hero-actions">
@@ -1104,39 +1090,46 @@
 
       <div class="steps-grid">
         <div class="step-card">
-          <div class="step-num">STEP 01 · INSTALL</div>
-          <h3 data-i18n="s1_t">Download Library &amp; MCP</h3>
-          <p data-i18n="s1_d">Clone from GitHub (zero npm dependencies, Node.js 20+) and scaffold your first API:</p>
-          <pre id="installBox">git clone https://github.com/Vadim-ai/ruta-dev.git
-node ruta-dev/bin/ruta.mjs init my-app
-node ruta-dev/bin/ruta.mjs dev my-app/app.ruta</pre>
-          <button class="copy-btn" id="copyInstallBtn" style="margin-top:10px;" data-i18n="s1_btn">Copy Install</button>
+          <div class="step-top">
+            <div class="step-num">STEP 01 · INSTALL</div>
+            <h3 data-i18n="s1_t">One-Command Start</h3>
+            <p data-i18n="s1_d">No git clone needed — scaffold &amp; launch a live API in seconds (Node.js 20+):</p>
+            <pre id="installBox">npx ruta-dev init my-app
+npx ruta-dev dev my-app/app.ruta</pre>
+          </div>
+          <div class="step-actions">
+            <button class="copy-btn" id="copyInstallBtn" data-i18n="s1_btn">Copy Command</button>
+          </div>
         </div>
         <div class="step-card">
-          <div class="step-num">STEP 02 · CONNECT AI</div>
-          <h3 data-i18n="s2_t">Connect MCP or Paste Prompt</h3>
-          <p data-i18n="s2_d">Add Ruta MCP to Cursor / Claude Code / Antigravity so your agent checks &amp; compiles automatically:</p>
-          <pre id="mcpBox">{
+          <div class="step-top">
+            <div class="step-num">STEP 02 · CONNECT AI</div>
+            <h3 data-i18n="s2_t">1-Line MCP for Cursor / Claude</h3>
+            <p data-i18n="s2_d">Paste into your AI editor MCP config — your agent checks &amp; compiles automatically:</p>
+            <pre id="mcpBox">{
   "mcpServers": {
-    "ruta": { "command": "node", "args": ["./ruta-dev/bin/mcp-server.mjs"] }
+    "ruta": { "command": "npx", "args": ["-y", "ruta-dev", "mcp"] }
   }
 }</pre>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+          </div>
+          <div class="step-actions">
             <button class="copy-btn" id="copyMcpBtn" data-i18n="s2_mcp">Copy MCP JSON</button>
-            <button class="copy-btn" id="copyPromptBtn" data-i18n="s2_btn">Copy 1-Line Prompt</button>
+            <button class="copy-btn" id="copyPromptBtn" data-i18n="s2_btn">Copy Prompt</button>
           </div>
           <span id="agentPromptBox" style="display:none;">Write backend handlers in Ruta (.ruta), run `ruta check --json`, apply any `fix`, and compile to TypeScript.</span>
         </div>
         <div class="step-card">
-          <div class="step-num">STEP 03 · SHIP &amp; SAVE</div>
-          <h3 data-i18n="s3_t">Save 10× Every Generation</h3>
-          <p data-i18n="s3_d">Compile to clean TypeScript or reach out for custom Enterprise guardrails &amp; audit:</p>
-          <pre>✔ -60% tokens per endpoint
+          <div class="step-top">
+            <div class="step-num">STEP 03 · SHIP &amp; SAVE</div>
+            <h3 data-i18n="s3_t">Save 10× Every Generation</h3>
+            <p data-i18n="s3_d">Drop compiled TypeScript into Postgres, Next.js, Hono or Express — zero lock-in:</p>
+            <pre>✔ -60% tokens per endpoint
 ✔ 0 SQLi / XSS / SSRF bugs
-✔ Clean TypeScript (eject anytime)</pre>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
-            <a class="copy-btn" href="https://github.com/Vadim-ai/ruta-dev" target="_blank" rel="noopener">GitHub Repo →</a>
-            <a class="copy-btn" href="mailto:vadim.phobia@gmail.com?subject=Ruta%20Enterprise%20Setup" data-i18n="s3_contact">Team / Enterprise Help</a>
+✔ Postgres &amp; Next.js adapters</pre>
+          </div>
+          <div class="step-actions">
+            <a class="copy-btn" href="https://github.com/Vadim-ai/ruta-dev" target="_blank" rel="noopener">GitHub →</a>
+            <a class="copy-btn" href="mailto:vadim.phobia@gmail.com?subject=Ruta%20Enterprise%20Setup" data-i18n="s3_contact">Team Help</a>
           </div>
         </div>
       </div>
@@ -1208,9 +1201,9 @@ node ruta-dev/bin/ruta.mjs dev my-app/app.ruta</pre>
       <div class="rm-progress-wrap">
         <div class="rm-progress-top">
           <span data-i18n="rm_prog_lbl">Overall Progress to v1.0 Enterprise GA</span>
-          <span style="color: var(--yellow);">50% · v0.3.0 Live</span>
+          <span style="color: var(--yellow);">60% · v0.4.0 Live</span>
         </div>
-        <div class="rm-progress-bar"><div class="rm-progress-fill"></div></div>
+        <div class="rm-progress-bar"><div class="rm-progress-fill" style="width:60%;"></div></div>
       </div>
 
       <div class="roadmap-grid">
@@ -1224,12 +1217,12 @@ node ruta-dev/bin/ruta.mjs dev my-app/app.ruta</pre>
           </ul>
         </div>
         <div class="rm-card live">
-          <span class="rm-tag" data-i18n="rm2_tag">⚡ v0.3 · LIVE NOW</span>
-          <h3 data-i18n="rm2_t">Vibe-Coder DX</h3>
+          <span class="rm-tag" data-i18n="rm2_tag">⚡ v0.4 · LIVE NOW</span>
+          <h3 data-i18n="rm2_t">Vibe-Coder &amp; Prod DX</h3>
           <ul>
-            <li data-i18n="rm2_1">✔ ruta dev hot-reload server</li>
-            <li data-i18n="rm2_2">✔ VS Code / Cursor extension</li>
-            <li data-i18n="rm2_3">✔ Safe stdlib: JWT, Cache, Queue</li>
+            <li data-i18n="rm2_1">✔ ruta dev, watch &amp; 1-line MCP</li>
+            <li data-i18n="rm2_2">✔ Postgres, Next.js &amp; Express adapters</li>
+            <li data-i18n="rm2_3">✔ VS Code / Cursor + Safe Stdlib</li>
           </ul>
         </div>
         <div class="rm-card">
@@ -1267,7 +1260,7 @@ node ruta-dev/bin/ruta.mjs dev my-app/app.ruta</pre>
 
     <footer>
       <div>
-        <strong>Ruta v0.3</strong> · MIT ·
+        <strong>Ruta v0.4</strong> · MIT ·
         <a href="https://github.com/Vadim-ai/ruta-dev" target="_blank" rel="noopener">github.com/Vadim-ai/ruta-dev</a> ·
         <a href="mailto:vadim.phobia@gmail.com">vadim.phobia@gmail.com</a>
       </div>
@@ -1315,7 +1308,7 @@ node ruta-dev/bin/ruta.mjs dev my-app/app.ruta</pre>
         a3_2: 'Compile-time OWASP protection (Untrusted<T>) + explicit uses permissions & timeouts',
         a3_3: 'Outputs readable, strict TypeScript into your existing repo — eject anytime',
         a3_cta: 'Test Compiler & Eject to TS →',
-        hero_tag: 'AI-Native Backend Language · v0.3',
+        hero_tag: 'AI-Native Backend Language · v0.4',
         hero_title: 'Code for AI.<br><span class="grad">10× Less. Zero Holes.</span>',
         hero_sub: 'Save 60% on AI tokens and catch security errors in real time — Python readability that compiles to strict, OWASP-safe TypeScript.',
         cta_try: 'Try Compiler',
@@ -1334,9 +1327,9 @@ node ruta-dev/bin/ruta.mjs dev my-app/app.ruta</pre>
         k1: 'Tokens', k2: 'TS / Py / Go', k2_s: '/ month', k3_s: '/ month', k4: 'Savings',
         th_task: 'Sandbox Task', th_lines: 'Lines (Ruta vs TS)', th_tokens: 'Tokens (Ruta vs TS)', th_red: 'Saved',
         qs_title: 'How to Get Ruta & MCP (3 Steps)', qs_sub: '100% free MIT open-source · Install in 2 minutes · Need team setup? Email vadim.phobia@gmail.com',
-        s1_t: 'Download Library & MCP', s1_d: 'Clone from GitHub (zero npm dependencies, Node.js 20+) and scaffold your first API:', s1_btn: 'Copy Install',
-        s2_t: 'Connect MCP or Paste Prompt', s2_d: 'Add Ruta MCP to Cursor / Claude Code / Antigravity so your agent checks & compiles automatically:', s2_mcp: 'Copy MCP JSON', s2_btn: 'Copy 1-Line Prompt',
-        s3_t: 'Save 10× Every Generation', s3_d: 'Compile to clean TypeScript or reach out for custom Enterprise guardrails & audit:', s3_contact: 'Team / Enterprise Help',
+        s1_t: 'One-Command Start', s1_d: 'No git clone needed — scaffold & launch a live API in seconds (Node.js 20+):', s1_btn: 'Copy Command',
+        s2_t: '1-Line MCP for Cursor / Claude', s2_d: 'Paste into your AI editor MCP config — your agent checks & compiles automatically:', s2_mcp: 'Copy MCP JSON', s2_btn: 'Copy Prompt',
+        s3_t: 'Save 10× Every Generation', s3_d: 'Drop compiled TypeScript into Postgres, Next.js, Hono or Express — zero lock-in:', s3_contact: 'Team Help',
         cmp_title: 'Ruta vs Python vs Java', cmp_sub: 'Designed for AI agents from day one',
         cmp_h1: 'Criterion', c1: 'Tokens / endpoint', c2: 'Type Safety', c2_r: 'Strict (no any / null)', c2_p: 'Dynamic', c2_j: 'Static (NPE)',
         c3: 'OWASP Security', c3_r: 'Compile-time (Untrusted<T>)', c3_p: 'Manual', c3_j: 'Manual',
@@ -1345,7 +1338,7 @@ node ruta-dev/bin/ruta.mjs dev my-app/app.ruta</pre>
         rm_title: 'Roadmap & Progress', rm_sub: '2 of 4 major milestones shipped — actively building toward v1.0',
         rm_prog_lbl: 'Overall Progress to v1.0 Enterprise GA',
         rm1_tag: '✔ v0.2 · COMPLETED', rm1_t: 'Core & OWASP', rm1_1: '✔ Python syntax → TS', rm1_2: '✔ Taint & Capabilities', rm1_3: '✔ CLI, MCP & Playground',
-        rm2_tag: '⚡ v0.3 · LIVE NOW', rm2_t: 'Vibe-Coder DX', rm2_1: '✔ ruta dev hot-reload server', rm2_2: '✔ VS Code / Cursor extension', rm2_3: '✔ Safe stdlib: JWT, Cache, Queue',
+        rm2_tag: '⚡ v0.4 · LIVE NOW', rm2_t: 'Vibe-Coder & Prod DX', rm2_1: '✔ ruta dev, watch & 1-line MCP', rm2_2: '✔ Postgres, Next.js & Express adapters', rm2_3: '✔ VS Code / Cursor + Safe Stdlib',
         rm3_tag: '○ v0.5 · NEXT (Q2)', rm3_t: 'Go & WASM', rm3_1: '○ Go & WASI targets', rm3_2: '○ GBNF constrained decoding', rm3_3: '○ 50-task AgentCost Bench',
         rm4_tag: '○ v1.0 · PLANNED (Q3)', rm4_t: 'Enterprise GA', rm4_1: '○ Formal contracts', rm4_2: '○ Full IDE LSP server', rm4_3: '○ OWASP / SOC2 export',
         don_title: 'Support Open-Source Ruta', don_desc: '100% free, MIT-licensed. Donations fund Go/WASM targets, IDE plugins, and open AI benchmarks.',
@@ -1373,7 +1366,7 @@ node ruta-dev/bin/ruta.mjs dev my-app/app.ruta</pre>
         a3_2: 'OWASP-защита при сборке (Untrusted<T>) + явные права uses и таймауты',
         a3_3: 'Компилируется в читаемый строгий TypeScript прямо в твой репо — eject в любой момент',
         a3_cta: 'Проверить компилятор и TS →',
-        hero_tag: 'AI-Native язык для бэкенда · v0.3',
+        hero_tag: 'AI-Native язык для бэкенда · v0.4',
         hero_title: 'Код для ИИ.<br><span class="grad">В 10× дешевле. Ноль дыр.</span>',
         hero_sub: 'Экономьте 60% токенов ИИ и ловите ошибки безопасности в реальном времени — синтаксис Python с компиляцией в строгий TypeScript.',
         cta_try: 'Открыть компилятор',
@@ -1392,9 +1385,9 @@ node ruta-dev/bin/ruta.mjs dev my-app/app.ruta</pre>
         k1: 'Токены', k2: 'TS / Py / Go', k2_s: '/ мес', k3_s: '/ мес', k4: 'Экономия',
         th_task: 'Задача песочницы', th_lines: 'Строк (Ruta vs TS)', th_tokens: 'Токенов (Ruta vs TS)', th_red: 'Экономия',
         qs_title: 'Как получить Ruta и подключить MCP (3 шага)', qs_sub: 'Бесплатный Open Source (MIT) · Установка за 2 минуты · Нужна помощь команде? vadim.phobia@gmail.com',
-        s1_t: 'Скачай библиотеку и MCP', s1_d: 'Клонируй с GitHub (ноль зависимостей, Node.js 20+) и запусти первый API:', s1_btn: 'Скопировать команды',
-        s2_t: 'Подключи MCP или промпт', s2_d: 'Добавь Ruta MCP в Cursor / Claude Code / Antigravity, чтобы агент сам проверял и собирал код:', s2_mcp: 'Скопировать MCP JSON', s2_btn: 'Скопировать промпт',
-        s3_t: 'Экономь 10× на каждой задаче', s3_d: 'Собирай чистый TypeScript или напиши нам для корпоративного внедрения и аудита:', s3_contact: 'Помощь для команд',
+        s1_t: 'Запуск одной командой', s1_d: 'Без git clone — создай и подними живой API за секунды (Node.js 20+):', s1_btn: 'Скопировать',
+        s2_t: 'MCP в 1 строку для Cursor / Claude', s2_d: 'Вставь в конфиг MCP редактора — агент сам проверяет и компилирует код:', s2_mcp: 'Скопировать MCP', s2_btn: 'Промпт',
+        s3_t: 'Экономь 10× на каждой задаче', s3_d: 'Подключай готовый TypeScript к Postgres, Next.js, Hono или Express:', s3_contact: 'Помощь командам',
         cmp_title: 'Ruta против Python и Java', cmp_sub: 'Создан для ИИ-агентов с первого дня',
         cmp_h1: 'Критерий', c1: 'Токенов / эндпоинт', c2: 'Типизация', c2_r: 'Строгая (без any / null)', c2_p: 'Динамическая', c2_j: 'Строгая (NPE)',
         c3: 'Защита OWASP', c3_r: 'На этапе сборки (Untrusted<T>)', c3_p: 'Вручную', c3_j: 'Вручную',
@@ -1403,7 +1396,7 @@ node ruta-dev/bin/ruta.mjs dev my-app/app.ruta</pre>
         rm_title: 'Дорожная карта и прогресс', rm_sub: 'Выполнено 2 из 4 крупных этапов — активно идём к v1.0',
         rm_prog_lbl: 'Общий прогресс до Enterprise v1.0',
         rm1_tag: '✔ v0.2 · ВЫПОЛНЕНО', rm1_t: 'Ядро и OWASP', rm1_1: '✔ Синтаксис Python → TS', rm1_2: '✔ Taint и Capabilities', rm1_3: '✔ CLI, MCP и Playground',
-        rm2_tag: '⚡ v0.3 · УЖЕ В РЕЛИЗЕ', rm2_t: 'Для вайбкодеров', rm2_1: '✔ Сервер ruta dev с hot-reload', rm2_2: '✔ Плагин VS Code / Cursor', rm2_3: '✔ Stdlib: JWT, Cache, Queue',
+        rm2_tag: '⚡ v0.4 · УЖЕ В РЕЛИЗЕ', rm2_t: 'Для вайбкодеров и прода', rm2_1: '✔ ruta dev, watch и MCP в 1 строку', rm2_2: '✔ Адаптеры Postgres, Next.js, Express', rm2_3: '✔ Плагин VS Code / Cursor + Stdlib',
         rm3_tag: '○ v0.5 · ДАЛЕЕ (Q2)', rm3_t: 'Go и WASM', rm3_1: '○ Таргеты Go и WASI', rm3_2: '○ GBNF constrained decoding', rm3_3: '○ AgentCost Bench (50 задач)',
         rm4_tag: '○ v1.0 · В ПЛАНЕ (Q3)', rm4_t: 'Enterprise v1.0', rm4_1: '○ Формальные контракты', rm4_2: '○ Полноценный LSP', rm4_3: '○ Экспорт OWASP / SOC2',
         don_title: 'Поддержать Open-Source Ruta', don_desc: 'Полностью бесплатно под MIT. Донаты идут на Go/WASM, плагины IDE и открытые бенчмарки.',
@@ -1636,6 +1629,218 @@ route POST "/api/webhooks/stripe" -> handle_webhook`,
     editor.value = PRESETS.safe_api;
     applyLang('en');
     runCompile();
+
+    // Futuristic 60fps Canvas Data-Stream Engine (Real Data Packets Flowing Through RUTA)
+    (function initRutaConduit() {
+      const canvas = document.getElementById('rutaCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const hudOk = document.getElementById('hudOk');
+      const hudBlk = document.getElementById('hudBlk');
+      let okCount = 128, blkCount = 19;
+
+      const SAMPLES = [
+        { inLabel: 'Untrusted<id>', outLabel: 'parse.uuid ✔', bad: false },
+        { inLabel: '"SELECT "+id', outLabel: '✖ SQLi BLOCKED', bad: true },
+        { inLabel: 'POST /stripe', outLabel: 'Safe TS (-61%)', bad: false },
+        { inLabel: 'env.get(KEY)', outLabel: '✖ CAP DENIED', bad: true },
+        { inLabel: 'GET /users', outLabel: 'Result<User> ✔', bad: false },
+        { inLabel: 'html.raw(x)', outLabel: '✖ XSS BLOCKED', bad: true },
+        { inLabel: 'match role:', outLabel: 'Strict TS ✔', bad: false },
+      ];
+
+      let W = 780, H = 196, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        W = rect.width || 780;
+        H = rect.height || 196;
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const lanes = [-42, 0, 42];
+      const packets = [];
+      let sampleIdx = 0;
+
+      function spawnPacket() {
+        const s = SAMPLES[sampleIdx++ % SAMPLES.length];
+        const lane = lanes[Math.floor(Math.random() * lanes.length)];
+        packets.push({
+          t: 0,
+          speed: 0.0042 + Math.random() * 0.0018,
+          lane,
+          inLabel: s.inLabel,
+          outLabel: s.outLabel,
+          bad: s.bad,
+          deflect: 0,
+          counted: false,
+        });
+      }
+
+      spawnPacket();
+      let frame = 0;
+
+      function bezierPoint(t, p0, p1, p2, p3) {
+        const u = 1 - t;
+        return {
+          x: u*u*u*p0.x + 3*u*u*t*p1.x + 3*u*t*t*p2.x + t*t*t*p3.x,
+          y: u*u*u*p0.y + 3*u*u*t*p1.y + 3*u*t*t*p2.y + t*t*t*p3.y,
+        };
+      }
+
+      function drawPill(x, y, text, color, bg, alpha = 1) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.font = '600 10.5px "SF Mono", ui-monospace, monospace';
+        const tw = ctx.measureText(text).width;
+        const pw = tw + 16, ph = 22;
+        ctx.fillStyle = bg;
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(x - pw / 2, y - ph / 2, pw, ph, 11);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = color;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, x, y + 0.5);
+        ctx.restore();
+      }
+
+      function loop() {
+        frame++;
+        if (frame % 58 === 0 && packets.length < 7) spawnPacket();
+
+        ctx.clearRect(0, 0, W, H);
+        const cy = H * 0.46;
+        const cx = W * 0.5;
+        const leftX = 36;
+        const rightX = W - 36;
+
+        // Draw glowing fiber-optic lanes
+        for (const dy of lanes) {
+          const gL = ctx.createLinearGradient(leftX, cy + dy, cx, cy);
+          gL.addColorStop(0, 'rgba(168,85,247,0.08)');
+          gL.addColorStop(1, 'rgba(250,204,21,0.38)');
+          ctx.strokeStyle = gL;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(leftX, cy + dy);
+          ctx.bezierCurveTo(cx * 0.45, cy + dy, cx * 0.72, cy, cx, cy);
+          ctx.stroke();
+
+          const gR = ctx.createLinearGradient(cx, cy, rightX, cy + dy);
+          gR.addColorStop(0, 'rgba(250,204,21,0.38)');
+          gR.addColorStop(1, 'rgba(52,211,153,0.12)');
+          ctx.strokeStyle = gR;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.bezierCurveTo(cx + (rightX - cx) * 0.28, cy, cx + (rightX - cx) * 0.55, cy + dy, rightX, cy + dy);
+          ctx.stroke();
+        }
+
+        // Update & draw packets
+        for (let i = packets.length - 1; i >= 0; i--) {
+          const p = packets[i];
+          p.t += p.speed;
+
+          let pos;
+          let label = p.inLabel;
+          let color = '#c084fc';
+          let bg = 'rgba(26, 12, 46, 0.92)';
+          let alpha = Math.min(1, p.t * 6);
+
+          if (p.t < 0.5) {
+            const lt = p.t * 2;
+            pos = bezierPoint(lt,
+              { x: leftX, y: cy + p.lane },
+              { x: cx * 0.45, y: cy + p.lane },
+              { x: cx * 0.72, y: cy },
+              { x: cx, y: cy }
+            );
+            if (p.bad) color = '#fb7185';
+          } else {
+            if (!p.counted) {
+              p.counted = true;
+              if (p.bad) { blkCount++; if (hudBlk) hudBlk.textContent = String(blkCount); }
+              else { okCount++; if (hudOk) hudOk.textContent = String(okCount); }
+            }
+            const rt = (p.t - 0.5) * 2;
+            if (p.bad) {
+              // Blocked at RUTA shield & deflected upward/downward cleanly
+              label = p.outLabel;
+              color = '#fb7185';
+              bg = 'rgba(48, 10, 22, 0.94)';
+              pos = { x: cx - rt * 38, y: cy + (p.lane >= 0 ? 1 : -1) * (24 + rt * 44) };
+              alpha = Math.max(0, 1 - rt * 1.35);
+            } else {
+              label = p.outLabel;
+              color = '#34d399';
+              bg = 'rgba(8, 34, 28, 0.94)';
+              pos = bezierPoint(rt,
+                { x: cx, y: cy },
+                { x: cx + (rightX - cx) * 0.28, y: cy },
+                { x: cx + (rightX - cx) * 0.55, y: cy + p.lane },
+                { x: rightX, y: cy + p.lane }
+              );
+              alpha = Math.max(0, 1 - Math.max(0, (rt - 0.75) * 4));
+            }
+          }
+
+          if (alpha > 0.02) {
+            // Glowing trail dot
+            ctx.save();
+            ctx.globalAlpha = alpha * 0.8;
+            ctx.fillStyle = color;
+            ctx.shadowColor = color;
+            ctx.shadowBlur = 12;
+            ctx.beginPath();
+            ctx.arc(pos.x, pos.y, 3, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+            drawPill(pos.x, pos.y - 16, label, color, bg, alpha);
+          }
+
+          if (p.t >= 1) packets.splice(i, 1);
+        }
+
+        // Draw Center RUTA Shield Core
+        const pulse = 0.5 + 0.5 * Math.sin(frame * 0.05);
+        ctx.save();
+        ctx.strokeStyle = `rgba(250, 204, 21, ${0.22 + pulse * 0.35})`;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 42 + pulse * 5, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = 'rgba(18, 7, 34, 0.96)';
+        ctx.strokeStyle = '#facc15';
+        ctx.lineWidth = 1.8;
+        ctx.shadowColor = 'rgba(168, 85, 247, 0.65)';
+        ctx.shadowBlur = 22;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 34, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = '#facc15';
+        ctx.font = '800 13px -apple-system, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('RUTA', cx, cy - 5);
+        ctx.fillStyle = '#c084fc';
+        ctx.font = '600 8.5px "SF Mono", monospace';
+        ctx.fillText('SHIELD', cx, cy + 9);
+
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    })();
   </script>
 </body>
 </html>

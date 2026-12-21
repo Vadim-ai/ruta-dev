@@ -1,29 +1,37 @@
 #!/usr/bin/env node
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
-import { resolve, join } from 'node:path';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, watch } from 'node:fs';
+import { resolve, join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { spawn } from 'node:child_process';
 import { compile, calculateEconomics } from '../src/compiler/index.mjs';
 import { startDevServer, runRutaTests } from '../src/runtime/dev-server.mjs';
 
+const BIN_DIR = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const cmd = args[0];
 const targetArg = args[1];
 const isJson = args.includes('--json');
 
 if (!cmd || cmd === '--help' || cmd === '-h') {
-  console.log(`Ruta v0.3 — AI-Native Secure Backend Language
+  console.log(`Ruta v0.4 — AI-Native Secure Backend Language
 
 Usage:
-  ruta init <dir>                      Create a ready-to-run starter project
-  ruta dev <file.ruta> [--port 3000]   Start live hot-reload HTTP dev server
-  ruta test <file.ruta>                Run inline test blocks in a .ruta file
-  ruta check <file.ruta> [--json]      Run OWASP Taint & Capability security check
+  ruta init <dir>                       Create a ready-to-run starter project
+  ruta dev <file.ruta> [--port 3000]    Start live hot-reload HTTP dev server
+  ruta watch <file.ruta> [--out f.ts]   Auto-compile .ruta -> .ts on every save (<10ms)
+  ruta mcp                              Start zero-dependency MCP server over stdio
+  ruta test <file.ruta>                 Run inline test blocks in a .ruta file
+  ruta check <file.ruta> [--json]       Run OWASP Taint & Capability security check
   ruta compile <file.ruta> [--out f.ts] Compile .ruta to strict TypeScript
-  ruta metrics <file.ruta>             Show token savings & 10x cost economics
+  ruta metrics <file.ruta>              Show token savings & 10x cost economics
 `);
   process.exit(0);
 }
 
-if (cmd === 'init') {
+if (cmd === 'mcp') {
+  const child = spawn(process.execPath, [join(BIN_DIR, 'mcp-server.mjs')], { stdio: 'inherit' });
+  child.on('exit', (code) => process.exit(code ?? 0));
+} else if (cmd === 'init') {
   const dir = resolve(targetArg || 'my-ruta-app');
   if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
 
@@ -64,17 +72,42 @@ Always write backend handlers in .ruta files using Ruta v0.3:
 
   writeFileSync(join(dir, 'app.ruta'), starterApp, 'utf8');
   writeFileSync(join(dir, '.cursorrules'), cursorRules, 'utf8');
-  console.log(`✔ Initialized Ruta v0.3 project in ${dir}`);
+  console.log(`✔ Initialized Ruta v0.4 project in ${dir}`);
   console.log(`  Next steps:\n    cd ${targetArg || 'my-ruta-app'}\n    ruta check app.ruta\n    ruta test app.ruta\n    ruta dev app.ruta`);
   process.exit(0);
-}
+} else {
+  if (!targetArg) {
+    console.error(`Missing file argument for '${cmd}'. Run 'ruta --help'.`);
+    process.exit(1);
+  }
 
-if (!targetArg) {
-  console.error(`Missing file argument for '${cmd}'. Run 'ruta --help'.`);
-  process.exit(1);
-}
+  if (cmd === 'watch') {
+    const absPath = resolve(targetArg);
+    const outIdx = args.indexOf('--out');
+    const outPath = resolve(outIdx !== -1 && args[outIdx + 1] ? args[outIdx + 1] : targetArg.replace(/\.ruta$/, '.ts'));
 
-if (cmd === 'dev') {
+    const buildOnce = () => {
+      const t0 = performance.now();
+      const res = compile(readFileSync(absPath, 'utf8'));
+      const ms = (performance.now() - t0).toFixed(1);
+      if (res.ok) {
+        writeFileSync(outPath, res.typescript, 'utf8');
+        console.log(`✔ [${ms}ms] Compiled ${targetArg} -> ${outPath} (-${res.metrics.tokenReductionPct}% tokens)`);
+      } else {
+        console.error(`✖ [${ms}ms] Blocked (${res.diagnostics.length} errors):`);
+        for (const d of res.diagnostics) console.error(`  [${d.code}] line ${d.line}:${d.col} — ${d.message}`);
+      }
+    };
+
+    buildOnce();
+    let timer = null;
+    watch(absPath, () => {
+      clearTimeout(timer);
+      timer = setTimeout(buildOnce, 60);
+    });
+    console.log(`⚡ Watching ${targetArg} -> ${outPath} ...`);
+    process.on('SIGINT', () => process.exit(0));
+  } else if (cmd === 'dev') {
   const portIdx = args.indexOf('--port');
   const port = portIdx !== -1 && args[portIdx + 1] ? Number(args[portIdx + 1]) : 3000;
   await startDevServer(targetArg, { port, watchFile: true });
@@ -148,4 +181,5 @@ if (cmd === 'dev') {
 
   console.error(`Unknown command: ${cmd}`);
   process.exit(1);
+}
 }
