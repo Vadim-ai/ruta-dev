@@ -1,0 +1,50 @@
+{
+  "generatedAt": "2026-12-21T10:13:16.973Z",
+  "avgTokenReductionPct": 60,
+  "avgLineReductionPct": 62,
+  "avgSavingsFactor": 114.6,
+  "tasks": [
+    {
+      "id": "user_api",
+      "nameEn": "User Auth & DB API",
+      "nameRu": "API пользователей + БД",
+      "elTokens": 145,
+      "tsTokens": 388,
+      "tokenReductionPct": 63,
+      "elLines": 13,
+      "tsLines": 38,
+      "lineReductionPct": 66,
+      "savingsFactor": 119.9,
+      "monthlyTradUsd": 110.19,
+      "monthlyElUsd": 0.92
+    },
+    {
+      "id": "stripe_webhook",
+      "nameEn": "Stripe Payment Webhook",
+      "nameRu": "Платёжный Webhook Stripe",
+      "elTokens": 179,
+      "tsTokens": 464,
+      "tokenReductionPct": 61,
+      "elLines": 14,
+      "tsLines": 40,
+      "lineReductionPct": 65,
+      "savingsFactor": 116.2,
+      "monthlyTradUsd": 131.78,
+      "monthlyElUsd": 1.13
+    },
+    {
+      "id": "rbac_notify",
+      "nameEn": "RBAC + Batch Notification",
+      "nameRu": "RBAC + рассылка уведомлений",
+      "elTokens": 177,
+      "tsTokens": 393,
+      "tokenReductionPct": 55,
+      "elLines": 17,
+      "tsLines": 37,
+      "lineReductionPct": 54,
+      "savingsFactor": 107.6,
+      "monthlyTradUsd": 120.7,
+      "monthlyElUsd": 1.12
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# Unsafe SQL Injection attempt — MUST fail at compile time!
+
+type User = { id: Uuid, name: str }
+
+fn get_user_unsafe(raw_id: Untrusted<str>) -> Result<User, NotFound>
+  uses db.read<Users>
+:
+  row = db.one("SELECT id, name FROM users WHERE id = " + raw_id)?
+  return row ?? err(NotFound)

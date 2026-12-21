@@ -1,0 +1,27 @@
+{
+  "name": "ruta-lang",
+  "version": "0.2.0",
+  "description": "Ruta — The first AI-native, secure-by-construction backend programming language that compiles to TypeScript.",
+  "type": "module",
+  "author": "Vadim <vadim.phobia@gmail.com>",
+  "homepage": "https://github.com/vadim-ai/ruta-lang",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vadim-ai/ruta-lang.git"
+  },
+  "bugs": {
+    "url": "https://github.com/vadim-ai/ruta-lang/issues",
+    "email": "vadim.phobia@gmail.com"
+  },
+  "bin": {
+    "ruta": "./bin/ruta.mjs",
+    "ruta-mcp": "./bin/mcp-server.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/compiler.test.mjs",
+    "bench": "node sandbox/run-benchmark.mjs",
+    "serve": "node bin/serve.mjs",
+    "mcp": "node bin/mcp-server.mjs"
+  },
+  "license": "MIT"
+}

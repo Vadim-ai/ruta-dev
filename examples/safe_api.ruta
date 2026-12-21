@@ -1,0 +1,12 @@
+# Safe E-langue API handler: Taint-safe, Capability-scoped, Resource-limited
+
+type User = { id: Uuid, name: str, role: "admin" | "user" }
+type UserErr = NotFound | InvalidUuid | DbError
+
+fn get_user(raw_id: Untrusted<str>) -> Result<User, UserErr>
+  uses db.read<Users>
+  limit time=500ms, mem=16mb
+:
+  id = parse.uuid(raw_id)?
+  row = db.one("SELECT id, name, role FROM users WHERE id = $1", id)?
+  return row ?? err(NotFound)

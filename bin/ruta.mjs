@@ -1,0 +1,118 @@
+#!/usr/bin/env node
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { resolve, join } from 'node:path';
+import { compile, calculateEconomics } from '../src/compiler/index.mjs';
+
+const args = process.argv.slice(2);
+const cmd = args[0];
+const targetArg = args[1];
+const isJson = args.includes('--json');
+
+if (!cmd || cmd === '--help' || cmd === '-h') {
+  console.log(`Ruta v0.2 — AI-Native Secure Programming Language
+
+Usage:
+  ruta init <dir>                     Create a ready-to-run starter project in 2 seconds
+  ruta compile <file.ruta> [--out f.ts] Compile .ruta to strict TypeScript
+  ruta check <file.ruta> [--json]       Run OWASP Taint & Capability security check
+  ruta metrics <file.ruta>              Show token savings & 10x cost economics
+`);
+  process.exit(0);
+}
+
+if (cmd === 'init') {
+  const dir = resolve(targetArg || 'my-ruta-app');
+  if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
+
+  const starterApp = `# Ruta v0.2 Starter API — Safe by Construction
+type User = { id: Uuid, name: str, role: "admin" | "user" }
+type ApiErr = NotFound | InvalidUuid | Forbidden | DbError
+
+fn get_user(raw_id: Untrusted<str>) -> Result<User, ApiErr>
+  uses db.read<Users>
+  limit time=500ms, mem=16mb
+:
+  id = parse.uuid(raw_id)?
+  row = db.one("SELECT id, name, role FROM users WHERE id = $1", id)?
+  return row ?? err(NotFound)
+
+fn check_access(role: "admin" | "user") -> Result<str, ApiErr>:
+  match role:
+    "admin" => return ok("full_access")
+    "user" => return ok("read_only")
+    _ => return err(Forbidden)
+
+route GET "/api/users/:id" -> get_user
+`;
+
+  const cursorRules = `# Ruta AI Agent Rules
+Always write backend handlers in .ruta files using Ruta v0.2:
+1. Mark all external inputs as Untrusted<str> and sanitize via parse.* or sanitize.*.
+2. Declare all side effects explicitly with uses db.read<...>, http.get<...>, env.read<...>.
+3. Always use parameterized SQL ($1, $2), never string concatenation.
+4. Always run: ruta check app.ruta --json and apply the returned 'fix' fields.
+`;
+
+  writeFileSync(join(dir, 'app.ruta'), starterApp, 'utf8');
+  writeFileSync(join(dir, '.cursorrules'), cursorRules, 'utf8');
+  console.log(`✔ Initialized Ruta project in ${dir}`);
+  console.log(`  Next steps:\n    cd ${targetArg || 'my-ruta-app'}\n    ruta check app.ruta\n    ruta compile app.ruta --out app.ts`);
+  process.exit(0);
+}
+
+if (!targetArg) {
+  console.error(`Missing file argument for '${cmd}'. Run 'ruta --help'.`);
+  process.exit(1);
+}
+
+const source = readFileSync(resolve(targetArg), 'utf8');
+const result = compile(source);
+
+if (cmd === 'check') {
+  if (isJson) {
+    console.log(JSON.stringify({ ok: result.ok, diagnostics: result.diagnostics, securityReport: result.securityReport }, null, 2));
+  } else if (result.ok) {
+    console.log(`✔ Ruta check passed (${result.metrics.elangueTokens} tokens -> ${result.metrics.typescriptTokens} TS tokens, -${result.metrics.tokenReductionPct}%)`);
+  } else {
+    for (const d of result.diagnostics) {
+      console.error(`✖ [${d.code}] line ${d.line}:${d.col} — ${d.message}\n  Fix: ${d.fix}`);
+    }
+  }
+  process.exit(result.ok ? 0 : 1);
+}
+
+if (cmd === 'metrics') {
+  const econ = calculateEconomics({
+    elangueCode: source,
+    compiledTsCode: result.typescript || '',
+  });
+  console.log(JSON.stringify(econ, null, 2));
+  process.exit(0);
+}
+
+if (cmd === 'compile') {
+  if (!result.ok) {
+    if (isJson) {
+      console.log(JSON.stringify({ ok: false, diagnostics: result.diagnostics }, null, 2));
+    } else {
+      for (const d of result.diagnostics) {
+        console.error(`✖ [${d.code}] line ${d.line}:${d.col} — ${d.message}\n  Fix: ${d.fix}`);
+      }
+    }
+    process.exit(1);
+  }
+
+  const outIdx = args.indexOf('--out');
+  if (outIdx !== -1 && args[outIdx + 1]) {
+    writeFileSync(resolve(args[outIdx + 1]), result.typescript, 'utf8');
+    console.log(`✔ Compiled to ${args[outIdx + 1]}`);
+  } else if (isJson) {
+    console.log(JSON.stringify(result, null, 2));
+  } else {
+    process.stdout.write(result.typescript);
+  }
+  process.exit(0);
+}
+
+console.error(`Unknown command: ${cmd}`);
+process.exit(1);
