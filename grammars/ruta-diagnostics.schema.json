@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ruta Compiler Diagnostics Schema v0.5",
+  "type": "object",
+  "required": ["ok", "diagnostics"],
+  "properties": {
+    "ok": { "type": "boolean" },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "severity", "line", "col", "message", "fix"],
+        "properties": {
+          "code": { "type": "string" },
+          "severity": { "enum": ["error", "warning"] },
+          "line": { "type": "integer", "minimum": 1 },
+          "col": { "type": "integer", "minimum": 1 },
+          "message": { "type": "string" },
+          "fix": { "type": "string" }
+        }
+      }
+    }
+  }
+}

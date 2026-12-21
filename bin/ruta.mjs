@@ -13,18 +13,24 @@ const targetArg = args[1];
 const isJson = args.includes('--json');
 
 if (!cmd || cmd === '--help' || cmd === '-h') {
-  console.log(`Ruta v0.4 — AI-Native Secure Backend Language
+  console.log(`Ruta v0.5 — AI-Native Multi-Target Secure Backend Language
 
 Usage:
-  ruta init <dir>                       Create a ready-to-run starter project
-  ruta dev <file.ruta> [--port 3000]    Start live hot-reload HTTP dev server
-  ruta watch <file.ruta> [--out f.ts]   Auto-compile .ruta -> .ts on every save (<10ms)
-  ruta mcp                              Start zero-dependency MCP server over stdio
-  ruta test <file.ruta>                 Run inline test blocks in a .ruta file
-  ruta check <file.ruta> [--json]       Run OWASP Taint & Capability security check
-  ruta compile <file.ruta> [--out f.ts] Compile .ruta to strict TypeScript
-  ruta metrics <file.ruta>              Show token savings & 10x cost economics
+  ruta init <dir>                                    Create a ready-to-run starter project
+  ruta dev <file.ruta> [--port 3000]                 Start live hot-reload HTTP dev server
+  ruta watch <file.ruta> [--out f.ts]                Auto-compile .ruta -> .ts on every save (<10ms)
+  ruta mcp                                           Start zero-dependency MCP server over stdio
+  ruta grammar                                       Print official GBNF grammar for constrained LLM decoding
+  ruta test <file.ruta>                              Run inline test blocks in a .ruta file
+  ruta check <file.ruta> [--json]                    Run OWASP Taint & Capability security check
+  ruta compile <file.ruta> [--target ts|go] [--out]  Compile .ruta to strict TypeScript or Go
+  ruta metrics <file.ruta>                           Show token savings & 10x cost economics
 `);
+  process.exit(0);
+}
+
+if (cmd === 'grammar') {
+  process.stdout.write(readFileSync(join(BIN_DIR, '..', 'grammars', 'ruta.gbnf'), 'utf8'));
   process.exit(0);
 }
 
@@ -131,7 +137,9 @@ Always write backend handlers in .ruta files using Ruta v0.3:
   process.exit(report.ok ? 0 : 1);
 } else {
   const source = readFileSync(resolve(targetArg), 'utf8');
-  const result = compile(source);
+  const targetIdx = args.indexOf('--target');
+  const target = targetIdx !== -1 && args[targetIdx + 1] ? args[targetIdx + 1] : 'ts';
+  const result = compile(source, { target });
 
   if (cmd === 'check') {
     if (isJson) {
@@ -168,13 +176,14 @@ Always write backend handlers in .ruta files using Ruta v0.3:
     }
 
     const outIdx = args.indexOf('--out');
+    const codeOut = target === 'go' ? result.go : result.typescript;
     if (outIdx !== -1 && args[outIdx + 1]) {
-      writeFileSync(resolve(args[outIdx + 1]), result.typescript, 'utf8');
-      console.log(`✔ Compiled to ${args[outIdx + 1]}`);
+      writeFileSync(resolve(args[outIdx + 1]), codeOut, 'utf8');
+      console.log(`✔ Compiled (${target}) to ${args[outIdx + 1]}`);
     } else if (isJson) {
       console.log(JSON.stringify(result, null, 2));
     } else {
-      process.stdout.write(result.typescript);
+      process.stdout.write(codeOut);
     }
     process.exit(0);
   }

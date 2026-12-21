@@ -17,10 +17,13 @@ const TOOLS = [
   },
   {
     name: 'ruta_compile',
-    description: 'Compile verified Ruta (.ruta) source code into strict, ejectable TypeScript.',
+    description: 'Compile verified Ruta (.ruta) source code into strict, ejectable TypeScript or Go.',
     inputSchema: {
       type: 'object',
-      properties: { code: { type: 'string', description: 'Ruta source code' } },
+      properties: {
+        code: { type: 'string', description: 'Ruta source code' },
+        target: { type: 'string', enum: ['ts', 'go'], description: 'Compilation target: ts (default) or go' },
+      },
       required: ['code'],
     },
   },
@@ -82,7 +85,7 @@ rl.on('line', (line) => {
       const res = compile(args.code || '');
       payload = { ok: res.ok, diagnostics: res.diagnostics, securityReport: res.securityReport };
     } else if (toolName === 'ruta_compile') {
-      payload = compile(args.code || '');
+      payload = compile(args.code || '', { target: args.target || 'ts' });
     } else if (toolName === 'ruta_economics') {
       const res = compile(args.code || '');
       payload = calculateEconomics({

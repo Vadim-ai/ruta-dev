@@ -1,6 +1,6 @@
-# Ruta (`ruta-dev`) — v0.4.0
+# Ruta (`ruta-dev`) — v0.5.0
 
-> **The first AI-native, secure-by-construction backend language that compiles to TypeScript.**  
+> **The first AI-native, secure-by-construction backend language that compiles to TypeScript and Go.**  
 > Python readability + TypeScript types + Go strictness + built-in OWASP security. **10× lower AI-agent coding costs.**
 
 ## Start in 3 Working Steps (Zero Dependencies, Node.js 20+)
@@ -26,10 +26,12 @@
    ```
    Use built-in adapters in `src/adapters/index.mjs` (`createPostgresCap`, `createFetchHandler`, `createExpressMiddleware`) for PostgreSQL/Supabase, Next.js App Router, Hono, and Express.
 
-## What's in v0.4.0
-- **Compiler & OWASP Engine (`src/compiler/`):** `Untrusted<T>` taint tracking (SQLi, XSS, SSRF, Path Traversal), `uses` capability isolation, `limit` timeouts, exhaustive `match`, bounded `for`, `route`, `test`, and structured `--json` agent fixes.
+## What's in v0.5.0
+- **Multi-Target Compiler (`src/compiler/`):** compiles `.ruta` to strict **TypeScript** (`--target ts`) AND idiomatic **Go** (`--target go`) with `context.WithTimeout` and typed capabilities.
+- **Official GBNF Grammar (`grammars/ruta.gbnf`):** 100% syntactically guaranteed LLM constrained decoding for llama.cpp, Ollama, and vLLM (`ruta grammar`).
+- **OWASP Security Engine:** `Untrusted<T>` taint tracking (SQLi, XSS, SSRF, Path Traversal), `uses` capability isolation, `limit` timeouts, exhaustive `match`, bounded `for`, `route`, `test`, and structured `--json` agent fixes.
 - **Safe Zero-Dep Stdlib (`src/stdlib/`):** `parse.*`, `sanitize.*`, `crypto.*`, `jwt.*`, `createCache`, `createQueue`.
-- **Live Dev Server & Watch (`src/runtime/`, `bin/ruta.mjs`):** `ruta dev` (hot-reload HTTP server), `ruta watch` (<10ms TS rebuild), `ruta test`, `ruta mcp`.
+- **Live Dev Server, Watch & MCP (`bin/ruta.mjs`):** `ruta dev`, `ruta watch` (<10ms TS rebuild), `ruta test`, `ruta mcp` (supports `ts` & `go`).
 - **Production Adapters (`src/adapters/`):** PostgreSQL/Supabase, Next.js/Hono/Edge Fetch API, Express middleware.
 - **VS Code & Cursor Extension (`editors/vscode-ruta/`):** Syntax highlighting for `.ruta`.
 
