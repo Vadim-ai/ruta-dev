@@ -240,6 +240,111 @@
       margin-top: 4px;
     }
 
+    /* Audience Cards (Built for how you ship) */
+    .aud-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 900px) { .aud-grid { grid-template-columns: 1fr; } }
+    .aud-card {
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.055), rgba(168, 85, 247, 0.05));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .aud-card:hover {
+      border-color: rgba(250, 204, 21, 0.45);
+      transform: translateY(-2px);
+    }
+    .aud-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--yellow);
+      background: rgba(250, 204, 21, 0.1);
+      border: 1px solid rgba(250, 204, 21, 0.3);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .aud-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+    .aud-lead {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+    .aud-card ul {
+      margin: 0 0 20px;
+      padding-left: 17px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+    .aud-card li { margin-bottom: 7px; }
+    .aud-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: var(--glass-strong);
+      border: 1px solid var(--border);
+      color: var(--yellow);
+      transition: all 0.15s ease;
+    }
+    .aud-cta:hover {
+      background: rgba(250, 204, 21, 0.14);
+      border-color: var(--yellow);
+    }
+
+    /* Roadmap Progress Bar */
+    .rm-progress-wrap {
+      margin-bottom: 20px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+    }
+    .rm-progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .rm-progress-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .rm-progress-fill {
+      width: 50%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--green), var(--yellow));
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.5);
+    }
+    .rm-card.done {
+      border-color: rgba(52, 211, 153, 0.38);
+      background: linear-gradient(160deg, rgba(52, 211, 153, 0.08), var(--glass));
+    }
+    .rm-card.done .rm-tag { color: var(--green); }
+
     /* Minimal 6 USP Grid */
     .usp-grid {
       display: grid;
@@ -623,9 +728,10 @@
         RUTA
       </a>
       <div class="nav-links">
+        <a href="#audience" data-i18n="nav_who">For Who</a>
         <a href="#playground" data-i18n="nav_compiler">Compiler</a>
         <a href="#calculator" data-i18n="nav_calc">Benchmarks</a>
-        <a href="#quickstart" data-i18n="nav_start">3 Steps</a>
+        <a href="#quickstart" data-i18n="nav_start">Get Ruta / MCP</a>
         <a href="#roadmap" data-i18n="nav_roadmap">Roadmap</a>
         <a href="https://github.com/Vadim-ai/ruta-dev" target="_blank" rel="noopener">GitHub</a>
         <a href="#donate" data-i18n="nav_donate">Donate</a>
@@ -664,8 +770,62 @@
       </div>
     </section>
 
+    <!-- 3 AUDIENCE CARDS (BUILT FOR HOW YOU SHIP) -->
+    <section id="audience" class="section" style="padding-top: 24px;">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="aud_title">Built for how you actually ship with AI</h2>
+          <div class="sub" data-i18n="aud_sub">Whether you’re building your first MVP or running a production backend.</div>
+        </div>
+      </div>
+
+      <div class="aud-grid">
+        <div class="aud-card">
+          <div>
+            <span class="aud-tag" data-i18n="a1_tag">Safe MVP in a weekend</span>
+            <h3 data-i18n="a1_t">Vibe-Coders &amp; Indie Founders</h3>
+            <p class="aud-lead" data-i18n="a1_lead">Ship your backend fast — without hidden security holes.</p>
+            <ul>
+              <li data-i18n="a1_1">Build APIs &amp; payment handlers in half the code inside Cursor or Claude Code</li>
+              <li data-i18n="a1_2">Ruta automatically stops AI from leaving data-leak or database bugs behind</li>
+              <li data-i18n="a1_3">Works right out of the box and exports clean TypeScript you own</li>
+            </ul>
+          </div>
+          <a href="#quickstart" class="aud-cta" data-i18n="a1_cta">Get CLI + 1-Line Prompt →</a>
+        </div>
+
+        <div class="aud-card">
+          <div>
+            <span class="aud-tag" data-i18n="a2_tag">Lower LLM spend, faster shipping</span>
+            <h3 data-i18n="a2_t">Startups &amp; Product Teams</h3>
+            <p class="aud-lead" data-i18n="a2_lead">Cut your AI coding bill without slowing down.</p>
+            <ul>
+              <li data-i18n="a2_1">~60% fewer tokens per backend task — your AI context lasts much longer</li>
+              <li data-i18n="a2_2">AI fixes mistakes in 1–2 tries instead of looping 5–6 times</li>
+              <li data-i18n="a2_3">Safely use faster, cheaper AI models for everyday backend features</li>
+            </ul>
+          </div>
+          <a href="#quickstart" class="aud-cta" data-i18n="a2_cta">Download Free MCP Server →</a>
+        </div>
+
+        <div class="aud-card">
+          <div>
+            <span class="aud-tag" data-i18n="a3_tag">Zero vendor lock-in (MIT)</span>
+            <h3 data-i18n="a3_t">Backend Devs &amp; Tech Leads</h3>
+            <p class="aud-lead" data-i18n="a3_lead">Add strict guardrails to high-risk endpoints — zero rewrite.</p>
+            <ul>
+              <li data-i18n="a3_1">Use .ruta only where it matters: auth, webhooks, file exports, external APIs</li>
+              <li data-i18n="a3_2">Compile-time OWASP protection (Untrusted&lt;T&gt;) + explicit uses permissions &amp; timeouts</li>
+              <li data-i18n="a3_3">Outputs readable, strict TypeScript into your existing repo — eject anytime</li>
+            </ul>
+          </div>
+          <a href="#playground" class="aud-cta" data-i18n="a3_cta">Test Compiler &amp; Eject to TS →</a>
+        </div>
+      </div>
+    </section>
+
     <!-- 6 COMPACT USPs -->
-    <section class="usp-grid">
+    <section class="usp-grid" style="margin-top: 28px;">
       <div class="usp-card">
         <div class="usp-dot">01 · Cost</div>
         <h3 data-i18n="u1_t">10× Lower AI Bills</h3>
@@ -815,37 +975,51 @@
       </div>
     </section>
 
-    <!-- 3 SIMPLE STEPS -->
+    <!-- 3 SIMPLE STEPS / HOW TO GET RUTA & MCP -->
     <section id="quickstart" class="section">
       <div class="section-head">
         <div>
-          <h2 data-i18n="qs_title">Start in 3 Steps</h2>
-          <div class="sub" data-i18n="qs_sub">Zero dependencies · Works with Cursor, Claude Code, Antigravity &amp; Codex</div>
+          <h2 data-i18n="qs_title">How to Get Ruta &amp; MCP (3 Steps)</h2>
+          <div class="sub" data-i18n="qs_sub">100% free MIT open-source · Install in 2 minutes · Need team setup? Email vadim.phobia@gmail.com</div>
         </div>
       </div>
 
       <div class="steps-grid">
         <div class="step-card">
-          <div class="step-num">STEP 01</div>
-          <h3 data-i18n="s1_t">Download Library</h3>
-          <p data-i18n="s1_d">Clone from GitHub and scaffold in seconds.</p>
-          <pre>git clone https://github.com/Vadim-ai/ruta-dev.git
-node ruta-dev/bin/ruta.mjs init app</pre>
+          <div class="step-num">STEP 01 · INSTALL</div>
+          <h3 data-i18n="s1_t">Download Library &amp; MCP</h3>
+          <p data-i18n="s1_d">Clone from GitHub (zero npm dependencies, Node.js 20+) and scaffold your first API:</p>
+          <pre id="installBox">git clone https://github.com/Vadim-ai/ruta-dev.git
+node ruta-dev/bin/ruta.mjs init my-app
+node ruta-dev/bin/ruta.mjs dev my-app/app.ruta</pre>
+          <button class="copy-btn" id="copyInstallBtn" style="margin-top:10px;" data-i18n="s1_btn">Copy Install</button>
         </div>
         <div class="step-card">
-          <div class="step-num">STEP 02</div>
-          <h3 data-i18n="s2_t">Paste Agent Prompt</h3>
-          <p data-i18n="s2_d">Give this 1-line rule to your AI agent (or connect MCP).</p>
-          <pre id="agentPromptBox">Write handlers in Ruta (.ruta), run `ruta check --json`, apply fixes, and compile to TypeScript.</pre>
-          <button class="copy-btn" id="copyPromptBtn" style="margin-top:10px;" data-i18n="s2_btn">Copy Prompt</button>
+          <div class="step-num">STEP 02 · CONNECT AI</div>
+          <h3 data-i18n="s2_t">Connect MCP or Paste Prompt</h3>
+          <p data-i18n="s2_d">Add Ruta MCP to Cursor / Claude Code / Antigravity so your agent checks &amp; compiles automatically:</p>
+          <pre id="mcpBox">{
+  "mcpServers": {
+    "ruta": { "command": "node", "args": ["./ruta-dev/bin/mcp-server.mjs"] }
+  }
+}</pre>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+            <button class="copy-btn" id="copyMcpBtn" data-i18n="s2_mcp">Copy MCP JSON</button>
+            <button class="copy-btn" id="copyPromptBtn" data-i18n="s2_btn">Copy 1-Line Prompt</button>
+          </div>
+          <span id="agentPromptBox" style="display:none;">Write backend handlers in Ruta (.ruta), run `ruta check --json`, apply any `fix`, and compile to TypeScript.</span>
         </div>
         <div class="step-card">
-          <div class="step-num">STEP 03</div>
-          <h3 data-i18n="s3_t">Save 10× Every Run</h3>
-          <p data-i18n="s3_d">Ship verified TypeScript with zero OWASP holes.</p>
+          <div class="step-num">STEP 03 · SHIP &amp; SAVE</div>
+          <h3 data-i18n="s3_t">Save 10× Every Generation</h3>
+          <p data-i18n="s3_d">Compile to clean TypeScript or reach out for custom Enterprise guardrails &amp; audit:</p>
           <pre>✔ -60% tokens per endpoint
-✔ 0 SQLi / XSS / SSRF
-✔ Clean TypeScript output</pre>
+✔ 0 SQLi / XSS / SSRF bugs
+✔ Clean TypeScript (eject anytime)</pre>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+            <a class="copy-btn" href="https://github.com/Vadim-ai/ruta-dev" target="_blank" rel="noopener">GitHub Repo →</a>
+            <a class="copy-btn" href="mailto:vadim.phobia@gmail.com?subject=Ruta%20Enterprise%20Setup" data-i18n="s3_contact">Team / Enterprise Help</a>
+          </div>
         </div>
       </div>
     </section>
@@ -904,49 +1078,58 @@ node ruta-dev/bin/ruta.mjs init app</pre>
       </div>
     </section>
 
-    <!-- ROADMAP -->
+    <!-- ROADMAP WITH LIVE PROGRESS -->
     <section id="roadmap" class="section">
       <div class="section-head">
         <div>
-          <h2 data-i18n="rm_title">Roadmap</h2>
-          <div class="sub" data-i18n="rm_sub">Open-source milestones</div>
+          <h2 data-i18n="rm_title">Roadmap &amp; Progress</h2>
+          <div class="sub" data-i18n="rm_sub">2 of 4 major milestones shipped — actively building toward v1.0</div>
         </div>
       </div>
+
+      <div class="rm-progress-wrap">
+        <div class="rm-progress-top">
+          <span data-i18n="rm_prog_lbl">Overall Progress to v1.0 Enterprise GA</span>
+          <span style="color: var(--yellow);">50% · v0.3.0 Live</span>
+        </div>
+        <div class="rm-progress-bar"><div class="rm-progress-fill"></div></div>
+      </div>
+
       <div class="roadmap-grid">
-        <div class="rm-card live">
-          <span class="rm-tag" data-i18n="rm1_tag">v0.2 · DONE</span>
+        <div class="rm-card done">
+          <span class="rm-tag" data-i18n="rm1_tag">✔ v0.2 · COMPLETED</span>
           <h3 data-i18n="rm1_t">Core &amp; OWASP</h3>
           <ul>
-            <li data-i18n="rm1_1">Python syntax → TS</li>
-            <li data-i18n="rm1_2">Taint &amp; Capabilities</li>
-            <li data-i18n="rm1_3">CLI, MCP &amp; Playground</li>
+            <li data-i18n="rm1_1">✔ Python syntax → TS</li>
+            <li data-i18n="rm1_2">✔ Taint &amp; Capabilities</li>
+            <li data-i18n="rm1_3">✔ CLI, MCP &amp; Playground</li>
           </ul>
         </div>
         <div class="rm-card live">
-          <span class="rm-tag" data-i18n="rm2_tag">v0.3 · LIVE NOW</span>
+          <span class="rm-tag" data-i18n="rm2_tag">⚡ v0.3 · LIVE NOW</span>
           <h3 data-i18n="rm2_t">Vibe-Coder DX</h3>
           <ul>
-            <li data-i18n="rm2_1">ruta dev hot-reload server</li>
-            <li data-i18n="rm2_2">VS Code / Cursor extension</li>
-            <li data-i18n="rm2_3">Safe stdlib: JWT, Cache, Queue</li>
+            <li data-i18n="rm2_1">✔ ruta dev hot-reload server</li>
+            <li data-i18n="rm2_2">✔ VS Code / Cursor extension</li>
+            <li data-i18n="rm2_3">✔ Safe stdlib: JWT, Cache, Queue</li>
           </ul>
         </div>
         <div class="rm-card">
-          <span class="rm-tag">v0.5 · Q2</span>
+          <span class="rm-tag" data-i18n="rm3_tag">○ v0.5 · NEXT (Q2)</span>
           <h3 data-i18n="rm3_t">Go &amp; WASM</h3>
           <ul>
-            <li data-i18n="rm3_1">Go &amp; WASI targets</li>
-            <li data-i18n="rm3_2">GBNF constrained decoding</li>
-            <li data-i18n="rm3_3">50-task AgentCost Bench</li>
+            <li data-i18n="rm3_1">○ Go &amp; WASI targets</li>
+            <li data-i18n="rm3_2">○ GBNF constrained decoding</li>
+            <li data-i18n="rm3_3">○ 50-task AgentCost Bench</li>
           </ul>
         </div>
         <div class="rm-card">
-          <span class="rm-tag">v1.0 · Q3</span>
+          <span class="rm-tag" data-i18n="rm4_tag">○ v1.0 · PLANNED (Q3)</span>
           <h3 data-i18n="rm4_t">Enterprise GA</h3>
           <ul>
-            <li data-i18n="rm4_1">Formal contracts</li>
-            <li data-i18n="rm4_2">Full IDE LSP server</li>
-            <li data-i18n="rm4_3">OWASP / SOC2 export</li>
+            <li data-i18n="rm4_1">○ Formal contracts</li>
+            <li data-i18n="rm4_2">○ Full IDE LSP server</li>
+            <li data-i18n="rm4_3">○ OWASP / SOC2 export</li>
           </ul>
         </div>
       </div>
@@ -993,7 +1176,27 @@ node ruta-dev/bin/ruta.mjs init app</pre>
 
     const I18N = {
       en: {
-        nav_compiler: 'Compiler', nav_calc: 'Benchmarks', nav_start: '3 Steps', nav_roadmap: 'Roadmap', nav_donate: 'Donate',
+        nav_who: 'For Who', nav_compiler: 'Compiler', nav_calc: 'Benchmarks', nav_start: 'Get Ruta / MCP', nav_roadmap: 'Roadmap', nav_donate: 'Donate',
+        aud_title: 'Built for how you actually ship with AI',
+        aud_sub: 'Whether you’re building your first MVP or running a production backend.',
+        a1_tag: 'Safe MVP in a weekend', a1_t: 'Vibe-Coders & Indie Founders',
+        a1_lead: 'Ship your backend fast — without hidden security holes.',
+        a1_1: 'Build APIs & payment handlers in half the code inside Cursor or Claude Code',
+        a1_2: 'Ruta automatically stops AI from leaving data-leak or database bugs behind',
+        a1_3: 'Works right out of the box and exports clean TypeScript you own',
+        a1_cta: 'Get CLI + 1-Line Prompt →',
+        a2_tag: 'Lower LLM spend, faster shipping', a2_t: 'Startups & Product Teams',
+        a2_lead: 'Cut your AI coding bill without slowing down.',
+        a2_1: '~60% fewer tokens per backend task — your AI context lasts much longer',
+        a2_2: 'AI fixes mistakes in 1–2 tries instead of looping 5–6 times',
+        a2_3: 'Safely use faster, cheaper AI models for everyday backend features',
+        a2_cta: 'Download Free MCP Server →',
+        a3_tag: 'Zero vendor lock-in (MIT)', a3_t: 'Backend Devs & Tech Leads',
+        a3_lead: 'Add strict guardrails to high-risk endpoints — zero rewrite.',
+        a3_1: 'Use .ruta only where it matters: auth, webhooks, file exports, external APIs',
+        a3_2: 'Compile-time OWASP protection (Untrusted<T>) + explicit uses permissions & timeouts',
+        a3_3: 'Outputs readable, strict TypeScript into your existing repo — eject anytime',
+        a3_cta: 'Test Compiler & Eject to TS →',
         hero_tag: 'AI-Native Backend Language · v0.3',
         hero_title: 'Code for AI.<br><span class="grad">10× Less. Zero Holes.</span>',
         hero_sub: 'Python readability. TypeScript output. Compile-time OWASP security.',
@@ -1013,25 +1216,46 @@ node ruta-dev/bin/ruta.mjs init app</pre>
         ctrl_ds: '<strong>Model Downscaling</strong> (fast LLM + compiler)',
         k1: 'Tokens', k2: 'TS / Py / Go', k2_s: '/ month', k3_s: '/ month', k4: 'Savings',
         th_task: 'Sandbox Task', th_lines: 'Lines (Ruta vs TS)', th_tokens: 'Tokens (Ruta vs TS)', th_red: 'Saved',
-        qs_title: 'Start in 3 Steps', qs_sub: 'Zero dependencies · Works with Cursor, Claude Code, Antigravity & Codex',
-        s1_t: 'Download Library', s1_d: 'Clone from GitHub and scaffold in seconds.',
-        s2_t: 'Paste Agent Prompt', s2_d: 'Give this 1-line rule to your AI agent (or connect MCP).', s2_btn: 'Copy Prompt',
-        s3_t: 'Save 10× Every Run', s3_d: 'Ship verified TypeScript with zero OWASP holes.',
+        qs_title: 'How to Get Ruta & MCP (3 Steps)', qs_sub: '100% free MIT open-source · Install in 2 minutes · Need team setup? Email vadim.phobia@gmail.com',
+        s1_t: 'Download Library & MCP', s1_d: 'Clone from GitHub (zero npm dependencies, Node.js 20+) and scaffold your first API:', s1_btn: 'Copy Install',
+        s2_t: 'Connect MCP or Paste Prompt', s2_d: 'Add Ruta MCP to Cursor / Claude Code / Antigravity so your agent checks & compiles automatically:', s2_mcp: 'Copy MCP JSON', s2_btn: 'Copy 1-Line Prompt',
+        s3_t: 'Save 10× Every Generation', s3_d: 'Compile to clean TypeScript or reach out for custom Enterprise guardrails & audit:', s3_contact: 'Team / Enterprise Help',
         cmp_title: 'Ruta vs Python vs Java', cmp_sub: 'Designed for AI agents from day one',
         cmp_h1: 'Criterion', c1: 'Tokens / endpoint', c2: 'Type Safety', c2_r: 'Strict (no any / null)', c2_p: 'Dynamic', c2_j: 'Static (NPE)',
         c3: 'OWASP Security', c3_r: 'Compile-time (Untrusted<T>)', c3_p: 'Manual', c3_j: 'Manual',
         c4: 'Prompt Injection Guard', c4_r: 'Capabilities (uses)', c4_p: 'None', c4_j: 'None',
         c5: 'Setup', c5_r: '2 min (zero deps)', c5_p: 'venv / pip', c5_j: 'JDK + Gradle',
-        rm_title: 'Roadmap', rm_sub: 'Open-source milestones',
-        rm1_tag: 'v0.2 · DONE', rm1_t: 'Core & OWASP', rm1_1: 'Python syntax → TS', rm1_2: 'Taint & Capabilities', rm1_3: 'CLI, MCP & Playground',
-        rm2_tag: 'v0.3 · LIVE NOW', rm2_t: 'Vibe-Coder DX', rm2_1: 'ruta dev hot-reload server', rm2_2: 'VS Code / Cursor extension', rm2_3: 'Safe stdlib: JWT, Cache, Queue',
-        rm3_t: 'Go & WASM', rm3_1: 'Go & WASI targets', rm3_2: 'GBNF constrained decoding', rm3_3: '50-task AgentCost Bench',
-        rm4_t: 'Enterprise GA', rm4_1: 'Formal contracts', rm4_2: 'Full IDE LSP server', rm4_3: 'OWASP / SOC2 export',
+        rm_title: 'Roadmap & Progress', rm_sub: '2 of 4 major milestones shipped — actively building toward v1.0',
+        rm_prog_lbl: 'Overall Progress to v1.0 Enterprise GA',
+        rm1_tag: '✔ v0.2 · COMPLETED', rm1_t: 'Core & OWASP', rm1_1: '✔ Python syntax → TS', rm1_2: '✔ Taint & Capabilities', rm1_3: '✔ CLI, MCP & Playground',
+        rm2_tag: '⚡ v0.3 · LIVE NOW', rm2_t: 'Vibe-Coder DX', rm2_1: '✔ ruta dev hot-reload server', rm2_2: '✔ VS Code / Cursor extension', rm2_3: '✔ Safe stdlib: JWT, Cache, Queue',
+        rm3_tag: '○ v0.5 · NEXT (Q2)', rm3_t: 'Go & WASM', rm3_1: '○ Go & WASI targets', rm3_2: '○ GBNF constrained decoding', rm3_3: '○ 50-task AgentCost Bench',
+        rm4_tag: '○ v1.0 · PLANNED (Q3)', rm4_t: 'Enterprise GA', rm4_1: '○ Formal contracts', rm4_2: '○ Full IDE LSP server', rm4_3: '○ OWASP / SOC2 export',
         don_title: 'Support Open-Source Ruta', don_desc: '100% free, MIT-licensed. Donations fund Go/WASM targets, IDE plugins, and open AI benchmarks.',
         don_btn: 'Donate via WebMoney',
       },
       ru: {
-        nav_compiler: 'Компилятор', nav_calc: 'Бенчмарки', nav_start: '3 шага', nav_roadmap: 'Roadmap', nav_donate: 'Донат',
+        nav_who: 'Для кого', nav_compiler: 'Компилятор', nav_calc: 'Бенчмарки', nav_start: 'Скачать / MCP', nav_roadmap: 'Roadmap', nav_donate: 'Донат',
+        aud_title: 'Создано для того, как вы реально разрабатываете с ИИ',
+        aud_sub: 'Собираете первый MVP или поддерживаете продакшен-бэкенд — Ruta встраивается в ваш процесс.',
+        a1_tag: 'Безопасный MVP за выходные', a1_t: 'Вайбкодеры и инди-фаундеры',
+        a1_lead: 'Запускай бэкенд быстро — без скрытых дыр в безопасности.',
+        a1_1: 'Пиши API и платёжные обработчики в 2 раза короче прямо в Cursor или Claude Code',
+        a1_2: 'Ruta сама не даёт ИИ оставить утечку данных или уязвимость базы данных',
+        a1_3: 'Работает из коробки и выдаёт чистый TypeScript, которым владеешь только ты',
+        a1_cta: 'Скачать CLI + промпт →',
+        a2_tag: 'Ниже счета за LLM, быстрее релизы', a2_t: 'Стартапы и продуктовые команды',
+        a2_lead: 'Сократи расходы на ИИ-разработку без потери скорости.',
+        a2_1: '~60% меньше токенов на бэкенд-задачу — контекста ИИ хватает намного дольше',
+        a2_2: 'Агент чинит ошибки за 1–2 попытки вместо 5–6 кругов отладки',
+        a2_3: 'Безопасно переводи рутинные задачи на быстрые и дешёвые LLM-модели',
+        a2_cta: 'Подключить бесплатный MCP →',
+        a3_tag: 'Нулевой vendor lock-in (MIT)', a3_t: 'Бэкенд-разработчики и техлиды',
+        a3_lead: 'Жёсткие гарантии на критичных эндпоинтах — без переписывания проекта.',
+        a3_1: 'Используй .ruta точечно: авторизация, вебхуки, экспорт файлов, внешние API',
+        a3_2: 'OWASP-защита при сборке (Untrusted<T>) + явные права uses и таймауты',
+        a3_3: 'Компилируется в читаемый строгий TypeScript прямо в твой репо — eject в любой момент',
+        a3_cta: 'Проверить компилятор и TS →',
         hero_tag: 'AI-Native язык для бэкенда · v0.3',
         hero_title: 'Код для ИИ.<br><span class="grad">В 10× дешевле. Ноль дыр.</span>',
         hero_sub: 'Синтаксис Python. Выход в TypeScript. Защита OWASP на этапе сборки.',
@@ -1051,20 +1275,21 @@ node ruta-dev/bin/ruta.mjs init app</pre>
         ctrl_ds: '<strong>Model Downscaling</strong> (быстрая LLM + компилятор)',
         k1: 'Токены', k2: 'TS / Py / Go', k2_s: '/ мес', k3_s: '/ мес', k4: 'Экономия',
         th_task: 'Задача песочницы', th_lines: 'Строк (Ruta vs TS)', th_tokens: 'Токенов (Ruta vs TS)', th_red: 'Экономия',
-        qs_title: 'Старт за 3 шага', qs_sub: 'Ноль зависимостей · Cursor, Claude Code, Antigravity и Codex',
-        s1_t: 'Скачай библиотеку', s1_d: 'Клонируй с GitHub и создай проект за секунды.',
-        s2_t: 'Вставь промпт агенту', s2_d: 'Передай эту строку ИИ-агенту (или подключи MCP).', s2_btn: 'Скопировать промпт',
-        s3_t: 'Экономь 10× каждый раз', s3_d: 'Получай чистый TypeScript без OWASP-уязвимостей.',
+        qs_title: 'Как получить Ruta и подключить MCP (3 шага)', qs_sub: 'Бесплатный Open Source (MIT) · Установка за 2 минуты · Нужна помощь команде? vadim.phobia@gmail.com',
+        s1_t: 'Скачай библиотеку и MCP', s1_d: 'Клонируй с GitHub (ноль зависимостей, Node.js 20+) и запусти первый API:', s1_btn: 'Скопировать команды',
+        s2_t: 'Подключи MCP или промпт', s2_d: 'Добавь Ruta MCP в Cursor / Claude Code / Antigravity, чтобы агент сам проверял и собирал код:', s2_mcp: 'Скопировать MCP JSON', s2_btn: 'Скопировать промпт',
+        s3_t: 'Экономь 10× на каждой задаче', s3_d: 'Собирай чистый TypeScript или напиши нам для корпоративного внедрения и аудита:', s3_contact: 'Помощь для команд',
         cmp_title: 'Ruta против Python и Java', cmp_sub: 'Создан для ИИ-агентов с первого дня',
         cmp_h1: 'Критерий', c1: 'Токенов / эндпоинт', c2: 'Типизация', c2_r: 'Строгая (без any / null)', c2_p: 'Динамическая', c2_j: 'Строгая (NPE)',
         c3: 'Защита OWASP', c3_r: 'На этапе сборки (Untrusted<T>)', c3_p: 'Вручную', c3_j: 'Вручную',
         c4: 'Защита от Prompt Injection', c4_r: 'Права (uses)', c4_p: 'Нет', c4_j: 'Нет',
         c5: 'Запуск', c5_r: '2 мин (ноль deps)', c5_p: 'venv / pip', c5_j: 'JDK + Gradle',
-        rm_title: 'Дорожная карта', rm_sub: 'Этапы развития Open Source',
-        rm1_tag: 'v0.2 · ГОТОВО', rm1_t: 'Ядро и OWASP', rm1_1: 'Синтаксис Python → TS', rm1_2: 'Taint и Capabilities', rm1_3: 'CLI, MCP и Playground',
-        rm2_tag: 'v0.3 · УЖЕ В РЕЛИЗЕ', rm2_t: 'Для вайбкодеров', rm2_1: 'Сервер ruta dev с hot-reload', rm2_2: 'Плагин VS Code / Cursor', rm2_3: 'Stdlib: JWT, Cache, Queue',
-        rm3_t: 'Go и WASM', rm3_1: 'Таргеты Go и WASI', rm3_2: 'GBNF constrained decoding', rm3_3: 'AgentCost Bench (50 задач)',
-        rm4_t: 'Enterprise v1.0', rm4_1: 'Формальные контракты', rm4_2: 'Полноценный LSP', rm4_3: 'Экспорт OWASP / SOC2',
+        rm_title: 'Дорожная карта и прогресс', rm_sub: 'Выполнено 2 из 4 крупных этапов — активно идём к v1.0',
+        rm_prog_lbl: 'Общий прогресс до Enterprise v1.0',
+        rm1_tag: '✔ v0.2 · ВЫПОЛНЕНО', rm1_t: 'Ядро и OWASP', rm1_1: '✔ Синтаксис Python → TS', rm1_2: '✔ Taint и Capabilities', rm1_3: '✔ CLI, MCP и Playground',
+        rm2_tag: '⚡ v0.3 · УЖЕ В РЕЛИЗЕ', rm2_t: 'Для вайбкодеров', rm2_1: '✔ Сервер ruta dev с hot-reload', rm2_2: '✔ Плагин VS Code / Cursor', rm2_3: '✔ Stdlib: JWT, Cache, Queue',
+        rm3_tag: '○ v0.5 · ДАЛЕЕ (Q2)', rm3_t: 'Go и WASM', rm3_1: '○ Таргеты Go и WASI', rm3_2: '○ GBNF constrained decoding', rm3_3: '○ AgentCost Bench (50 задач)',
+        rm4_tag: '○ v1.0 · В ПЛАНЕ (Q3)', rm4_t: 'Enterprise v1.0', rm4_1: '○ Формальные контракты', rm4_2: '○ Полноценный LSP', rm4_3: '○ Экспорт OWASP / SOC2',
         don_title: 'Поддержать Open-Source Ruta', don_desc: 'Полностью бесплатно под MIT. Донаты идут на Go/WASM, плагины IDE и открытые бенчмарки.',
         don_btn: 'Поддержать (WebMoney)',
       },
@@ -1273,12 +1498,18 @@ route POST "/api/webhooks/stripe" -> handle_webhook`,
       currentTab = t.dataset.tab;
       renderOutput();
     }));
-    document.getElementById('copyPromptBtn').addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(document.getElementById('agentPromptBox').textContent); } catch {}
-      const btn = document.getElementById('copyPromptBtn');
-      btn.textContent = lang === 'ru' ? 'Скопировано!' : 'Copied!';
-      setTimeout(() => { btn.textContent = I18N[lang].s2_btn; }, 1600);
-    });
+    function bindCopy(btnId, sourceId, i18nKey) {
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+      btn.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(document.getElementById(sourceId).textContent); } catch {}
+        btn.textContent = lang === 'ru' ? 'Скопировано!' : 'Copied!';
+        setTimeout(() => { btn.textContent = I18N[lang][i18nKey]; }, 1600);
+      });
+    }
+    bindCopy('copyInstallBtn', 'installBox', 's1_btn');
+    bindCopy('copyMcpBtn', 'mcpBox', 's2_mcp');
+    bindCopy('copyPromptBtn', 'agentPromptBox', 's2_btn');
 
     editor.addEventListener('input', runCompile);
     benchSelect.addEventListener('change', updateCalculator);
