@@ -1,16 +1,16 @@
 {
-  "name": "ruta-lang",
+  "name": "ruta-dev",
   "version": "0.2.0",
   "description": "Ruta — The first AI-native, secure-by-construction backend programming language that compiles to TypeScript.",
   "type": "module",
   "author": "Vadim <vadim.phobia@gmail.com>",
-  "homepage": "https://github.com/vadim-ai/ruta-lang",
+  "homepage": "https://ruta-dev.space",
   "repository": {
     "type": "git",
-    "url": "https://github.com/vadim-ai/ruta-lang.git"
+    "url": "https://github.com/vadim-ai/ruta-dev.git"
   },
   "bugs": {
-    "url": "https://github.com/vadim-ai/ruta-lang/issues",
+    "url": "https://github.com/vadim-ai/ruta-dev/issues",
     "email": "vadim.phobia@gmail.com"
   },
   "bin": {

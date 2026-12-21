@@ -7,7 +7,7 @@
 - Zero-dependency CLI (`ruta init`, `ruta check --json`, `ruta compile`), MCP server (`bin/mcp-server.mjs`), Browser Playground, and Sandbox Benchmark.
 
 ## v0.3 — Vibe-Coder DX (Q1)
-- Publish `ruta-lang` on npm (`npx ruta-lang init`).
+- Publish `ruta-dev` on npm (`npx ruta-dev init`).
 - VS Code & Cursor syntax highlighting extension.
 - Built-in `ruta dev` hot-reload HTTP server runner.
 - Expanded safe standard library (`jwt`, `cache`, `queue`).

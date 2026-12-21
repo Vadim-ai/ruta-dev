@@ -36,5 +36,5 @@ Ruta compiles to clean, readable, strict **TypeScript** with no proprietary runt
 ---
 
 ## 5. Security Contact & Repository
-- **GitHub:** https://github.com/vadim-ai/ruta-lang
+- **GitHub:** https://github.com/vadim-ai/ruta-dev
 - **Security & Enterprise Inquiries:** vadim.phobia@gmail.com

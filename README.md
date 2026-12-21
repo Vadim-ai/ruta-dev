@@ -1,4 +1,4 @@
-# Ruta (`ruta-lang`)
+# Ruta (`ruta-dev`)
 
 > **The first AI-native, secure-by-construction backend language that compiles to TypeScript.**  
 > Python readability + TypeScript types + Go strictness + built-in OWASP security. **10× lower AI-agent coding costs.**
@@ -7,8 +7,8 @@
 
 1. **Download / Clone (zero dependencies, Node.js 20+):**
    ```bash
-   git clone https://github.com/vadim-ai/ruta-lang.git
-   cd ruta-lang
+   git clone https://github.com/vadim-ai/ruta-dev.git
+   cd ruta-dev
    node bin/ruta.mjs init my-app
    ```
 2. **Use the 1-line AI Agent Prompt (or connect our built-in MCP server):**
@@ -27,7 +27,8 @@
 - [Agent SKILL](skills/ruta/SKILL.md)
 
 ## Support & Contact
-- **GitHub:** https://github.com/vadim-ai/ruta-lang
+- **Website & Live Playground:** https://ruta-dev.space
+- **GitHub:** https://github.com/vadim-ai/ruta-dev
 - **Contact / Enterprise / Partnerships:** vadim.phobia@gmail.com
 - **Support Open-Source Development (WebMoney):** https://donate.webmoney.com/w/MTRCWd1Ngfg2faiJ5RjQxu
 

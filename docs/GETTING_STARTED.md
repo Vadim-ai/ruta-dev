@@ -8,8 +8,8 @@ Built for **vibe-coders** and **engineering teams** running AI agents (Cursor, C
 ## Step 1: Clone & Scaffold a Project (10 seconds)
 
 ```bash
-git clone https://github.com/vadim-ai/ruta-lang.git
-cd ruta-lang
+git clone https://github.com/vadim-ai/ruta-dev.git
+cd ruta-dev
 node bin/ruta.mjs init my-app
 cd my-app
 ```
@@ -43,7 +43,7 @@ Add to your Cursor, Claude Code, Antigravity, or Codex MCP config:
 ```json
 {
   "mcpServers": {
-    "ruta-lang": {
+    "ruta-dev": {
       "command": "node",
       "args": ["/absolute/path/to/bin/mcp-server.mjs"]
     }
