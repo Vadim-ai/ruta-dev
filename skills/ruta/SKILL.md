@@ -1,9 +1,9 @@
 ---
 name: ruta
-description: Write, verify, and compile Ruta v0.2 (.ruta) code — an AI-native, secure-by-construction language that compiles to TypeScript.
+description: Write, verify, and compile Ruta v0.4 (.ruta) code — an AI-native, secure-by-construction backend language that compiles to TypeScript.
 ---
 
-# Ruta v0.2 Agent Skill
+# Ruta v0.4 Agent Skill
 
 Use Ruta (`.ruta`) to write concise, statically verified, secure backend and business logic with minimal tokens and zero OWASP/PHP-class vulnerabilities.
 

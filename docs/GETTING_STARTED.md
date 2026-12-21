@@ -1,58 +1,67 @@
-# Ruta — Getting Started in 2 Minutes
+# Ruta v0.4 — Getting Started (2-Minute Setup)
 
-Built for **vibe-coders** and **engineering teams** running AI agents (Cursor, Claude Code, Antigravity, Codex).  
+Built for **vibe-coders**, **startups**, and **backend teams** shipping with AI agents (Cursor, Claude Code, Antigravity, Codex).  
 **Requirements:** Node.js 20+ only. Zero external dependencies, no `npm install` needed.
 
 ---
 
-## Step 1: Clone & Scaffold a Project (10 seconds)
+## Step 1: Clone & Launch Your First Live API
 
 ```bash
-git clone https://github.com/vadim-ai/ruta-dev.git
-cd ruta-dev
-node bin/ruta.mjs init my-app
-cd my-app
+git clone https://github.com/Vadim-ai/ruta-dev.git
+node ruta-dev/bin/ruta.mjs init my-app
+node ruta-dev/bin/ruta.mjs dev my-app/app.ruta
 ```
 
-This creates:
-- `app.ruta` — a safe-by-construction API handler (`route`, `match`, `Untrusted<T>`, `uses`, `limit`).
-- `.cursorrules` — ready-to-use rules for your AI coding agent.
+Open `http://127.0.0.1:3000/api/users/550e8400-e29b-41d4-a716-446655440000` — your safe API is live with hot-reload!
 
 ---
 
-## Step 2: Check Security & Compile to TypeScript
+## Step 2: Connect Ruta MCP to Your AI Editor
 
-```bash
-# Run OWASP Taint & Capability check
-node ../bin/ruta.mjs check app.ruta
-
-# Machine-readable JSON diagnostics for AI agents
-node ../bin/ruta.mjs check app.ruta --json
-
-# Compile to clean, ejectable TypeScript
-node ../bin/ruta.mjs compile app.ruta --out app.ts
-```
-
----
-
-## Step 3: Connect to Your AI Agent (MCP or Prompt)
-
-### Option A: Zero-Dependency MCP Server
-Add to your Cursor, Claude Code, Antigravity, or Codex MCP config:
+Add this to Cursor, Claude Code, Antigravity, or Codex MCP settings:
 
 ```json
 {
   "mcpServers": {
-    "ruta-dev": {
+    "ruta": {
       "command": "node",
-      "args": ["/absolute/path/to/bin/mcp-server.mjs"]
+      "args": ["/absolute/path/to/ruta-dev/bin/ruta.mjs", "mcp"]
     }
   }
 }
 ```
 
-Your agent immediately gets `ruta_check`, `ruta_compile`, and `ruta_economics`.
+Your AI agent gets 3 native tools:
+- `ruta_check` — OWASP security audit + exact JSON `fix` hints.
+- `ruta_compile` — compiles `.ruta` to strict TypeScript.
+- `ruta_economics` — calculates token & dollar savings.
 
-### Option B: 1-Line Prompt / SKILL
-Copy `skills/ruta/SKILL.md` into your agent skills folder, or paste:
+Or paste this 1-line prompt into any AI chat:
 > `Write backend handlers in Ruta (.ruta), run ruta check --json, apply any fix, and compile to TypeScript.`
+
+---
+
+## Step 3: Watch, Test & Plug Into Production
+
+```bash
+# Run inline test blocks
+node ruta-dev/bin/ruta.mjs test my-app/app.ruta
+
+# Auto-compile .ruta -> .ts on every save (<10ms)
+node ruta-dev/bin/ruta.mjs watch my-app/app.ruta --out my-app/app.ts
+```
+
+Use our zero-dependency adapters in `src/adapters/index.mjs` to mount compiled routes directly into **PostgreSQL/Supabase** (`createPostgresCap`), **Next.js / Hono / Edge** (`createFetchHandler`), or **Express** (`createExpressMiddleware`).
+
+---
+
+## Optional: Install VS Code / Cursor Syntax Highlighting
+
+```bash
+# VS Code
+cp -r ruta-dev/editors/vscode-ruta ~/.vscode/extensions/ruta-lang-vscode-0.4.0
+
+# Cursor
+cp -r ruta-dev/editors/vscode-ruta ~/.cursor/extensions/ruta-lang-vscode-0.4.0
+```

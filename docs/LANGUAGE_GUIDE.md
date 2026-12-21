@@ -1,4 +1,4 @@
-# Ruta v0.2 — Language Guide
+# Ruta v0.4 — Language Guide
 
 **Ruta** (`.ruta`) combines **Python** readability, **TypeScript** union/record types, **Go** explicit error handling, and **compile-time OWASP security**.
 

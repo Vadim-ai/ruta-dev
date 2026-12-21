@@ -1,34 +1,48 @@
-# Ruta (`ruta-dev`)
+# Ruta (`ruta-dev`) — v0.4.0
 
 > **The first AI-native, secure-by-construction backend language that compiles to TypeScript.**  
 > Python readability + TypeScript types + Go strictness + built-in OWASP security. **10× lower AI-agent coding costs.**
 
-## Start in 3 Simple Steps
+## Start in 3 Working Steps (Zero Dependencies, Node.js 20+)
 
-1. **Download / Clone (zero dependencies, Node.js 20+):**
+1. **Clone & Scaffold:**
    ```bash
-   git clone https://github.com/vadim-ai/ruta-dev.git
-   cd ruta-dev
-   node bin/ruta.mjs init my-app
+   git clone https://github.com/Vadim-ai/ruta-dev.git
+   node ruta-dev/bin/ruta.mjs init my-app
+   node ruta-dev/bin/ruta.mjs dev my-app/app.ruta
    ```
-2. **Use the 1-line AI Agent Prompt (or connect our built-in MCP server):**
-   > `Write backend handlers in Ruta (.ruta), run ruta check --json, apply any fix, and compile to TypeScript.`
-3. **Save 10× on Every Generation:**
-   - **-60% fewer tokens** (measured in `sandbox/benchmark-results.json`).
-   - **1.5 iterations** instead of 4–6 thanks to structured JSON `fix` diagnostics.
-   - **0 PHP-class security holes** (`Untrusted<T>` taint tracking + `uses` capability isolation).
-   - **Zero vendor lock-in** — ejects to clean TypeScript anytime.
+2. **Connect MCP to Cursor / Claude Code / Antigravity:**
+   ```json
+   {
+     "mcpServers": {
+       "ruta": { "command": "node", "args": ["./ruta-dev/bin/ruta.mjs", "mcp"] }
+     }
+   }
+   ```
+3. **Compile & Ship to Production:**
+   ```bash
+   node ruta-dev/bin/ruta.mjs check my-app/app.ruta --json
+   node ruta-dev/bin/ruta.mjs watch my-app/app.ruta --out my-app/app.ts
+   ```
+   Use built-in adapters in `src/adapters/index.mjs` (`createPostgresCap`, `createFetchHandler`, `createExpressMiddleware`) for PostgreSQL/Supabase, Next.js App Router, Hono, and Express.
+
+## What's in v0.4.0
+- **Compiler & OWASP Engine (`src/compiler/`):** `Untrusted<T>` taint tracking (SQLi, XSS, SSRF, Path Traversal), `uses` capability isolation, `limit` timeouts, exhaustive `match`, bounded `for`, `route`, `test`, and structured `--json` agent fixes.
+- **Safe Zero-Dep Stdlib (`src/stdlib/`):** `parse.*`, `sanitize.*`, `crypto.*`, `jwt.*`, `createCache`, `createQueue`.
+- **Live Dev Server & Watch (`src/runtime/`, `bin/ruta.mjs`):** `ruta dev` (hot-reload HTTP server), `ruta watch` (<10ms TS rebuild), `ruta test`, `ruta mcp`.
+- **Production Adapters (`src/adapters/`):** PostgreSQL/Supabase, Next.js/Hono/Edge Fetch API, Express middleware.
+- **VS Code & Cursor Extension (`editors/vscode-ruta/`):** Syntax highlighting for `.ruta`.
 
 ## Documentation (English)
-- [Getting Started (2-Minute Setup)](docs/GETTING_STARTED.md)
-- [Language Guide v0.2](docs/LANGUAGE_GUIDE.md)
+- [Getting Started (3-Step Setup)](docs/GETTING_STARTED.md)
+- [Language Guide v0.4](docs/LANGUAGE_GUIDE.md)
 - [Enterprise Security & OWASP Matrix](docs/SECURITY_ENTERPRISE.md)
-- [Public Roadmap](docs/ROADMAP.md)
+- [Public Roadmap & Changelog](docs/ROADMAP.md)
 - [Agent SKILL](skills/ruta/SKILL.md)
 
 ## Support & Contact
 - **Website & Live Playground:** https://ruta-dev.space
-- **GitHub:** https://github.com/vadim-ai/ruta-dev
+- **GitHub:** https://github.com/Vadim-ai/ruta-dev
 - **Contact / Enterprise / Partnerships:** vadim.phobia@gmail.com
 - **Support Open-Source Development (WebMoney):** https://donate.webmoney.com/w/MTRCWd1Ngfg2faiJ5RjQxu
 

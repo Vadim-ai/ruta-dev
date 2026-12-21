@@ -73,6 +73,60 @@
       align-items: center;
       gap: 10px;
     }
+    .ver-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--yellow);
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 2px;
+    }
+    .docs-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .doc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+    .doc-link:hover { border-color: var(--yellow); color: var(--yellow); }
+    .ver-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .ver-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .ver-chip.latest {
+      border-color: rgba(250, 204, 21, 0.45);
+      color: var(--text);
+    }
+    .ver-chip strong { color: var(--yellow); font-family: var(--mono); }
+
     .logo-mark {
       width: 28px;
       height: 28px;
@@ -800,7 +854,7 @@
           <path d="M20 48V16H35.5C41.8 16 46 19.8 46 25.5C46 30.2 43.1 33.6 38.4 34.7L47 48H39.2L31.6 35.6H26.4V48H20ZM26.4 30.2H34.8C37.9 30.2 39.6 28.5 39.6 25.7C39.6 22.9 37.9 21.4 34.8 21.4H26.4V30.2Z" fill="url(#rutaGrad)"/>
           <circle cx="48" cy="16" r="3.5" fill="#facc15"/>
         </svg>
-        RUTA
+        RUTA <span class="ver-pill">v0.4.0</span>
       </a>
       <div class="nav-links">
         <a href="#audience" data-i18n="nav_who">For Who</a>
@@ -1017,11 +1071,11 @@
           <div class="control">
             <label><span data-i18n="ctrl_src">Dataset</span></label>
             <select id="benchSelect">
-              <option value="avg">Sandbox Average (-60% tokens)</option>
-              <option value="user_api">User Auth &amp; DB API (-63%)</option>
-              <option value="stripe_webhook">Stripe Webhook (-61%)</option>
-              <option value="rbac_notify">RBAC + Notify (-55%)</option>
-              <option value="live">Live Editor Code</option>
+              <option value="avg" data-i18n="opt_avg">Sandbox Average (-60% tokens)</option>
+              <option value="user_api" data-i18n="opt_api">User Auth &amp; DB API (-63%)</option>
+              <option value="stripe_webhook" data-i18n="opt_hook">Stripe Webhook (-61%)</option>
+              <option value="rbac_notify" data-i18n="opt_rbac">RBAC + Notify (-55%)</option>
+              <option value="live" data-i18n="opt_live">Live Editor Code</option>
             </select>
           </div>
           <div class="control">
@@ -1091,11 +1145,12 @@
       <div class="steps-grid">
         <div class="step-card">
           <div class="step-top">
-            <div class="step-num">STEP 01 · INSTALL</div>
-            <h3 data-i18n="s1_t">One-Command Start</h3>
-            <p data-i18n="s1_d">No git clone needed — scaffold &amp; launch a live API in seconds (Node.js 20+):</p>
-            <pre id="installBox">npx ruta-dev init my-app
-npx ruta-dev dev my-app/app.ruta</pre>
+            <div class="step-num" data-i18n="st1_num">STEP 01 · INSTALL &amp; RUN</div>
+            <h3 data-i18n="s1_t">Clone &amp; Launch Live API</h3>
+            <p data-i18n="s1_d">Works right now with Node.js 20+ (zero npm dependencies, instant hot-reload):</p>
+            <pre id="installBox">git clone https://github.com/Vadim-ai/ruta-dev.git
+node ruta-dev/bin/ruta.mjs init my-app
+node ruta-dev/bin/ruta.mjs dev my-app/app.ruta</pre>
           </div>
           <div class="step-actions">
             <button class="copy-btn" id="copyInstallBtn" data-i18n="s1_btn">Copy Command</button>
@@ -1103,12 +1158,12 @@ npx ruta-dev dev my-app/app.ruta</pre>
         </div>
         <div class="step-card">
           <div class="step-top">
-            <div class="step-num">STEP 02 · CONNECT AI</div>
-            <h3 data-i18n="s2_t">1-Line MCP for Cursor / Claude</h3>
+            <div class="step-num" data-i18n="st2_num">STEP 02 · CONNECT AI</div>
+            <h3 data-i18n="s2_t">Connect MCP to Cursor / Claude</h3>
             <p data-i18n="s2_d">Paste into your AI editor MCP config — your agent checks &amp; compiles automatically:</p>
             <pre id="mcpBox">{
   "mcpServers": {
-    "ruta": { "command": "npx", "args": ["-y", "ruta-dev", "mcp"] }
+    "ruta": { "command": "node", "args": ["./ruta-dev/bin/ruta.mjs", "mcp"] }
   }
 }</pre>
           </div>
@@ -1120,18 +1175,25 @@ npx ruta-dev dev my-app/app.ruta</pre>
         </div>
         <div class="step-card">
           <div class="step-top">
-            <div class="step-num">STEP 03 · SHIP &amp; SAVE</div>
-            <h3 data-i18n="s3_t">Save 10× Every Generation</h3>
-            <p data-i18n="s3_d">Drop compiled TypeScript into Postgres, Next.js, Hono or Express — zero lock-in:</p>
-            <pre>✔ -60% tokens per endpoint
-✔ 0 SQLi / XSS / SSRF bugs
-✔ Postgres &amp; Next.js adapters</pre>
+            <div class="step-num" data-i18n="st3_num">STEP 03 · WATCH &amp; SHIP</div>
+            <h3 data-i18n="s3_t">Compile to Production TS</h3>
+            <p data-i18n="s3_d">Auto-compile on save (&lt;10ms) and mount into Postgres, Next.js, Hono or Express:</p>
+            <pre id="watchBox">node ruta-dev/bin/ruta.mjs watch my-app/app.ruta
+✔ -60% tokens · 0 OWASP bugs
+✔ Postgres &amp; Next.js adapters included</pre>
           </div>
           <div class="step-actions">
-            <a class="copy-btn" href="https://github.com/Vadim-ai/ruta-dev" target="_blank" rel="noopener">GitHub →</a>
+            <a class="copy-btn" href="https://github.com/Vadim-ai/ruta-dev/tree/main/docs" target="_blank" rel="noopener" data-i18n="s3_docs">Read Docs →</a>
             <a class="copy-btn" href="mailto:vadim.phobia@gmail.com?subject=Ruta%20Enterprise%20Setup" data-i18n="s3_contact">Team Help</a>
           </div>
         </div>
+      </div>
+
+      <div class="docs-strip">
+        <a class="doc-link" href="https://github.com/Vadim-ai/ruta-dev/blob/main/docs/GETTING_STARTED.md" target="_blank" rel="noopener" data-i18n="doc_gs">📘 Getting Started</a>
+        <a class="doc-link" href="https://github.com/Vadim-ai/ruta-dev/blob/main/docs/LANGUAGE_GUIDE.md" target="_blank" rel="noopener" data-i18n="doc_lg">📐 Language Guide v0.4</a>
+        <a class="doc-link" href="https://github.com/Vadim-ai/ruta-dev/blob/main/docs/SECURITY_ENTERPRISE.md" target="_blank" rel="noopener" data-i18n="doc_sec">🛡️ OWASP &amp; Enterprise</a>
+        <a class="doc-link" href="https://github.com/Vadim-ai/ruta-dev/blob/main/skills/ruta/SKILL.md" target="_blank" rel="noopener" data-i18n="doc_sk">🤖 Agent SKILL.md</a>
       </div>
     </section>
 
@@ -1244,6 +1306,12 @@ npx ruta-dev dev my-app/app.ruta</pre>
           </ul>
         </div>
       </div>
+
+      <div id="versions" class="ver-bar">
+        <a class="ver-chip latest" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v0.4.0" target="_blank" rel="noopener"><strong>v0.4.0</strong> <span data-i18n="ver_4">Latest · ruta mcp, watch, Postgres &amp; Next.js adapters</span></a>
+        <a class="ver-chip" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v0.3.0" target="_blank" rel="noopener"><strong>v0.3.0</strong> <span data-i18n="ver_3">ruta dev, test runner, stdlib &amp; VS Code plugin</span></a>
+        <a class="ver-chip" href="https://github.com/Vadim-ai/ruta-dev/releases" target="_blank" rel="noopener"><strong>v0.2.0</strong> <span data-i18n="ver_2">Initial compiler, OWASP Taint &amp; Capabilities</span></a>
+      </div>
     </section>
 
     <!-- DONATE -->
@@ -1323,13 +1391,17 @@ npx ruta-dev dev my-app/app.ruta</pre>
         pre_api: 'Safe API', pre_sqli: 'SQL Injection', pre_owasp: 'XSS + SSRF + Path', pre_leak: 'Secret Leak', pre_hook: 'Stripe Webhook',
         calc_title: 'Sandbox Benchmarks & 10× Calculator', calc_sub: 'Measured on real tasks: Ruta vs production TypeScript + Zod',
         ctrl_src: 'Dataset', ctrl_tasks: 'Tasks / month', ctrl_price: 'Flagship LLM ($/1M)',
+        opt_avg: 'Sandbox Average (-60% tokens)', opt_api: 'User Auth & DB API (-63%)', opt_hook: 'Stripe Webhook (-61%)', opt_rbac: 'RBAC + Notify (-55%)', opt_live: 'Live Editor Code',
         ctrl_ds: '<strong>Model Downscaling</strong> (fast LLM + compiler)',
         k1: 'Tokens', k2: 'TS / Py / Go', k2_s: '/ month', k3_s: '/ month', k4: 'Savings',
         th_task: 'Sandbox Task', th_lines: 'Lines (Ruta vs TS)', th_tokens: 'Tokens (Ruta vs TS)', th_red: 'Saved',
         qs_title: 'How to Get Ruta & MCP (3 Steps)', qs_sub: '100% free MIT open-source · Install in 2 minutes · Need team setup? Email vadim.phobia@gmail.com',
-        s1_t: 'One-Command Start', s1_d: 'No git clone needed — scaffold & launch a live API in seconds (Node.js 20+):', s1_btn: 'Copy Command',
-        s2_t: '1-Line MCP for Cursor / Claude', s2_d: 'Paste into your AI editor MCP config — your agent checks & compiles automatically:', s2_mcp: 'Copy MCP JSON', s2_btn: 'Copy Prompt',
-        s3_t: 'Save 10× Every Generation', s3_d: 'Drop compiled TypeScript into Postgres, Next.js, Hono or Express — zero lock-in:', s3_contact: 'Team Help',
+        st1_num: 'STEP 01 · INSTALL & RUN', st2_num: 'STEP 02 · CONNECT AI', st3_num: 'STEP 03 · WATCH & SHIP',
+        s1_t: 'Clone & Launch Live API', s1_d: 'Works right now with Node.js 20+ (zero npm dependencies, instant hot-reload):', s1_btn: 'Copy Command',
+        s2_t: 'Connect MCP to Cursor / Claude', s2_d: 'Paste into your AI editor MCP config — your agent checks & compiles automatically:', s2_mcp: 'Copy MCP JSON', s2_btn: 'Copy Prompt',
+        s3_t: 'Compile to Production TS', s3_d: 'Auto-compile on save (<10ms) and mount into Postgres, Next.js, Hono or Express:', s3_docs: 'Read Docs →', s3_contact: 'Team Help',
+        doc_gs: '📘 Getting Started', doc_lg: '📐 Language Guide v0.4', doc_sec: '🛡️ OWASP & Enterprise', doc_sk: '🤖 Agent SKILL.md',
+        ver_4: 'Latest · ruta mcp, watch, Postgres & Next.js adapters', ver_3: 'ruta dev, test runner, stdlib & VS Code plugin', ver_2: 'Initial compiler, OWASP Taint & Capabilities',
         cmp_title: 'Ruta vs Python vs Java', cmp_sub: 'Designed for AI agents from day one',
         cmp_h1: 'Criterion', c1: 'Tokens / endpoint', c2: 'Type Safety', c2_r: 'Strict (no any / null)', c2_p: 'Dynamic', c2_j: 'Static (NPE)',
         c3: 'OWASP Security', c3_r: 'Compile-time (Untrusted<T>)', c3_p: 'Manual', c3_j: 'Manual',
@@ -1381,13 +1453,17 @@ npx ruta-dev dev my-app/app.ruta</pre>
         pre_api: 'Безопасный API', pre_sqli: 'SQL-инъекция', pre_owasp: 'XSS + SSRF + Path', pre_leak: 'Утечка ключа', pre_hook: 'Stripe Webhook',
         calc_title: 'Бенчмарки песочницы и калькулятор ×10', calc_sub: 'Реальные замеры: Ruta против продакшен TypeScript + Zod',
         ctrl_src: 'Датасет', ctrl_tasks: 'Задач / мес', ctrl_price: 'Флагман LLM ($/1M)',
+        opt_avg: 'Среднее песочницы (-60% токенов)', opt_api: 'API пользователей + БД (-63%)', opt_hook: 'Webhook Stripe (-61%)', opt_rbac: 'RBAC + рассылка (-55%)', opt_live: 'Код из редактора выше',
         ctrl_ds: '<strong>Model Downscaling</strong> (быстрая LLM + компилятор)',
         k1: 'Токены', k2: 'TS / Py / Go', k2_s: '/ мес', k3_s: '/ мес', k4: 'Экономия',
         th_task: 'Задача песочницы', th_lines: 'Строк (Ruta vs TS)', th_tokens: 'Токенов (Ruta vs TS)', th_red: 'Экономия',
         qs_title: 'Как получить Ruta и подключить MCP (3 шага)', qs_sub: 'Бесплатный Open Source (MIT) · Установка за 2 минуты · Нужна помощь команде? vadim.phobia@gmail.com',
-        s1_t: 'Запуск одной командой', s1_d: 'Без git clone — создай и подними живой API за секунды (Node.js 20+):', s1_btn: 'Скопировать',
-        s2_t: 'MCP в 1 строку для Cursor / Claude', s2_d: 'Вставь в конфиг MCP редактора — агент сам проверяет и компилирует код:', s2_mcp: 'Скопировать MCP', s2_btn: 'Промпт',
-        s3_t: 'Экономь 10× на каждой задаче', s3_d: 'Подключай готовый TypeScript к Postgres, Next.js, Hono или Express:', s3_contact: 'Помощь командам',
+        st1_num: 'ШАГ 01 · УСТАНОВКА И ЗАПУСК', st2_num: 'ШАГ 02 · ПОДКЛЮЧЕНИЕ ИИ', st3_num: 'ШАГ 03 · СБОРКА И ПРОД',
+        s1_t: 'Скачай и запусти живой API', s1_d: 'Работает прямо сейчас на Node.js 20+ (ноль зависимостей, мгновенный hot-reload):', s1_btn: 'Скопировать',
+        s2_t: 'Подключи MCP к Cursor / Claude', s2_d: 'Вставь в конфиг MCP редактора — агент сам проверяет и компилирует код:', s2_mcp: 'Скопировать MCP', s2_btn: 'Промпт',
+        s3_t: 'Собирай в продакшен TypeScript', s3_d: 'Авто-сборка за <10мс и готовые адаптеры для Postgres, Next.js, Hono и Express:', s3_docs: 'Документация →', s3_contact: 'Помощь командам',
+        doc_gs: '📘 Быстрый старт (EN)', doc_lg: '📐 Справочник v0.4 (EN)', doc_sec: '🛡️ OWASP и Enterprise (EN)', doc_sk: '🤖 Agent SKILL.md',
+        ver_4: 'Актуальная · ruta mcp, watch, адаптеры Postgres и Next.js', ver_3: 'ruta dev, тесты, stdlib и плагин VS Code', ver_2: 'Первое ядро, OWASP Taint и Capabilities',
         cmp_title: 'Ruta против Python и Java', cmp_sub: 'Создан для ИИ-агентов с первого дня',
         cmp_h1: 'Критерий', c1: 'Токенов / эндпоинт', c2: 'Типизация', c2_r: 'Строгая (без any / null)', c2_p: 'Динамическая', c2_j: 'Строгая (NPE)',
         c3: 'Защита OWASP', c3_r: 'На этапе сборки (Untrusted<T>)', c3_p: 'Вручную', c3_j: 'Вручную',
