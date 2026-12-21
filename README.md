@@ -5,24 +5,23 @@
 
 ## Start in 3 Working Steps (Zero Dependencies, Node.js 20+)
 
-1. **Clone & Scaffold:**
+1. **Scaffold & Run Live (no git clone needed):**
    ```bash
-   git clone https://github.com/Vadim-ai/ruta-dev.git
-   node ruta-dev/bin/ruta.mjs init my-app
-   node ruta-dev/bin/ruta.mjs dev my-app/app.ruta
+   npx ruta-dev init my-app
+   npx ruta-dev dev my-app/app.ruta
    ```
 2. **Connect MCP to Cursor / Claude Code / Antigravity:**
    ```json
    {
      "mcpServers": {
-       "ruta": { "command": "node", "args": ["./ruta-dev/bin/ruta.mjs", "mcp"] }
+       "ruta": { "command": "npx", "args": ["-y", "ruta-dev", "mcp"] }
      }
    }
    ```
 3. **Compile & Ship to Production:**
    ```bash
-   node ruta-dev/bin/ruta.mjs check my-app/app.ruta --json
-   node ruta-dev/bin/ruta.mjs watch my-app/app.ruta --out my-app/app.ts
+   npx ruta-dev check my-app/app.ruta --json
+   npx ruta-dev watch my-app/app.ruta --out my-app/app.ts
    ```
    Use built-in adapters in `src/adapters/index.mjs` (`createPostgresCap`, `createFetchHandler`, `createExpressMiddleware`) for PostgreSQL/Supabase, Next.js App Router, Hono, and Express.
 
@@ -44,6 +43,7 @@
 
 ## Support & Contact
 - **Website & Live Playground:** https://ruta-dev.space
+- **npm Package:** https://www.npmjs.com/package/ruta-dev
 - **GitHub:** https://github.com/Vadim-ai/ruta-dev
 - **Contact / Enterprise / Partnerships:** vadim.phobia@gmail.com
 - **Support Open-Source Development (WebMoney):** https://donate.webmoney.com/w/MTRCWd1Ngfg2faiJ5RjQxu

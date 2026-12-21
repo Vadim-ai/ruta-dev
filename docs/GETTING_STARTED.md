@@ -5,12 +5,11 @@ Built for **vibe-coders**, **startups**, and **backend teams** shipping with AI 
 
 ---
 
-## Step 1: Clone & Launch Your First Live API
+## Step 1: Scaffold & Launch Your First Live API (10 seconds)
 
 ```bash
-git clone https://github.com/Vadim-ai/ruta-dev.git
-node ruta-dev/bin/ruta.mjs init my-app
-node ruta-dev/bin/ruta.mjs dev my-app/app.ruta
+npx ruta-dev init my-app
+npx ruta-dev dev my-app/app.ruta
 ```
 
 Open `http://127.0.0.1:3000/api/users/550e8400-e29b-41d4-a716-446655440000` — your safe API is live with hot-reload!
@@ -25,8 +24,8 @@ Add this to Cursor, Claude Code, Antigravity, or Codex MCP settings:
 {
   "mcpServers": {
     "ruta": {
-      "command": "node",
-      "args": ["/absolute/path/to/ruta-dev/bin/ruta.mjs", "mcp"]
+      "command": "npx",
+      "args": ["-y", "ruta-dev", "mcp"]
     }
   }
 }
@@ -46,10 +45,10 @@ Or paste this 1-line prompt into any AI chat:
 
 ```bash
 # Run inline test blocks
-node ruta-dev/bin/ruta.mjs test my-app/app.ruta
+npx ruta-dev test my-app/app.ruta
 
 # Auto-compile .ruta -> .ts on every save (<10ms)
-node ruta-dev/bin/ruta.mjs watch my-app/app.ruta --out my-app/app.ts
+npx ruta-dev watch my-app/app.ruta --out my-app/app.ts
 ```
 
 Use our zero-dependency adapters in `src/adapters/index.mjs` to mount compiled routes directly into **PostgreSQL/Supabase** (`createPostgresCap`), **Next.js / Hono / Edge** (`createFetchHandler`), or **Express** (`createExpressMiddleware`).

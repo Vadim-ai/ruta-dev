@@ -1147,11 +1147,10 @@
         <div class="step-card">
           <div class="step-top">
             <div class="step-num" data-i18n="st1_num">STEP 01 · INSTALL &amp; RUN</div>
-            <h3 data-i18n="s1_t">Clone &amp; Launch Live API</h3>
-            <p data-i18n="s1_d">Works right now with Node.js 20+ (zero npm dependencies, instant hot-reload):</p>
-            <pre id="installBox">git clone https://github.com/Vadim-ai/ruta-dev.git
-node ruta-dev/bin/ruta.mjs init my-app
-node ruta-dev/bin/ruta.mjs dev my-app/app.ruta</pre>
+            <h3 data-i18n="s1_t">One-Command Start (npm)</h3>
+            <p data-i18n="s1_d">No git clone needed — scaffold &amp; launch a live API in seconds (Node.js 20+):</p>
+            <pre id="installBox">npx ruta-dev init my-app
+npx ruta-dev dev my-app/app.ruta</pre>
           </div>
           <div class="step-actions">
             <button class="copy-btn" id="copyInstallBtn" data-i18n="s1_btn">Copy Command</button>
@@ -1164,7 +1163,7 @@ node ruta-dev/bin/ruta.mjs dev my-app/app.ruta</pre>
             <p data-i18n="s2_d">Paste into your AI editor MCP config — your agent checks &amp; compiles automatically:</p>
             <pre id="mcpBox">{
   "mcpServers": {
-    "ruta": { "command": "node", "args": ["./ruta-dev/bin/ruta.mjs", "mcp"] }
+    "ruta": { "command": "npx", "args": ["-y", "ruta-dev", "mcp"] }
   }
 }</pre>
           </div>
@@ -1179,7 +1178,7 @@ node ruta-dev/bin/ruta.mjs dev my-app/app.ruta</pre>
             <div class="step-num" data-i18n="st3_num">STEP 03 · WATCH &amp; SHIP</div>
             <h3 data-i18n="s3_t">Compile to Production TS</h3>
             <p data-i18n="s3_d">Auto-compile on save (&lt;10ms) and mount into Postgres, Next.js, Hono or Express:</p>
-            <pre id="watchBox">node ruta-dev/bin/ruta.mjs watch my-app/app.ruta
+            <pre id="watchBox">npx ruta-dev watch my-app/app.ruta
 ✔ -60% tokens · 0 OWASP bugs
 ✔ Postgres &amp; Next.js adapters included</pre>
           </div>
@@ -1191,6 +1190,7 @@ node ruta-dev/bin/ruta.mjs dev my-app/app.ruta</pre>
       </div>
 
       <div class="docs-strip">
+        <a class="doc-link" href="https://www.npmjs.com/package/ruta-dev" target="_blank" rel="noopener">📦 npm: ruta-dev</a>
         <a class="doc-link" href="https://github.com/Vadim-ai/ruta-dev/blob/main/docs/GETTING_STARTED.md" target="_blank" rel="noopener" data-i18n="doc_gs">📘 Getting Started</a>
         <a class="doc-link" href="https://github.com/Vadim-ai/ruta-dev/blob/main/docs/LANGUAGE_GUIDE.md" target="_blank" rel="noopener" data-i18n="doc_lg">📐 Language Guide v0.4</a>
         <a class="doc-link" href="https://github.com/Vadim-ai/ruta-dev/blob/main/docs/SECURITY_ENTERPRISE.md" target="_blank" rel="noopener" data-i18n="doc_sec">🛡️ OWASP &amp; Enterprise</a>
@@ -1399,7 +1399,7 @@ node ruta-dev/bin/ruta.mjs dev my-app/app.ruta</pre>
         th_task: 'Sandbox Task', th_lines: 'Lines (Ruta vs TS)', th_tokens: 'Tokens (Ruta vs TS)', th_red: 'Saved',
         qs_title: 'How to Get Ruta & MCP (3 Steps)', qs_sub: '100% free MIT open-source · Install in 2 minutes · Need team setup? Email vadim.phobia@gmail.com',
         st1_num: 'STEP 01 · INSTALL & RUN', st2_num: 'STEP 02 · CONNECT AI', st3_num: 'STEP 03 · WATCH & SHIP',
-        s1_t: 'Clone & Launch Live API', s1_d: 'Works right now with Node.js 20+ (zero npm dependencies, instant hot-reload):', s1_btn: 'Copy Command',
+        s1_t: 'One-Command Start (npm)', s1_d: 'No git clone needed — scaffold & launch a live API in seconds (Node.js 20+):', s1_btn: 'Copy Command',
         s2_t: 'Connect MCP to Cursor / Claude', s2_d: 'Paste into your AI editor MCP config — your agent checks & compiles automatically:', s2_mcp: 'Copy MCP JSON', s2_btn: 'Copy Prompt',
         s3_t: 'Compile to Production TS', s3_d: 'Auto-compile on save (<10ms) and mount into Postgres, Next.js, Hono or Express:', s3_docs: 'Read Docs →', s3_contact: 'Team Help',
         doc_gs: '📘 Getting Started', doc_lg: '📐 Language Guide v0.4', doc_sec: '🛡️ OWASP & Enterprise', doc_sk: '🤖 Agent SKILL.md',
@@ -1461,7 +1461,7 @@ node ruta-dev/bin/ruta.mjs dev my-app/app.ruta</pre>
         th_task: 'Задача песочницы', th_lines: 'Строк (Ruta vs TS)', th_tokens: 'Токенов (Ruta vs TS)', th_red: 'Экономия',
         qs_title: 'Как получить Ruta и подключить MCP (3 шага)', qs_sub: 'Бесплатный Open Source (MIT) · Установка за 2 минуты · Нужна помощь команде? vadim.phobia@gmail.com',
         st1_num: 'ШАГ 01 · УСТАНОВКА И ЗАПУСК', st2_num: 'ШАГ 02 · ПОДКЛЮЧЕНИЕ ИИ', st3_num: 'ШАГ 03 · СБОРКА И ПРОД',
-        s1_t: 'Скачай и запусти живой API', s1_d: 'Работает прямо сейчас на Node.js 20+ (ноль зависимостей, мгновенный hot-reload):', s1_btn: 'Скопировать',
+        s1_t: 'Запуск одной командой (npm)', s1_d: 'Без git clone — создай и запусти живой API за секунды (Node.js 20+):', s1_btn: 'Скопировать',
         s2_t: 'Подключи MCP к Cursor / Claude', s2_d: 'Вставь в конфиг MCP редактора — агент сам проверяет и компилирует код:', s2_mcp: 'Скопировать MCP', s2_btn: 'Промпт',
         s3_t: 'Собирай в продакшен TypeScript', s3_d: 'Авто-сборка за <10мс и готовые адаптеры для Postgres, Next.js, Hono и Express:', s3_docs: 'Документация →', s3_contact: 'Помощь командам',
         doc_gs: '📘 Быстрый старт (EN)', doc_lg: '📐 Справочник v0.4 (EN)', doc_sec: '🛡️ OWASP и Enterprise (EN)', doc_sk: '🤖 Agent SKILL.md',
