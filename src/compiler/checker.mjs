@@ -2,7 +2,7 @@
 // Enforces: OWASP Top-10 protection (SQLi, XSS, SSRF, Path Traversal), Capabilities, Routes, Match exhaustiveness
 
 const BANNED_FUNCTIONS = new Set(['eval', 'exec', 'Function', 'require', 'setTimeout', 'setInterval']);
-const SANITIZER_MODULES = new Set(['parse', 'sanitize', 'crypto']);
+const SANITIZER_MODULES = new Set(['parse', 'sanitize', 'crypto', 'jwt']);
 const VALID_HTTP_METHODS = new Set(['GET', 'POST', 'PUT', 'PATCH', 'DELETE']);
 
 const CAPABILITY_REQUIREMENTS = {
@@ -21,6 +21,11 @@ const CAPABILITY_REQUIREMENTS = {
   'fs.read': 'fs.read',
   'fs.write': 'fs.write',
   'env.get': 'env.read',
+  'cache.get': 'cache.read',
+  'cache.set': 'cache.write',
+  'cache.del': 'cache.write',
+  'queue.push': 'queue.write',
+  'queue.pop': 'queue.read',
   'shell.run': 'shell.exec',
 };
 

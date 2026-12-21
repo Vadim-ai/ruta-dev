@@ -1,24 +1,48 @@
 {
   "name": "ruta-dev",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Ruta — The first AI-native, secure-by-construction backend programming language that compiles to TypeScript.",
   "type": "module",
   "author": "Vadim <vadim.phobia@gmail.com>",
   "homepage": "https://ruta-dev.space",
   "repository": {
     "type": "git",
-    "url": "https://github.com/vadim-ai/ruta-dev.git"
+    "url": "https://github.com/Vadim-ai/ruta-dev.git"
   },
   "bugs": {
-    "url": "https://github.com/vadim-ai/ruta-dev/issues",
+    "url": "https://github.com/Vadim-ai/ruta-dev/issues",
     "email": "vadim.phobia@gmail.com"
   },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "ruta",
+    "ai-agents",
+    "programming-language",
+    "compiler",
+    "typescript",
+    "owasp",
+    "security",
+    "mcp",
+    "vibe-coding"
+  ],
+  "files": [
+    "bin/",
+    "src/",
+    "skills/",
+    "docs/",
+    "examples/",
+    "README.md",
+    "SPEC.md",
+    "LICENSE"
+  ],
   "bin": {
     "ruta": "./bin/ruta.mjs",
     "ruta-mcp": "./bin/mcp-server.mjs"
   },
   "scripts": {
-    "test": "node --test test/compiler.test.mjs",
+    "test": "node --test test/*.test.mjs",
     "bench": "node sandbox/run-benchmark.mjs",
     "serve": "node bin/serve.mjs",
     "mcp": "node bin/mcp-server.mjs"

@@ -1,0 +1,33 @@
+{
+  "name": "ruta-lang-vscode",
+  "displayName": "Ruta Language Support",
+  "description": "Syntax highlighting and language support for Ruta (.ruta) — the AI-native secure backend language.",
+  "version": "0.3.0",
+  "publisher": "vadim-ai",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Vadim-ai/ruta-dev.git"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": ["Programming Languages"],
+  "contributes": {
+    "languages": [
+      {
+        "id": "ruta",
+        "aliases": ["Ruta", "ruta"],
+        "extensions": [".ruta"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "ruta",
+        "scopeName": "source.ruta",
+        "path": "./syntaxes/ruta.tmLanguage.json"
+      }
+    ]
+  }
+}
