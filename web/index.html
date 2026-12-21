@@ -328,6 +328,42 @@
       margin-top: 4px;
     }
 
+    /* Manifesto / About Ruta Banner */
+    .manifesto {
+      margin: 0 auto 44px;
+      max-width: 820px;
+      text-align: center;
+      background: linear-gradient(160deg, rgba(168, 85, 247, 0.12), rgba(250, 204, 21, 0.06));
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 24px;
+      padding: 28px 32px;
+      backdrop-filter: blur(18px);
+    }
+    .manifesto-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 10px;
+    }
+    .manifesto h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.22;
+      color: var(--text);
+    }
+    .manifesto p {
+      margin: 0 auto;
+      max-width: 660px;
+      font-size: 0.96rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .manifesto strong { color: var(--text); }
+
     /* Audience Cards (Built for how you ship) */
     .aud-grid {
       display: grid;
@@ -882,6 +918,13 @@
       </div>
     </section>
 
+    <!-- ABOUT / MANIFESTO -->
+    <section class="manifesto">
+      <div class="manifesto-kicker" data-i18n="man_kicker">WHY RUTA</div>
+      <h2 data-i18n="man_title">It doesn’t matter what language you write in — what matters is that your code is safe and efficient.</h2>
+      <p data-i18n="man_body">Start your next project with Ruta. <strong>Ruta is the most cost-effective and secure way to build a backend with AI</strong> — your agent writes compact code, Ruta blocks security holes before launch, and exports clean TypeScript or Go you own.</p>
+    </section>
+
     <!-- 3 AUDIENCE CARDS (BUILT FOR HOW YOU SHIP) -->
     <section id="audience" class="section" style="padding-top: 24px;">
       <div class="section-head">
@@ -1337,6 +1380,9 @@ npx ruta-dev dev my-app/app.ruta</pre>
         hero_sub: 'Plug Ruta into your AI editor — your agent uses 60% fewer tokens, Ruta blocks security holes before launch, and outputs clean TypeScript you own.',
         cta_try: 'Try Compiler',
         hm_1: 'LLM Tokens', hm_2: 'SQLi / XSS / SSRF', hm_3: 'Setup · MIT',
+        man_kicker: 'WHY RUTA',
+        man_title: 'It doesn’t matter what language you write in — what matters is that your code is safe and efficient.',
+        man_body: 'Start your next project with Ruta. <strong>Ruta is the most cost-effective and secure way to build a backend with AI</strong> — your agent writes compact code, Ruta blocks security holes before launch, and exports clean TypeScript or Go you own.',
         u1_t: '10× Lower AI Bills', u1_d: '60% fewer tokens, 1.5 retries instead of 4+, safe fast-LLM downscaling.',
         u2_t: 'Zero PHP-Class Bugs', u2_d: 'Untrusted<T> taint & uses capabilities block SQLi, XSS & SSRF at compile time.',
         u3_t: 'Python LLMs Know', u3_d: '62% fewer lines. Built-in route, match, test. Zero boilerplate.',
@@ -1399,6 +1445,9 @@ npx ruta-dev dev my-app/app.ruta</pre>
         hero_sub: 'Подключи Ruta к своему ИИ-редактору — агент тратит на 60% меньше токенов, Ruta ловит дыры до запуска и выдаёт твой обычный TypeScript.',
         cta_try: 'Открыть компилятор',
         hm_1: 'Токенов LLM', hm_2: 'SQLi / XSS / SSRF', hm_3: 'Старт · MIT',
+        man_kicker: 'ПОЧЕМУ RUTA',
+        man_title: 'Вам не важно, на чём писать код — важно, чтобы он был безопасным и эффективным.',
+        man_body: 'Начните следующий проект с Ruta. <strong>Ruta — самый экономичный и безопасный способ писать бэкенд с ИИ</strong>: агент пишет компактный код, Ruta блокирует уязвимости до запуска и выдаёт чистый TypeScript или Go, которым владеете только вы.',
         u1_t: 'В 10× меньше счета за ИИ', u1_d: 'На 60% меньше токенов, 1.5 итерации вместо 4+, быстрые LLM.',
         u2_t: 'Ноль дыр «кейса PHP»', u2_d: 'Untrusted<T> и uses блокируют SQLi, XSS и SSRF при компиляции.',
         u3_t: 'Знакомый синтаксис Python', u3_d: 'На 62% меньше строк. Встроенные route, match, test.',
