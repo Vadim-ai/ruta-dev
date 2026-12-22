@@ -452,7 +452,7 @@
       font-weight: 600;
     }
     .tab.active { background: rgba(168, 85, 247, 0.24); border-color: rgba(168, 85, 247, 0.5); color: var(--text); }
-    textarea#editor {
+    textarea#editor, textarea#mapEditor {
       width: 100%;
       min-height: 300px;
       background: transparent;
@@ -466,7 +466,7 @@
       outline: none;
       tab-size: 2;
     }
-    pre#output {
+    pre#output, pre#mapOutput {
       margin: 0;
       padding: 14px;
       min-height: 300px;
@@ -788,6 +788,58 @@ npx ruta-dev dev my-app/app.ruta</pre>
           <div class="sub" data-i18n="tools_sub">Click any block to open the live compiler, savings calculator, or 10-task benchmarks</div>
         </div>
       </div>
+
+      <!-- Drawer 0: Live Project Cleaner & Context Compressor (ruta map) -->
+      <details id="mapperDrawer" class="drawer">
+        <summary>
+          <div>
+            <div class="drawer-title" data-i18n="dr0_t">🧹 Live Project Cleaner &amp; Compressor (ruta map · up to -94% tokens)</div>
+            <div class="drawer-sub" data-i18n="dr0_s">Paste any messy Python, TypeScript, PHP, Java, or Go file — see how Ruta strips bloat &amp; duplicates for your AI</div>
+          </div>
+          <span class="drawer-chevron" data-i18n="dr_open">Open ▾</span>
+        </summary>
+        <div class="drawer-body">
+          <div class="presets">
+            <div class="preset-group">
+              <button class="preset-btn map-preset-btn active" data-map-preset="py" data-i18n="mp_py">Python AI Agent</button>
+              <button class="preset-btn map-preset-btn" data-map-preset="ts" data-i18n="mp_ts">TypeScript API</button>
+              <button class="preset-btn map-preset-btn" data-map-preset="php" data-i18n="mp_php">PHP 8 Service</button>
+              <button class="preset-btn map-preset-btn" data-map-preset="java" data-i18n="mp_java">Java Engine</button>
+            </div>
+            <div id="mapStatusPill" class="status-pill status-ok">✔ -88% tokens</div>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-header">
+                <select id="mapLangSelect" style="width:auto; padding:4px 10px; font-size:0.76rem; font-family:var(--mono);">
+                  <option value="agent.py">agent.py (Python)</option>
+                  <option value="service.ts">service.ts (TypeScript / JS)</option>
+                  <option value="controller.php">controller.php (PHP)</option>
+                  <option value="Engine.java">Engine.java (Java)</option>
+                  <option value="server.go">server.go (Go)</option>
+                  <option value="app.ruta">app.ruta (Ruta)</option>
+                </select>
+                <span id="mapRawBadge" style="color: var(--red); font-family: var(--mono);">0 tokens</span>
+              </div>
+              <textarea id="mapEditor" spellcheck="false" placeholder="Paste any Python, JS, TypeScript, PHP, Java, or Go file here..."></textarea>
+            </div>
+            <div class="panel">
+              <div class="panel-header">
+                <span data-i18n="mp_out_lbl">Clean AI Context Map (ruta map)</span>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span id="mapCleanBadge" style="color: var(--green); font-family: var(--mono);">0 tokens</span>
+                  <button class="copy-btn" id="copyMapBtn" style="padding:3px 10px; font-size:0.72rem;" data-i18n="mp_copy">Copy Map</button>
+                </div>
+              </div>
+              <pre id="mapOutput" style="color:#a7f3d0;"></pre>
+            </div>
+          </div>
+          <div style="margin-top:12px; font-size:0.8rem; color:var(--muted);" data-i18n="mp_cli_tip">
+            Have 40,000+ lines locally? Run <code style="color:var(--yellow); font-family:var(--mono);">npx ruta-dev map .</code> in your project folder — real benchmarks: Java (16 files) <strong>-94%</strong>, PHP (20 files) <strong>-94%</strong>.
+          </div>
+        </div>
+      </details>
 
       <!-- Drawer 1: Live Browser Compiler -->
       <details id="compilerDrawer" class="drawer">
@@ -1158,6 +1210,7 @@ npx ruta-dev dev my-app/app.ruta</pre>
 
   <script type="module">
     import { compile } from './compiler/index.mjs';
+    import { mapSource } from './compiler/mapper-core.mjs';
 
     const FALLBACK_BENCH = {
       tasks: [
@@ -1199,8 +1252,13 @@ npx ruta-dev dev my-app/app.ruta</pre>
         s2_t: '1-Line MCP for Cursor / Claude', s2_d: 'Paste once into your editor MCP config — your AI handles everything automatically:', s2_mcp: 'Copy MCP JSON', s2_btn: 'Copy Prompt',
         s3_t: 'Export Clean TypeScript or Go', s3_d: 'Auto-compile on save and plug into Postgres, Next.js, Hono, or Express:', s3_docs: 'Read Docs →',
         doc_gs: '📘 Getting Started', doc_lg: '📐 Language Guide v0.6', doc_sec: '🛡️ OWASP & Enterprise', doc_bench: '📊 10-Task Benchmark',
-        tools_title: 'Interactive Tools & Technical Details', tools_sub: 'Click any block to open the live compiler, savings calculator, or 10-task benchmarks',
+        tools_title: 'Interactive Tools & Technical Details', tools_sub: 'Click any block to open the live project cleaner, compiler, savings calculator, or benchmarks',
         dr_open: 'Open ▾',
+        dr0_t: '🧹 Live Project Cleaner & Compressor (ruta map · up to -94% tokens)',
+        dr0_s: 'Paste any messy Python, TypeScript, PHP, Java, or Go file — see how Ruta strips bloat & duplicates for your AI',
+        mp_py: 'Python AI Agent', mp_ts: 'TypeScript API', mp_php: 'PHP 8 Service', mp_java: 'Java Engine',
+        mp_out_lbl: 'Clean AI Context Map (ruta map)', mp_copy: 'Copy Map',
+        mp_cli_tip: 'Have 40,000+ lines locally? Run <code style="color:var(--yellow); font-family:var(--mono);">npx ruta-dev map .</code> in your project folder — real benchmarks: Java (16 files) <strong>-94%</strong>, PHP (20 files) <strong>-94%</strong>.',
         dr1_t: '⚡ Live Browser Compiler (TypeScript & Go + OWASP Guard)',
         dr1_s: 'Test SQL injection blocking, Capability checks, and instant TS / Go output right in your browser',
         dr2_t: '💰 20× AI Savings Calculator (v0.7: ruta map + Compact MCP + CRUD)',
@@ -1277,8 +1335,13 @@ npx ruta-dev dev my-app/app.ruta</pre>
         s2_t: 'MCP в 1 строку для Cursor / Claude', s2_d: 'Вставь один раз в конфиг MCP редактора — дальше ИИ всё делает сам:', s2_mcp: 'Скопировать MCP', s2_btn: 'Промпт',
         s3_t: 'Чистый TypeScript или Go', s3_d: 'Авто-сборка при сохранении и адаптеры для Postgres, Next.js, Hono и Express:', s3_docs: 'Документация →',
         doc_gs: '📘 Быстрый старт (EN)', doc_lg: '📐 Справочник v0.6 (EN)', doc_sec: '🛡️ OWASP и Enterprise (EN)', doc_bench: '📊 Бенчмарк (10 задач)',
-        tools_title: 'Интерактивные инструменты и детали', tools_sub: 'Нажми на любой блок, чтобы открыть компилятор, калькулятор или таблицу бенчмарков',
+        tools_title: 'Интерактивные инструменты и песочница', tools_sub: 'Нажми на любой блок: живая очистка кода, компилятор, калькулятор или бенчмарки',
         dr_open: 'Открыть ▾',
+        dr0_t: '🧹 Живая очистка и сжатие проекта (ruta map · до -94% токенов)',
+        dr0_s: 'Вставь любой «раздутый» код на Python, TypeScript, PHP, Java или Go — посмотри, как Ruta убирает мусор и дубли для ИИ',
+        mp_py: 'Python ИИ-агент', mp_ts: 'TypeScript API', mp_php: 'PHP 8 сервис', mp_java: 'Java движок',
+        mp_out_lbl: 'Чистая карта для ИИ (ruta map)', mp_copy: 'Скопировать',
+        mp_cli_tip: 'Проект на 40 000+ строк? Запусти <code style="color:var(--yellow); font-family:var(--mono);">npx ruta-dev map .</code> в папке проекта — реальные замеры: Java (16 файлов) <strong>-94%</strong>, PHP (20 файлов) <strong>-94%</strong>.',
         dr1_t: '⚡ Живой компилятор в браузере (TypeScript и Go + защита OWASP)',
         dr1_s: 'Проверь блокировку SQL-инъекций, прав доступа и мгновенную компиляцию в TS / Go',
         dr2_t: '💰 Калькулятор экономии 20× (v0.7: ruta map + компактный MCP + CRUD)',
@@ -1566,15 +1629,264 @@ route POST "/api/webhooks/stripe" -> handle_webhook`,
       updateCalculator();
     }
 
+    const MAP_PRESETS = {
+      py: {
+        file: 'agent.py',
+        code: `import os
+import json
+import logging
+import asyncio
+from datetime import datetime
+from typing import Dict, List, Optional
+
+logger = logging.getLogger("ai_agent")
+
+class AgentMemoryStore:
+    def __init__(self, db_url: str, max_items: int = 5000):
+        self.db_url = db_url
+        self.max_items = max_items
+        self._cache = {}
+        self._dirty = False
+
+    def load_context(self, session_id: str) -> List[Dict]:
+        logger.info("Loading context for session %s", session_id)
+        if session_id in self._cache:
+            return self._cache[session_id][-50:]
+        rows = []
+        for idx in range(0, 100):
+            rows.append({"idx": idx, "ts": datetime.utcnow().isoformat()})
+        self._cache[session_id] = rows
+        return rows
+
+    def save_context(self, session_id: str, payload: Dict) -> bool:
+        try:
+            serialized = json.dumps(payload, ensure_ascii=False)
+            if len(serialized) > 500000:
+                logger.warning("Payload truncated for %s", session_id)
+                serialized = serialized[:500000]
+            self._cache.setdefault(session_id, []).append(json.loads(serialized))
+            self._dirty = True
+            return True
+        except Exception as exc:
+            logger.error("Failed to save context: %s", exc)
+            return False
+
+@app.post("/api/agent/run")
+async def run_agent_task(user_id: str, prompt: str, model: str = "fast") -> Dict:
+    store = AgentMemoryStore(os.getenv("DB_URL", ""))
+    history = store.load_context(user_id)
+    cleaned_prompt = prompt.strip()
+    if not cleaned_prompt:
+        return {"ok": False, "error": "Empty prompt"}
+    tokens_used = len(cleaned_prompt.split()) * 2 + len(history) * 12
+    result = {
+        "ok": True,
+        "model": model,
+        "tokens": tokens_used,
+        "reply": f"Processed {len(cleaned_prompt)} chars with {len(history)} items",
+    }
+    store.save_context(user_id, result)
+    return result`,
+      },
+      ts: {
+        file: 'service.ts',
+        code: `import { Pool } from 'pg';
+import crypto from 'node:crypto';
+
+export interface OrderRecord {
+  id: string;
+  userId: string;
+  amountCents: number;
+  status: 'pending' | 'paid' | 'failed';
+}
+
+export class BillingService {
+  constructor(private readonly db: Pool, private readonly secret: string) {}
+
+  async createOrder(userId: string, amountCents: number): Promise<OrderRecord> {
+    if (!userId || amountCents <= 0) {
+      throw new Error('Invalid order payload');
+    }
+    const id = crypto.randomUUID();
+    const sql = 'INSERT INTO orders (id, user_id, amount_cents, status) VALUES ($1, $2, $3, $4)';
+    await this.db.query(sql, [id, userId, amountCents, 'pending']);
+    return { id, userId, amountCents, status: 'pending' };
+  }
+
+  async verifyWebhook(rawBody: string, signature: string): Promise<boolean> {
+    const expected = crypto.createHmac('sha256', this.secret).update(rawBody).digest('hex');
+    if (expected.length !== signature.length) {
+      return false;
+    }
+    return crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(signature));
+  }
+}
+
+export async function handleCheckout(req: Request, svc: BillingService): Promise<Response> {
+  try {
+    const body = await req.json();
+    const order = await svc.createOrder(String(body.userId || ''), Number(body.amount || 0));
+    return new Response(JSON.stringify({ ok: true, order }), { status: 201 });
+  } catch (err) {
+    return new Response(JSON.stringify({ ok: false, error: String(err) }), { status: 400 });
+  }
+}`,
+      },
+      php: {
+        file: 'controller.php',
+        code: `<?php
+declare(strict_types=1);
+
+namespace App\\Controllers;
+
+use PDO;
+use RuntimeException;
+
+final class LeaderboardController
+{
+    private PDO $pdo;
+
+    public function __construct(PDO $pdo)
+    {
+        $this->pdo = $pdo;
+    }
+
+    public function submitScore(string $player, int $score, int $lines): array
+    {
+        $clean = trim($player);
+        if ($clean === '' || strlen($clean) > 32) {
+            throw new RuntimeException('Invalid player name');
+        }
+        if ($score < 0 || $lines < 0) {
+            throw new RuntimeException('Invalid score');
+        }
+        $stmt = $this->pdo->prepare('INSERT INTO scores (player, score, lines) VALUES (:p, :s, :l)');
+        $stmt->execute([':p' => $clean, ':s' => $score, ':l' => $lines]);
+        return ['ok' => true, 'player' => $clean, 'score' => $score];
+    }
+
+    public function topScores(int $limit = 10): array
+    {
+        $safeLimit = max(1, min($limit, 50));
+        $stmt = $this->pdo->prepare('SELECT player, score, lines FROM scores ORDER BY score DESC LIMIT :lim');
+        $stmt->bindValue(':lim', $safeLimit, PDO::PARAM_INT);
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+}`,
+      },
+      java: {
+        file: 'Engine.java',
+        code: `package com.tetris.engine;
+
+import java.util.Arrays;
+import java.util.List;
+import java.util.ArrayList;
+
+public final class TetrisEngine {
+    private static final int WIDTH = 10;
+    private static final int HEIGHT = 20;
+    private final int[][] board = new int[HEIGHT][WIDTH];
+    private int score = 0;
+    private int linesCleared = 0;
+
+    public boolean canPlace(int[][] shape, int row, int col) {
+        for (int r = 0; r < shape.length; r++) {
+            for (int c = 0; c < shape[r].length; c++) {
+                if (shape[r][c] == 0) continue;
+                int nr = row + r;
+                int nc = col + c;
+                if (nr < 0 || nr >= HEIGHT || nc < 0 || nc >= WIDTH) return false;
+                if (board[nr][nc] != 0) return false;
+            }
+        }
+        return true;
+    }
+
+    public int lockAndClearLines(int[][] shape, int row, int col, int colorId) {
+        for (int r = 0; r < shape.length; r++) {
+            for (int c = 0; c < shape[r].length; c++) {
+                if (shape[r][c] != 0) {
+                    board[row + r][col + c] = colorId;
+                }
+            }
+        }
+        int cleared = 0;
+        for (int r = HEIGHT - 1; r >= 0; r--) {
+            boolean full = true;
+            for (int c = 0; c < WIDTH; c++) {
+                if (board[r][c] == 0) { full = false; break; }
+            }
+            if (full) {
+                cleared++;
+                for (int k = r; k > 0; k--) {
+                    board[k] = Arrays.copyOf(board[k - 1], WIDTH);
+                }
+                Arrays.fill(board[0], 0);
+                r++;
+            }
+        }
+        linesCleared += cleared;
+        score += cleared * 100;
+        return cleared;
+    }
+
+    public int getScore() {
+        return score;
+    }
+}`,
+      },
+    };
+
+    const mapEditor = document.getElementById('mapEditor');
+    const mapOutput = document.getElementById('mapOutput');
+    const mapLangSelect = document.getElementById('mapLangSelect');
+    const mapRawBadge = document.getElementById('mapRawBadge');
+    const mapCleanBadge = document.getElementById('mapCleanBadge');
+    const mapStatusPill = document.getElementById('mapStatusPill');
+
+    function runMapDemo() {
+      const src = mapEditor.value;
+      const file = mapLangSelect.value || 'service.ts';
+      try {
+        const res = mapSource(src, file);
+        mapOutput.textContent = res.map;
+        mapRawBadge.textContent = lang === 'ru'
+          ? `${res.fullTokens} ток · ${res.fullLines} стр`
+          : `${res.fullTokens} tok · ${res.fullLines} lines`;
+        mapCleanBadge.textContent = lang === 'ru'
+          ? `${res.mapTokens} ток · ${res.mapLines} стр`
+          : `${res.mapTokens} tok · ${res.mapLines} lines`;
+        mapStatusPill.className = 'status-pill status-ok';
+        mapStatusPill.textContent = lang === 'ru'
+          ? `✔ Сжато на -${res.savedPct}% (${res.fullLines} → ${res.mapLines} строк)`
+          : `✔ Compressed -${res.savedPct}% (${res.fullLines} → ${res.mapLines} lines)`;
+      } catch (e) {
+        mapOutput.textContent = String(e.message || e);
+        mapStatusPill.className = 'status-pill status-err';
+        mapStatusPill.textContent = lang === 'ru' ? '✖ Ошибка разбора' : '✖ Parse error';
+      }
+    }
+
     document.getElementById('openCompilerHeroBtn').addEventListener('click', () => {
-      const d = document.getElementById('compilerDrawer');
+      const d = document.getElementById('mapperDrawer');
       d.open = true;
       d.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
-    document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => { applyLang(b.dataset.lang); runCompile(); }));
-    document.querySelectorAll('.preset-btn').forEach((b) => b.addEventListener('click', () => {
-      document.querySelectorAll('.preset-btn').forEach((x) => x.classList.remove('active'));
+    document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => { applyLang(b.dataset.lang); runCompile(); runMapDemo(); }));
+    document.querySelectorAll('.map-preset-btn').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('.map-preset-btn').forEach((x) => x.classList.remove('active'));
+      b.classList.add('active');
+      const p = MAP_PRESETS[b.dataset.mapPreset];
+      if (p) {
+        mapLangSelect.value = p.file;
+        mapEditor.value = p.code;
+        runMapDemo();
+      }
+    }));
+    document.querySelectorAll('.preset-btn:not(.map-preset-btn)').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('.preset-btn:not(.map-preset-btn)').forEach((x) => x.classList.remove('active'));
       b.classList.add('active');
       editor.value = PRESETS[b.dataset.preset];
       runCompile();
@@ -1603,15 +1915,21 @@ route POST "/api/webhooks/stripe" -> handle_webhook`,
     bindCopy('copyMcpBtn', () => document.getElementById('mcpBox').textContent, 's2_mcp');
     bindCopy('copyPromptBtn', () => document.getElementById('agentPromptBox').textContent, 's2_btn');
     bindCopy('copyEmailBtn', () => 'vadim.phobia@gmail.com', 'ct_copy');
+    bindCopy('copyMapBtn', () => mapOutput.textContent, 'mp_copy');
 
+    mapEditor.addEventListener('input', runMapDemo);
+    mapLangSelect.addEventListener('change', runMapDemo);
     editor.addEventListener('input', runCompile);
     benchSelect.addEventListener('change', updateCalculator);
     tasksSlider.addEventListener('input', updateCalculator);
     priceSlider.addEventListener('input', updateCalculator);
     downscaleToggle.addEventListener('change', updateCalculator);
 
+    mapLangSelect.value = MAP_PRESETS.py.file;
+    mapEditor.value = MAP_PRESETS.py.code;
     editor.value = PRESETS.safe_api;
     applyLang('en');
+    runMapDemo();
     runCompile();
   </script>
 </body>
