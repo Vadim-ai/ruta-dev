@@ -1,4 +1,4 @@
-# Ruta (`ruta-dev`) — v0.7.0
+# Ruta (`ruta-dev`) — v0.8.0
 
 > **The first AI-native, secure-by-construction backend language that compiles to TypeScript and Go.**  
 > Python readability + TypeScript types + Go strictness + built-in OWASP security. **10× lower AI-agent coding costs.**
