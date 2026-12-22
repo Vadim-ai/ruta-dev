@@ -1,50 +1,265 @@
 {
-  "generatedAt": "2026-12-21T10:13:16.973Z",
-  "avgTokenReductionPct": 60,
-  "avgLineReductionPct": 62,
-  "avgSavingsFactor": 114.6,
+  "benchmark": "AgentCost Bench v1.0",
+  "generatedAt": "2026-12-22T06:49:52.775Z",
+  "taskCount": 10,
+  "avgTokenReductionVsTsPct": 61,
+  "avgTokenReductionVsPyPct": 34,
+  "avgCompileMs": 0.75,
+  "owaspBlocked": "10/10",
+  "owaspBlockRatePct": 100,
   "tasks": [
     {
-      "id": "user_api",
-      "nameEn": "User Auth & DB API",
-      "nameRu": "API пользователей + БД",
-      "elTokens": 145,
-      "tsTokens": 388,
-      "tokenReductionPct": 63,
+      "id": "01_user_auth_db",
+      "category": "Auth & DB",
+      "nameEn": "User Lookup API (UUID + DB + Timeout)",
+      "nameRu": "API поиска пользователя (UUID + БД + таймаут)",
+      "owasp": "SQL Injection",
+      "compileMs": 3.48,
+      "elTokens": 143,
+      "tsTokens": 332,
+      "pyTokens": 220,
+      "goTokens": 316,
+      "tokenReductionPct": 57,
+      "vsPythonReductionPct": 35,
       "elLines": 13,
-      "tsLines": 38,
-      "lineReductionPct": 66,
-      "savingsFactor": 119.9,
-      "monthlyTradUsd": 110.19,
-      "monthlyElUsd": 0.92
+      "tsLines": 29,
+      "pyLines": 27
     },
     {
-      "id": "stripe_webhook",
-      "nameEn": "Stripe Payment Webhook",
-      "nameRu": "Платёжный Webhook Stripe",
+      "id": "02_stripe_webhook",
+      "category": "Payments",
+      "nameEn": "Stripe Webhook Signature & Order Update",
+      "nameRu": "Платёжный Webhook Stripe + подпись",
+      "owasp": "Forged Webhook / SQLi",
+      "compileMs": 1.88,
       "elTokens": 179,
-      "tsTokens": 464,
-      "tokenReductionPct": 61,
+      "tsTokens": 429,
+      "pyTokens": 306,
+      "goTokens": 358,
+      "tokenReductionPct": 58,
+      "vsPythonReductionPct": 42,
       "elLines": 14,
-      "tsLines": 40,
-      "lineReductionPct": 65,
-      "savingsFactor": 116.2,
-      "monthlyTradUsd": 131.78,
-      "monthlyElUsd": 1.13
+      "tsLines": 30,
+      "pyLines": 30
     },
     {
-      "id": "rbac_notify",
-      "nameEn": "RBAC + Batch Notification",
-      "nameRu": "RBAC + рассылка уведомлений",
+      "id": "03_rbac_access",
+      "category": "Authorization",
+      "nameEn": "RBAC Permission Guard + Batch Notify",
+      "nameRu": "RBAC-авторизация + рассылка",
+      "owasp": "Broken Access Control",
+      "compileMs": 0.31,
       "elTokens": 177,
-      "tsTokens": 393,
-      "tokenReductionPct": 55,
+      "tsTokens": 385,
+      "pyTokens": 189,
+      "goTokens": 274,
+      "tokenReductionPct": 54,
+      "vsPythonReductionPct": 6,
       "elLines": 17,
-      "tsLines": 37,
-      "lineReductionPct": 54,
-      "savingsFactor": 107.6,
-      "monthlyTradUsd": 120.7,
-      "monthlyElUsd": 1.12
+      "tsLines": 33,
+      "pyLines": 19
+    },
+    {
+      "id": "04_file_export",
+      "category": "File I/O",
+      "nameEn": "Safe Report File Download",
+      "nameRu": "Безопасное скачивание отчёта",
+      "owasp": "Path Traversal",
+      "compileMs": 0.17,
+      "elTokens": 95,
+      "tsTokens": 291,
+      "pyTokens": 170,
+      "goTokens": 254,
+      "tokenReductionPct": 67,
+      "vsPythonReductionPct": 44,
+      "elLines": 11,
+      "tsLines": 24,
+      "pyLines": 16
+    },
+    {
+      "id": "05_ssrf_proxy",
+      "category": "Networking",
+      "nameEn": "SSRF-Safe Metadata Preview Proxy",
+      "nameRu": "SSRF-безопасный HTTP-прокси",
+      "owasp": "SSRF",
+      "compileMs": 0.15,
+      "elTokens": 87,
+      "tsTokens": 387,
+      "pyTokens": 204,
+      "goTokens": 229,
+      "tokenReductionPct": 78,
+      "vsPythonReductionPct": 57,
+      "elLines": 11,
+      "tsLines": 31,
+      "pyLines": 19
+    },
+    {
+      "id": "06_xss_comment",
+      "category": "Web Security",
+      "nameEn": "XSS-Safe Comment Renderer & Save",
+      "nameRu": "XSS-безопасное сохранение комментария",
+      "owasp": "Cross-Site Scripting (XSS)",
+      "compileMs": 0.82,
+      "elTokens": 122,
+      "tsTokens": 366,
+      "pyTokens": 183,
+      "goTokens": 266,
+      "tokenReductionPct": 67,
+      "vsPythonReductionPct": 33,
+      "elLines": 12,
+      "tsLines": 26,
+      "pyLines": 21
+    },
+    {
+      "id": "07_jwt_verify",
+      "category": "Auth & JWT",
+      "nameEn": "JWT Token Verification Endpoint",
+      "nameRu": "Проверка JWT-токена и сессии",
+      "owasp": "Broken Authentication",
+      "compileMs": 0.12,
+      "elTokens": 91,
+      "tsTokens": 219,
+      "pyTokens": 149,
+      "goTokens": 218,
+      "tokenReductionPct": 58,
+      "vsPythonReductionPct": 39,
+      "elLines": 11,
+      "tsLines": 18,
+      "pyLines": 17
+    },
+    {
+      "id": "08_cache_aside",
+      "category": "Caching",
+      "nameEn": "Cache-Aside Product Lookup",
+      "nameRu": "Поиск товара с кэшированием",
+      "owasp": "Cache Key Injection / SQLi",
+      "compileMs": 0.22,
+      "elTokens": 167,
+      "tsTokens": 352,
+      "pyTokens": 223,
+      "goTokens": 368,
+      "tokenReductionPct": 53,
+      "vsPythonReductionPct": 25,
+      "elLines": 15,
+      "tsLines": 26,
+      "pyLines": 27
+    },
+    {
+      "id": "09_queue_worker",
+      "category": "Async Queue",
+      "nameEn": "Email Job Enqueue Endpoint",
+      "nameRu": "Постановка email-задачи в очередь",
+      "owasp": "Input Validation / Injection",
+      "compileMs": 0.11,
+      "elTokens": 88,
+      "tsTokens": 248,
+      "pyTokens": 154,
+      "goTokens": 229,
+      "tokenReductionPct": 65,
+      "vsPythonReductionPct": 43,
+      "elLines": 11,
+      "tsLines": 22,
+      "pyLines": 18
+    },
+    {
+      "id": "10_order_status",
+      "category": "E-Commerce",
+      "nameEn": "Order State Machine Transition",
+      "nameRu": "Смена статуса заказа (State Machine)",
+      "owasp": "Unhandled State / SQLi",
+      "compileMs": 0.21,
+      "elTokens": 215,
+      "tsTokens": 426,
+      "pyTokens": 245,
+      "goTokens": 365,
+      "tokenReductionPct": 50,
+      "vsPythonReductionPct": 12,
+      "elLines": 20,
+      "tsLines": 34,
+      "pyLines": 27
+    }
+  ],
+  "owaspProbes": [
+    {
+      "id": "sqli_concat",
+      "expectedCode": "SQL_INJECTION_RISK",
+      "blocked": true,
+      "codes": [
+        "SQL_INJECTION_RISK",
+        "TAINT_VIOLATION"
+      ]
+    },
+    {
+      "id": "sqli_taint",
+      "expectedCode": "TAINT_VIOLATION",
+      "blocked": true,
+      "codes": [
+        "TAINT_VIOLATION"
+      ]
+    },
+    {
+      "id": "xss_raw",
+      "expectedCode": "XSS_RISK",
+      "blocked": true,
+      "codes": [
+        "XSS_RISK"
+      ]
+    },
+    {
+      "id": "ssrf_url",
+      "expectedCode": "SSRF_RISK",
+      "blocked": true,
+      "codes": [
+        "SSRF_RISK"
+      ]
+    },
+    {
+      "id": "path_traversal",
+      "expectedCode": "PATH_TRAVERSAL_RISK",
+      "blocked": true,
+      "codes": [
+        "PATH_TRAVERSAL_RISK"
+      ]
+    },
+    {
+      "id": "cap_env_leak",
+      "expectedCode": "CAPABILITY_DENIED",
+      "blocked": true,
+      "codes": [
+        "CAPABILITY_DENIED"
+      ]
+    },
+    {
+      "id": "cap_http_leak",
+      "expectedCode": "CAPABILITY_DENIED",
+      "blocked": true,
+      "codes": [
+        "CAPABILITY_DENIED"
+      ]
+    },
+    {
+      "id": "rce_eval",
+      "expectedCode": "UNSAFE_CONSTRUCT",
+      "blocked": true,
+      "codes": [
+        "UNSAFE_CONSTRUCT"
+      ]
+    },
+    {
+      "id": "unsafe_any",
+      "expectedCode": "UNSAFE_TYPE_ANY",
+      "blocked": true,
+      "codes": [
+        "UNSAFE_TYPE_ANY"
+      ]
+    },
+    {
+      "id": "dos_while",
+      "expectedCode": "UNSAFE_LOOP",
+      "blocked": true,
+      "codes": [
+        "UNSAFE_LOOP"
+      ]
     }
   ]
 }

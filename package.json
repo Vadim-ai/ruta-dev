@@ -45,7 +45,8 @@
   },
   "scripts": {
     "test": "node --test test/*.test.mjs",
-    "bench": "node sandbox/run-benchmark.mjs",
+    "bench": "node benchmark/run-bench.mjs",
+    "bench:llm": "node benchmark/run-llm-bench.mjs",
     "serve": "node bin/serve.mjs",
     "mcp": "node bin/mcp-server.mjs"
   },
