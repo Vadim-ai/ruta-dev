@@ -1409,10 +1409,12 @@
         <span style="font-size:1.15rem;">☆ ✦</span>
       </div>
 
-      <div class="product-switch" role="tablist" aria-label="Ruta 2-Step Flow">
+      <div class="product-switch" role="tablist" aria-label="Ruta 3-Step Flow">
         <button class="prod-tab shield-tab active" id="tabShieldBtn" data-prod="shield" data-i18n="tab_shield">1. 🛡️ Check Secrets &amp; PII</button>
         <span class="prod-arrow" aria-hidden="true">→</span>
-        <button class="prod-tab" id="tabCodeBtn" data-prod="code" data-i18n="tab_code">2. ⚡ Compress &amp; Save Tokens</button>
+        <button class="prod-tab" id="tabCodeBtn" data-prod="code" data-i18n="tab_code">2. ⚡ Compress Code</button>
+        <span class="prod-arrow" aria-hidden="true">→</span>
+        <button class="prod-tab open-guide-btn" id="tabMcpBtn" data-prod="mcp" data-i18n="tab_mcp">3. 🔌 Use MCP Live</button>
       </div>
 
       <!-- Step 1 (Default): Clean iLovePDF Dropzone for Ruta Privacy Shield -->
@@ -2264,7 +2266,7 @@ npx ruta-dev init my-app</pre>
     const I18N = {
       en: {
         nav_try: 'Compressor', nav_cjm: 'How It Works', nav_rm: 'Roadmap', nav_deep: 'Deep Dive',
-        tab_code: '2. ⚡ Compress & Save Tokens', tab_shield: '1. 🛡️ Check Secrets & PII',
+        tab_code: '2. ⚡ Compress Code', tab_shield: '1. 🛡️ Check Secrets & PII', tab_mcp: '3. 🔌 Use MCP Live',
         sh_drop_title: 'Drop any file, .env, or logs to check for leaks',
         sh_drop_sub: 'Masks API keys, passwords, emails, IPs & client names 100% locally in your browser (0 bytes uploaded)',
         sh_paste_btn: 'Paste Text',
@@ -2406,7 +2408,7 @@ npx ruta-dev init my-app</pre>
       },
       ru: {
         nav_try: 'Компрессор', nav_cjm: 'Как работает', nav_rm: 'Roadmap', nav_deep: 'Глубже',
-        tab_code: '2. ⚡ Сожми и экономь токены', tab_shield: '1. 🛡️ Проверь на утечки',
+        tab_code: '2. ⚡ Сожми код', tab_shield: '1. 🛡️ Проверь на утечки', tab_mcp: '3. 🔌 Подключи MCP (экономия в работе)',
         sh_drop_title: 'Перетащи любой файл, .env или логи — проверим на утечки',
         sh_drop_sub: 'Скрывает API-ключи, пароли, email, IP и имена клиентов на 100% в браузере (0 байт в сеть)',
         sh_paste_btn: 'Вставить текст',
