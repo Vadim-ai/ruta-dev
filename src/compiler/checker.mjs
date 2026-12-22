@@ -135,6 +135,47 @@ export function checkProgram(ast) {
     } else if (decl.kind === 'FnDecl') {
       securityReport.functionsChecked++;
       checkFunction(decl, diagnostics, securityReport);
+    } else if (decl.kind === 'CrudDecl') {
+      securityReport.functionsChecked += 4;
+      securityReport.routesChecked += 4;
+      const anyNode = containsAnyType(decl.schema);
+      if (anyNode) {
+        diagnostics.push({
+          code: 'UNSAFE_TYPE_ANY',
+          severity: 'error',
+          line: anyNode.line,
+          col: anyNode.col,
+          message: `CRUD schema '${decl.entity}' uses forbidden type 'any'`,
+          fix: `Use explicit field types like Uuid, str, int, float, bool`,
+        });
+      }
+      const capNames = new Set(decl.uses.map((c) => c.name));
+      for (const c of decl.uses) {
+        securityReport.capabilitiesDeclared.push({
+          fn: `crud:${decl.entity}`,
+          capability: c.scope ? `${c.name}<${c.scope}>` : c.name,
+        });
+      }
+      if (!capNames.has('db.read') || !capNames.has('db.write')) {
+        diagnostics.push({
+          code: 'CAPABILITY_DENIED',
+          severity: 'error',
+          line: decl.line,
+          col: decl.col,
+          message: `crud '${decl.entity}' must explicitly declare both 'db.read' and 'db.write' in 'uses'`,
+          fix: `Add 'uses db.read<${decl.entity}>, db.write<${decl.entity}>' under crud`,
+        });
+      }
+      if (!decl.auth) {
+        diagnostics.push({
+          code: 'CRUD_AUTH_REQUIRED',
+          severity: 'error',
+          line: decl.line,
+          col: decl.col,
+          message: `crud '${decl.entity}' requires explicit 'auth' policy (prevents accidental IDOR / open DELETE)`,
+          fix: `Add 'auth role="admin"' (or 'auth owner' / 'auth public') under crud`,
+        });
+      }
     } else if (decl.kind === 'RouteDecl') {
       securityReport.routesChecked++;
       if (!VALID_HTTP_METHODS.has(decl.method)) {

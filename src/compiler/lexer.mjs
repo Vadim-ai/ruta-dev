@@ -5,6 +5,8 @@ const KEYWORDS = new Set([
   'from',
   'type',
   'fn',
+  'crud',
+  'auth',
   'uses',
   'limit',
   'require',

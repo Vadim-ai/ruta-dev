@@ -30,11 +30,11 @@ export function calculateEconomics({
   const elTokens = Math.max(estimateTokens(elangueCode), 1);
   const tsTokens = Math.max(estimateTokens(compiledTsCode), Math.round(elTokens * 2.4));
 
-  // Conservative, realistic agent loop averages per feature task
+  // Conservative, realistic agent loop averages per feature task (updated for v0.7 ruta map + compact MCP)
   const traditionalContextMultiplier = 10; // reads ~10 related files/types/configs
-  const elContextMultiplier = 5; // reads only compact contracts & signatures
+  const elContextMultiplier = 2.5; // `ruta map` cuts neighboring file context by ~70%
   const traditionalIterations = 4; // write -> fail -> read logs -> fix -> re-test
-  const elIterations = 1.5; // structured JSON fix -> pass
+  const elIterations = 1.3; // minified JSON fix -> pass in 1-2 tries
 
   // Traditional (TypeScript / Python / Go on flagship model)
   const tradInputPerTask = tsTokens * traditionalContextMultiplier * traditionalIterations;

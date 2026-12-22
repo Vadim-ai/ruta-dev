@@ -61,6 +61,9 @@ export function generateTypeScript(ast) {
     } else if (decl.kind === 'FnDecl') {
       lines.push('');
       emitFn(decl, lines);
+    } else if (decl.kind === 'CrudDecl') {
+      lines.push('');
+      emitCrudTs(decl, lines, routes);
     } else if (decl.kind === 'RouteDecl') {
       routes.push(decl);
     } else if (decl.kind === 'TestDecl') {
@@ -79,6 +82,66 @@ export function generateTypeScript(ast) {
   }
 
   return lines.join('\n') + '\n';
+}
+
+function emitCrudTs(crud, lines, routes) {
+  const ent = crud.entity;
+  const tbl = ent.toLowerCase();
+  const cols = crud.schema.kind === 'ObjectType' ? crud.schema.fields.map((f) => f.name) : ['id'];
+  const colList = cols.join(', ');
+  const timeoutMs = parseDurationMs(crud.limits?.time) ?? 500;
+  const authRule = crud.auth ? `${crud.auth.kind}=${crud.auth.value}` : 'restricted';
+
+  lines.push(`// Ruta CRUD Macro (${ent}) | auth: ${authRule} | limit: ${timeoutMs}ms`);
+  lines.push(`export type ${ent} = ${emitType(crud.schema)};`);
+  lines.push(`export type ${ent}Err = "NotFound" | "InvalidUuid" | "Forbidden" | "DbError";`);
+
+  const authCheck =
+    crud.auth && crud.auth.kind === 'role'
+      ? `  if (caps.auth?.role !== ${JSON.stringify(crud.auth.value)}) return err("Forbidden");`
+      : `  if (caps.auth && !caps.auth.allowed) return err("Forbidden");`;
+
+  // 1. LIST
+  lines.push(`export async function list_${ent}(caps: any): Promise<Result<readonly ${ent}[], ${ent}Err>> {`);
+  lines.push(`  const __signal = AbortSignal.timeout(${timeoutMs});`);
+  lines.push(authCheck);
+  lines.push(`  return await caps.db.many("SELECT ${colList} FROM ${tbl} LIMIT 100", { signal: __signal });`);
+  lines.push(`}`);
+
+  // 2. GET BY ID
+  lines.push(`export async function get_${ent}(raw_id: Untrusted<string>, caps: any): Promise<Result<${ent}, ${ent}Err>> {`);
+  lines.push(`  const __signal = AbortSignal.timeout(${timeoutMs});`);
+  lines.push(authCheck);
+  lines.push(`  const _id = parse.uuid(raw_id); if (!_id.ok) return _id;`);
+  lines.push(`  const _row = await caps.db.one("SELECT ${colList} FROM ${tbl} WHERE id = $1", _id.value, { signal: __signal });`);
+  lines.push(`  if (!_row.ok) return _row;`);
+  lines.push(`  return _row.value == null ? err("NotFound") : ok(_row.value);`);
+  lines.push(`}`);
+
+  // 3. CREATE
+  const insertCols = cols.filter((c) => c !== 'id');
+  const placeholders = insertCols.map((_, idx) => `$${idx + 1}`).join(', ');
+  lines.push(`export async function create_${ent}(payload: Record<string, Untrusted<string>>, caps: any): Promise<Result<${ent}, ${ent}Err>> {`);
+  lines.push(`  const __signal = AbortSignal.timeout(${timeoutMs});`);
+  lines.push(authCheck);
+  lines.push(`  const clean = [${insertCols.map((c) => `sanitize.text(payload.${c})`).join(', ')}];`);
+  lines.push(`  return await caps.db.exec("INSERT INTO ${tbl} (${insertCols.join(', ')}) VALUES (${placeholders})", ...clean, { signal: __signal });`);
+  lines.push(`}`);
+
+  // 4. DELETE
+  lines.push(`export async function delete_${ent}(raw_id: Untrusted<string>, caps: any): Promise<Result<{ deleted: boolean }, ${ent}Err>> {`);
+  lines.push(`  const __signal = AbortSignal.timeout(${timeoutMs});`);
+  lines.push(authCheck);
+  lines.push(`  const _id = parse.uuid(raw_id); if (!_id.ok) return _id;`);
+  lines.push(`  const _res = await caps.db.exec("DELETE FROM ${tbl} WHERE id = $1", _id.value, { signal: __signal });`);
+  lines.push(`  if (!_res.ok) return _res;`);
+  lines.push(`  return ok({ deleted: true });`);
+  lines.push(`}`);
+
+  routes.push({ method: 'GET', path: crud.basePath, handler: `list_${ent}` });
+  routes.push({ method: 'GET', path: `${crud.basePath}/:id`, handler: `get_${ent}` });
+  routes.push({ method: 'POST', path: crud.basePath, handler: `create_${ent}` });
+  routes.push({ method: 'DELETE', path: `${crud.basePath}/:id`, handler: `delete_${ent}` });
 }
 
 function emitTest(t, lines) {

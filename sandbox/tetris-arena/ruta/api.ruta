@@ -1,0 +1,200 @@
+# Tetris HTTP API & Leaderboard in Ruta v0.6
+# Enforces Untrusted<T> taint tracking, parameterized SQL ($1..$6),
+# explicit capability scopes (db.read / db.write), resource limits, and require contracts.
+
+import "./engine.ruta"
+
+type GameRow = { id: Uuid, state_json: str }
+type ScoreEntry = { id: Uuid, player_name: str, score: int, lines: int, level: int }
+type ApiErr = NotFound | InvalidUuid | InvalidDirection | InvalidPlayerName | InvalidScore | InvalidLines | InvalidLevel | InvalidLimit | InvalidSeed | InvalidState | GameOver | DbError
+
+# --- Pure Validation & Contract Helpers ---
+
+fn generate_uuid_from_seed(seed_input: str) -> Result<Uuid, ApiErr>:
+  h = crypto.hash(seed_input)
+  p1 = h.slice(0, 8)
+  p2 = h.slice(8, 12)
+  p3 = "4" + h.slice(13, 16)
+  p4 = "8" + h.slice(17, 20)
+  p5 = h.slice(20, 32)
+  candidate = p1 + "-" + p2 + "-" + p3 + "-" + p4 + "-" + p5
+  id = parse.uuid(candidate)?
+  return ok(id)
+
+fn parse_seed_value(clean_seed: str) -> Result<int, ApiErr>:
+  if clean_seed == "":
+    now_seed = mod_int(Date.now(), 2147483646) + 1
+    return ok(now_seed)
+  parsed = parse.int(clean_seed)
+  if not parsed.ok:
+    return err(InvalidSeed)
+  if parsed.value < 1:
+    return err(InvalidSeed)
+  return ok(parsed.value)
+
+fn decode_game_state(raw_json: str) -> Result<GameState, ApiErr>:
+  if raw_json == "":
+    return err(InvalidState)
+  parsed = JSON.parse(raw_json)
+  if not parsed:
+    return err(InvalidState)
+  if not parsed.board:
+    return err(InvalidState)
+  return ok(parsed)
+
+fn build_score_entry(id: Uuid, player_name: str, score: int, lines: int, level: int) -> Result<ScoreEntry, ApiErr>
+  require player_name.length >= 1
+  require player_name.length <= 32
+  require score >= 0
+  require score <= 10000000
+  require lines >= 0
+  require lines <= 100000
+  require level >= 1
+  require level <= 999
+:
+  return ok({ id: id, player_name: player_name, score: score, lines: lines, level: level })
+
+# --- Game API Endpoints ---
+
+fn create_game(raw_seed: Untrusted<str>) -> Result<GameState, ApiErr>
+  uses db.write<Games>
+  limit time=500ms, mem=16mb
+:
+  clean_seed = sanitize.text(raw_seed)
+  seed_num = parse_seed_value(clean_seed)?
+  entropy = clean_seed + ":" + String(seed_num) + ":" + String(Date.now())
+  game_id = generate_uuid_from_seed(entropy)?
+  state = new_game(game_id, seed_num)
+  db.exec("INSERT INTO games (id, state_json, score, lines, level, game_over) VALUES ($1, $2, $3, $4, $5, $6)", state.id, JSON.stringify(state), state.score, state.lines, state.level, state.game_over)?
+  return ok(state)
+
+fn get_game(raw_id: Untrusted<str>) -> Result<GameState, ApiErr>
+  uses db.read<Games>
+  limit time=500ms, mem=16mb
+:
+  id = parse.uuid(raw_id)?
+  row = db.one("SELECT id, state_json FROM games WHERE id = $1", id)?
+  if row == null:
+    return err(NotFound)
+  state = decode_game_state(row.state_json)?
+  return ok(state)
+
+fn move_game(raw_id: Untrusted<str>, raw_dir: Untrusted<str>) -> Result<GameState, ApiErr>
+  uses db.read<Games>, db.write<Games>
+  limit time=500ms, mem=16mb
+:
+  id = parse.uuid(raw_id)?
+  clean_dir = sanitize.text(raw_dir)
+  dir = parse.enum(clean_dir, ["left", "right", "down"])?
+  row = db.one("SELECT id, state_json FROM games WHERE id = $1", id)?
+  if row == null:
+    return err(NotFound)
+  state = decode_game_state(row.state_json)?
+  if state.game_over:
+    return err(GameOver)
+  next_state = apply_move(state, dir)
+  db.exec("UPDATE games SET state_json = $1, score = $2, lines = $3, level = $4, game_over = $5 WHERE id = $6", JSON.stringify(next_state), next_state.score, next_state.lines, next_state.level, next_state.game_over, id)?
+  return ok(next_state)
+
+fn rotate_game(raw_id: Untrusted<str>) -> Result<GameState, ApiErr>
+  uses db.read<Games>, db.write<Games>
+  limit time=500ms, mem=16mb
+:
+  id = parse.uuid(raw_id)?
+  row = db.one("SELECT id, state_json FROM games WHERE id = $1", id)?
+  if row == null:
+    return err(NotFound)
+  state = decode_game_state(row.state_json)?
+  if state.game_over:
+    return err(GameOver)
+  next_state = rotate_cw(state)
+  db.exec("UPDATE games SET state_json = $1, score = $2, lines = $3, level = $4, game_over = $5 WHERE id = $6", JSON.stringify(next_state), next_state.score, next_state.lines, next_state.level, next_state.game_over, id)?
+  return ok(next_state)
+
+fn drop_game(raw_id: Untrusted<str>) -> Result<GameState, ApiErr>
+  uses db.read<Games>, db.write<Games>
+  limit time=500ms, mem=16mb
+:
+  id = parse.uuid(raw_id)?
+  row = db.one("SELECT id, state_json FROM games WHERE id = $1", id)?
+  if row == null:
+    return err(NotFound)
+  state = decode_game_state(row.state_json)?
+  if state.game_over:
+    return err(GameOver)
+  next_state = hard_drop(state)
+  db.exec("UPDATE games SET state_json = $1, score = $2, lines = $3, level = $4, game_over = $5 WHERE id = $6", JSON.stringify(next_state), next_state.score, next_state.lines, next_state.level, next_state.game_over, id)?
+  return ok(next_state)
+
+# --- Leaderboard API Endpoints ---
+
+fn save_score(raw_player: Untrusted<str>, raw_score: Untrusted<str>, raw_lines: Untrusted<str>, raw_level: Untrusted<str>) -> Result<ScoreEntry, ApiErr>
+  uses db.write<Scores>
+  limit time=500ms, mem=16mb
+:
+  clean_name = sanitize.html(sanitize.text(raw_player))
+  if clean_name.length < 1 or clean_name.length > 32:
+    return err(InvalidPlayerName)
+
+  clean_score = sanitize.text(raw_score)
+  if clean_score == "":
+    return err(InvalidScore)
+  parsed_score = parse.int(clean_score)
+  if not parsed_score.ok:
+    return err(InvalidScore)
+  score = parsed_score.value
+  if score < 0 or score > 10000000:
+    return err(InvalidScore)
+
+  clean_lines = sanitize.text(raw_lines)
+  if clean_lines == "":
+    return err(InvalidLines)
+  parsed_lines = parse.int(clean_lines)
+  if not parsed_lines.ok:
+    return err(InvalidLines)
+  lines = parsed_lines.value
+  if lines < 0 or lines > 100000:
+    return err(InvalidLines)
+
+  clean_level = sanitize.text(raw_level)
+  if clean_level == "":
+    return err(InvalidLevel)
+  parsed_level = parse.int(clean_level)
+  if not parsed_level.ok:
+    return err(InvalidLevel)
+  level = parsed_level.value
+  if level < 1 or level > 999:
+    return err(InvalidLevel)
+
+  seed_str = clean_name + ":" + String(score) + ":" + String(lines) + ":" + String(Date.now())
+  entry_id = generate_uuid_from_seed(seed_str)?
+  entry = build_score_entry(entry_id, clean_name, score, lines, level)?
+  db.exec("INSERT INTO scores (id, player_name, score, lines, level) VALUES ($1, $2, $3, $4, $5)", entry.id, entry.player_name, entry.score, entry.lines, entry.level)?
+  return ok(entry)
+
+fn get_scores(raw_limit: Untrusted<str>) -> Result<List<ScoreEntry>, ApiErr>
+  uses db.read<Scores>
+  limit time=500ms, mem=16mb
+:
+  clean_limit = sanitize.text(raw_limit)
+  if clean_limit == "":
+    rows_default = db.many("SELECT id, player_name, score, lines, level FROM scores ORDER BY score DESC LIMIT $1", 10)?
+    return rows_default ?? err(DbError)
+  parsed_limit = parse.int(clean_limit)
+  if not parsed_limit.ok:
+    return err(InvalidLimit)
+  top_n = parsed_limit.value
+  if top_n < 1 or top_n > 100:
+    return err(InvalidLimit)
+  rows = db.many("SELECT id, player_name, score, lines, level FROM scores ORDER BY score DESC LIMIT $1", top_n)?
+  return rows ?? err(DbError)
+
+# --- Declarative HTTP Routes ---
+
+route POST "/api/game" -> create_game
+route GET "/api/game/:id" -> get_game
+route POST "/api/game/:id/move" -> move_game
+route POST "/api/game/:id/rotate" -> rotate_game
+route POST "/api/game/:id/drop" -> drop_game
+route POST "/api/scores" -> save_score
+route GET "/api/scores" -> get_scores

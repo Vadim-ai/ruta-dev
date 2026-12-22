@@ -1,0 +1,16 @@
+{
+  "name": "tetris-arena/php",
+  "description": "Production PHP 8 Tetris game engine and hardened HTTP API",
+  "type": "project",
+  "require": {
+    "php": "^8.1",
+    "ext-json": "*",
+    "ext-pdo": "*",
+    "ext-pdo_sqlite": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "TetrisArena\\": "src/"
+    }
+  }
+}

@@ -72,6 +72,9 @@ export function generateGo(ast) {
     } else if (decl.kind === 'FnDecl') {
       emitGoFn(decl, lines);
       lines.push('');
+    } else if (decl.kind === 'CrudDecl') {
+      emitGoCrud(decl, lines, routes);
+      lines.push('');
     } else if (decl.kind === 'RouteDecl') {
       routes.push(decl);
     }
@@ -87,6 +90,34 @@ export function generateGo(ast) {
   }
 
   return lines.join('\n') + '\n';
+}
+
+function emitGoCrud(crud, lines, routes) {
+  const ent = crud.entity;
+  const tbl = ent.toLowerCase();
+  const cols = crud.schema.kind === 'ObjectType' ? crud.schema.fields.map((f) => f.name) : ['id'];
+  const dur = parseDurationGo(crud.limits?.time) || '500 * time.Millisecond';
+
+  lines.push(`// Ruta CRUD Macro (${ent}) | auth: ${crud.auth?.kind}=${crud.auth?.value}`);
+  lines.push(`type ${ent} struct {`);
+  if (crud.schema.kind === 'ObjectType') {
+    for (const f of crud.schema.fields) {
+      lines.push(`\t${capitalize(f.name)} ${emitGoType(f.type)} \`json:"${f.name}"\``);
+    }
+  }
+  lines.push('}');
+  lines.push(`func Get${ent}(ctx context.Context, rawID Untrusted[string], caps Capabilities) (${ent}, error) {`);
+  lines.push(`\tctx, cancel := context.WithTimeout(ctx, ${dur})`);
+  lines.push('\tdefer cancel()');
+  lines.push('\tid, err := parse.Uuid(rawID)');
+  lines.push(`\tif err != nil { return ${ent}{}, err }`);
+  lines.push(`\treturn caps.Db.One(ctx, "SELECT ${cols.join(', ')} FROM ${tbl} WHERE id = $1", id)`);
+  lines.push('}');
+
+  routes.push({ method: 'GET', path: crud.basePath, handler: `List${ent}` });
+  routes.push({ method: 'GET', path: `${crud.basePath}/:id`, handler: `Get${ent}` });
+  routes.push({ method: 'POST', path: crud.basePath, handler: `Create${ent}` });
+  routes.push({ method: 'DELETE', path: `${crud.basePath}/:id`, handler: `Delete${ent}` });
 }
 
 function emitGoFn(fn, lines) {

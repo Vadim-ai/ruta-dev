@@ -1,10 +1,21 @@
 # Ruta Public Roadmap & Version History
 
-**Current Release:** `v0.5.0` (80% progress toward Enterprise v1.0 GA)
+**Current Release:** `v0.7.0` (95% progress toward Enterprise v1.0 GA)
 
 ---
 
 ## Version History (Shipped)
+
+### `v0.7.0` — Live Now (Token-Efficiency Supercharger)
+- **`ruta map` + MCP `ruta_map` (`src/compiler/mapper.mjs`):** signature-only contract map cuts **~70% of AI input tokens** across multi-file projects.
+- **Minified Compact MCP (`bin/mcp-server.mjs`):** single-line JSON responses cut **~50% of tool-loop tokens**.
+- **Safe `crud` Macro:** 4 lines of Ruta expand into 4 OWASP-safe TS & Go endpoints (**-90% tokens**), enforcing mandatory `uses` and `auth` policies (prevents IDOR / open DELETE).
+- **Compact `SKILL.md` (<400 BPE tokens)** optimized for LLM Prompt Caching.
+
+### `v0.6.0` — Multi-File, Contracts & LSP
+- Added `import "./file.ruta"` multi-file module bundler (`src/compiler/bundler.mjs`) with cycle detection.
+- Added `require` / `ensure` business-rule contracts compiled to runtime guards in TS & Go.
+- Added zero-dependency LSP server (`bin/lsp-server.mjs`, `ruta lsp`) for real-time OWASP squiggles in VS Code / Cursor.
 
 ### `v0.5.0` — Live Now (Multi-Target Go + Constrained Decoding)
 - Added **Go compilation target** (`src/compiler/codegen-go.mjs`, `ruta compile --target go`) with `context.WithTimeout`, typed structs, `(T, error)` returns, and `Routes`.

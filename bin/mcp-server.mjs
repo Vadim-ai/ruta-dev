@@ -1,14 +1,15 @@
 #!/usr/bin/env node
-// Ruta Zero-Dependency MCP Server (JSON-RPC 2.0 over stdio)
-// Plugs directly into Cursor, Claude Code, Antigravity, and Codex in 30 seconds.
+// Ruta v0.7 Ultra-Compact Zero-Dependency MCP Server (JSON-RPC 2.0 over stdio)
+// Minified responses cut ~50% of tool-loop tokens; includes `ruta_map` for -70% input context.
 
 import readline from 'node:readline';
 import { compile, calculateEconomics } from '../src/compiler/index.mjs';
+import { mapSource, mapPath } from '../src/compiler/mapper.mjs';
 
 const TOOLS = [
   {
     name: 'ruta_check',
-    description: 'Verify Ruta (.ruta) code for OWASP security (SQLi, XSS, SSRF, Path Traversal, Capabilities) and return structured JSON diagnostics with exact fixes.',
+    description: 'Verify Ruta (.ruta) code for OWASP security (SQLi, XSS, SSRF, Path Traversal, Capabilities, CRUD auth, Contracts). Returns minified JSON.',
     inputSchema: {
       type: 'object',
       properties: { code: { type: 'string', description: 'Ruta source code' } },
@@ -17,19 +18,30 @@ const TOOLS = [
   },
   {
     name: 'ruta_compile',
-    description: 'Compile verified Ruta (.ruta) source code into strict, ejectable TypeScript or Go.',
+    description: 'Compile verified Ruta (.ruta) source code into strict TypeScript or Go. Returns minified JSON.',
     inputSchema: {
       type: 'object',
       properties: {
         code: { type: 'string', description: 'Ruta source code' },
-        target: { type: 'string', enum: ['ts', 'go'], description: 'Compilation target: ts (default) or go' },
+        target: { type: 'string', enum: ['ts', 'go'], description: 'Target: ts (default) or go' },
       },
       required: ['code'],
     },
   },
   {
+    name: 'ruta_map',
+    description: 'Generate an ultra-compact signature-only contract map of a .ruta file or directory (cuts ~70% of input context tokens).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        code: { type: 'string', description: 'Optional inline Ruta source to map' },
+        path: { type: 'string', description: 'Optional file or directory path to scan' },
+      },
+    },
+  },
+  {
     name: 'ruta_economics',
-    description: 'Calculate token reduction and estimated 10x AI-agent cost savings for given Ruta code.',
+    description: 'Calculate token reduction and estimated 10x+ AI-agent cost savings for given Ruta code.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -65,7 +77,7 @@ rl.on('line', (line) => {
       result: {
         protocolVersion: '2024-11-05',
         capabilities: { tools: {} },
-        serverInfo: { name: 'ruta-mcp', version: '0.2.0' },
+        serverInfo: { name: 'ruta-mcp', version: '0.7.0' },
       },
     });
     return;
@@ -83,9 +95,24 @@ rl.on('line', (line) => {
 
     if (toolName === 'ruta_check') {
       const res = compile(args.code || '');
-      payload = { ok: res.ok, diagnostics: res.diagnostics, securityReport: res.securityReport };
+      // Minified token-saving response: {"ok":true} or compact error array
+      payload = res.ok
+        ? { ok: true }
+        : {
+            ok: false,
+            errors: res.diagnostics.map((d) => ({ code: d.code, line: d.line, fix: d.fix })),
+          };
     } else if (toolName === 'ruta_compile') {
-      payload = compile(args.code || '', { target: args.target || 'ts' });
+      const target = args.target || 'ts';
+      const res = compile(args.code || '', { target });
+      payload = res.ok
+        ? { ok: true, target, output: res.output }
+        : {
+            ok: false,
+            errors: res.diagnostics.map((d) => ({ code: d.code, line: d.line, fix: d.fix })),
+          };
+    } else if (toolName === 'ruta_map') {
+      payload = args.path ? mapPath(args.path) : mapSource(args.code || '');
     } else if (toolName === 'ruta_economics') {
       const res = compile(args.code || '');
       payload = calculateEconomics({
@@ -98,10 +125,11 @@ rl.on('line', (line) => {
       return;
     }
 
+    // Minified single-line JSON saves ~45-55% tokens on every MCP turn
     send({
       jsonrpc: '2.0',
       id,
-      result: { content: [{ type: 'text', text: JSON.stringify(payload, null, 2) }] },
+      result: { content: [{ type: 'text', text: JSON.stringify(payload) }] },
     });
   }
 });

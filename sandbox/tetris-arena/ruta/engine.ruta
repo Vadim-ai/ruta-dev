@@ -1,0 +1,424 @@
+# Tetris Game Engine in Ruta v0.6
+# Pure, deterministic, bounded-loop 10x20 Tetris engine with all 7 standard Tetrominoes,
+# SRS-style clockwise rotation with wall kicks, line clearing, scoring, and level progression.
+
+type PieceKind = "I" | "O" | "T" | "S" | "Z" | "J" | "L"
+type MoveDir = "left" | "right" | "down"
+type Point = { x: int, y: int }
+type Row = List<int>
+type Board = List<Row>
+
+type ActivePiece = { kind: PieceKind, x: int, y: int, rot: int }
+
+type GameState = { id: Uuid, board: Board, active: ActivePiece, next_kind: PieceKind, score: int, lines: int, level: int, seed: int, game_over: bool }
+
+type ClearResult = { board: Board, lines_cleared: int }
+
+# --- Board Constants & Helpers (10 columns x 20 rows) ---
+
+fn cols_10() -> List<int>:
+  return [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+fn rows_20() -> List<int>:
+  return [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+
+fn empty_row() -> List<int>:
+  return [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+fn empty_board() -> Board:
+  rows = []
+  for r in rows_20():
+    rows.push(empty_row())
+  return rows
+
+fn piece_id(kind: PieceKind) -> int:
+  match kind:
+    "I" => return 1
+    "O" => return 2
+    "T" => return 3
+    "S" => return 4
+    "Z" => return 5
+    "J" => return 6
+    "L" => return 7
+    _ => return 0
+
+fn next_rotation(rot: int) -> int:
+  match rot:
+    0 => return 1
+    1 => return 2
+    2 => return 3
+    _ => return 0
+
+fn pt(x: int, y: int) -> Point:
+  return { x: x, y: y }
+
+# --- All 7 Standard Tetromino Shapes (4 rotations each) ---
+
+fn i_cells(rot: int) -> List<Point>:
+  match rot:
+    0 => return [pt(0, 1), pt(1, 1), pt(2, 1), pt(3, 1)]
+    1 => return [pt(2, 0), pt(2, 1), pt(2, 2), pt(2, 3)]
+    2 => return [pt(0, 2), pt(1, 2), pt(2, 2), pt(3, 2)]
+    _ => return [pt(1, 0), pt(1, 1), pt(1, 2), pt(1, 3)]
+
+fn o_cells(rot: int) -> List<Point>:
+  match rot:
+    0 => return [pt(1, 0), pt(2, 0), pt(1, 1), pt(2, 1)]
+    _ => return [pt(1, 0), pt(2, 0), pt(1, 1), pt(2, 1)]
+
+fn t_cells(rot: int) -> List<Point>:
+  match rot:
+    0 => return [pt(1, 0), pt(0, 1), pt(1, 1), pt(2, 1)]
+    1 => return [pt(1, 0), pt(1, 1), pt(2, 1), pt(1, 2)]
+    2 => return [pt(0, 1), pt(1, 1), pt(2, 1), pt(1, 2)]
+    _ => return [pt(1, 0), pt(0, 1), pt(1, 1), pt(1, 2)]
+
+fn s_cells(rot: int) -> List<Point>:
+  match rot:
+    0 => return [pt(1, 0), pt(2, 0), pt(0, 1), pt(1, 1)]
+    1 => return [pt(1, 0), pt(1, 1), pt(2, 1), pt(2, 2)]
+    2 => return [pt(1, 1), pt(2, 1), pt(0, 2), pt(1, 2)]
+    _ => return [pt(0, 0), pt(0, 1), pt(1, 1), pt(1, 2)]
+
+fn z_cells(rot: int) -> List<Point>:
+  match rot:
+    0 => return [pt(0, 0), pt(1, 0), pt(1, 1), pt(2, 1)]
+    1 => return [pt(2, 0), pt(1, 1), pt(2, 1), pt(1, 2)]
+    2 => return [pt(0, 1), pt(1, 1), pt(1, 2), pt(2, 2)]
+    _ => return [pt(1, 0), pt(0, 1), pt(1, 1), pt(0, 2)]
+
+fn j_cells(rot: int) -> List<Point>:
+  match rot:
+    0 => return [pt(0, 0), pt(0, 1), pt(1, 1), pt(2, 1)]
+    1 => return [pt(1, 0), pt(2, 0), pt(1, 1), pt(1, 2)]
+    2 => return [pt(0, 1), pt(1, 1), pt(2, 1), pt(2, 2)]
+    _ => return [pt(1, 0), pt(1, 1), pt(0, 2), pt(1, 2)]
+
+fn l_cells(rot: int) -> List<Point>:
+  match rot:
+    0 => return [pt(2, 0), pt(0, 1), pt(1, 1), pt(2, 1)]
+    1 => return [pt(1, 0), pt(1, 1), pt(1, 2), pt(2, 2)]
+    2 => return [pt(0, 1), pt(1, 1), pt(2, 1), pt(0, 2)]
+    _ => return [pt(0, 0), pt(1, 0), pt(1, 1), pt(1, 2)]
+
+fn piece_cells(kind: PieceKind, rot: int) -> List<Point>:
+  match kind:
+    "I" => return i_cells(rot)
+    "O" => return o_cells(rot)
+    "T" => return t_cells(rot)
+    "S" => return s_cells(rot)
+    "Z" => return z_cells(rot)
+    "J" => return j_cells(rot)
+    "L" => return l_cells(rot)
+    _ => return o_cells(rot)
+
+# --- Deterministic Piece Sequence & State Creation ---
+
+fn mod_int(n: int, m: int) -> int:
+  q = Math.floor(n / m)
+  prod = q * m
+  rem = n - prod
+  if rem < 0:
+    return rem + m
+  return rem
+
+fn next_seed(seed: int) -> int:
+  step = seed * 1103515245
+  added = step + 12345
+  return mod_int(added, 2147483647)
+
+fn kind_from_index(idx: int) -> PieceKind:
+  m = mod_int(idx, 7)
+  match m:
+    0 => return "I"
+    1 => return "O"
+    2 => return "T"
+    3 => return "S"
+    4 => return "Z"
+    5 => return "J"
+    _ => return "L"
+
+fn spawn_piece(kind: PieceKind) -> ActivePiece:
+  return { kind: kind, x: 3, y: 0, rot: 0 }
+
+fn new_game(id: Uuid, initial_seed: int) -> GameState:
+  s1 = next_seed(initial_seed)
+  s2 = next_seed(s1)
+  first_kind = kind_from_index(s1)
+  second_kind = kind_from_index(s2)
+  return { id: id, board: empty_board(), active: spawn_piece(first_kind), next_kind: second_kind, score: 0, lines: 0, level: 1, seed: s2, game_over: false }
+
+# --- Collision & Boundary Checks ---
+
+fn can_place(board: Board, kind: PieceKind, rot: int, px: int, py: int) -> bool:
+  cells = piece_cells(kind, rot)
+  blocked = []
+  for cell in cells:
+    cx = px + cell.x
+    cy = py + cell.y
+    if cx < 0 or cx >= 10:
+      blocked.push(1)
+    else:
+      if cy < 0 or cy >= 20:
+        blocked.push(1)
+      else:
+        row = board.at(cy)
+        if row.at(cx) != 0:
+          blocked.push(1)
+  return blocked.length == 0
+
+# --- Locking & Line Clearing ---
+
+fn cell_matches_piece(cells: List<Point>, px: int, py: int, tx: int, ty: int) -> bool:
+  hits = []
+  for c in cells:
+    cx = px + c.x
+    cy = py + c.y
+    if cx == tx and cy == ty:
+      hits.push(1)
+  return hits.length > 0
+
+fn lock_piece_on_board(board: Board, active: ActivePiece) -> Board:
+  cells = piece_cells(active.kind, active.rot)
+  pid = piece_id(active.kind)
+  next_board = []
+  for y in rows_20():
+    src_row = board.at(y)
+    next_row = []
+    for x in cols_10():
+      if cell_matches_piece(cells, active.x, active.y, x, y):
+        next_row.push(pid)
+      else:
+        next_row.push(src_row.at(x))
+    next_board.push(next_row)
+  return next_board
+
+fn is_row_full(row: List<int>) -> bool:
+  empties = []
+  for cell in row:
+    if cell == 0:
+      empties.push(1)
+  return empties.length == 0
+
+fn clear_full_lines(board: Board) -> ClearResult:
+  kept = []
+  cleared = []
+  for row in board:
+    if is_row_full(row):
+      cleared.push(1)
+    else:
+      kept.push(row)
+  next_board = []
+  for c in cleared:
+    next_board.push(empty_row())
+  for k in kept:
+    next_board.push(k)
+  return { board: next_board, lines_cleared: cleared.length }
+
+# --- Scoring & Level Progression ---
+
+fn line_clear_points(cleared: int, level: int) -> int:
+  match cleared:
+    1 => return 100 * level
+    2 => return 300 * level
+    3 => return 500 * level
+    4 => return 800 * level
+    _ => return 0
+
+fn lock_and_advance(state: GameState, drop_points: int) -> GameState:
+  locked_board = lock_piece_on_board(state.board, state.active)
+  clear_res = clear_full_lines(locked_board)
+  earned = line_clear_points(clear_res.lines_cleared, state.level)
+  total_score = state.score + drop_points + earned
+  total_lines = state.lines + clear_res.lines_cleared
+  next_level = Math.floor(total_lines / 10) + 1
+
+  spawned = spawn_piece(state.next_kind)
+  s_next = next_seed(state.seed)
+  upcoming_kind = kind_from_index(s_next)
+  can_spawn = can_place(clear_res.board, spawned.kind, spawned.rot, spawned.x, spawned.y)
+
+  return { id: state.id, board: clear_res.board, active: spawned, next_kind: upcoming_kind, score: total_score, lines: total_lines, level: next_level, seed: s_next, game_over: not can_spawn }
+
+# --- Movement, Soft Drop, Hard Drop, Rotation with Wall Kicks ---
+
+fn move_left(state: GameState) -> GameState:
+  if state.game_over:
+    return state
+  nx = state.active.x - 1
+  if can_place(state.board, state.active.kind, state.active.rot, nx, state.active.y):
+    next_active = { kind: state.active.kind, x: nx, y: state.active.y, rot: state.active.rot }
+    return { id: state.id, board: state.board, active: next_active, next_kind: state.next_kind, score: state.score, lines: state.lines, level: state.level, seed: state.seed, game_over: false }
+  return state
+
+fn move_right(state: GameState) -> GameState:
+  if state.game_over:
+    return state
+  nx = state.active.x + 1
+  if can_place(state.board, state.active.kind, state.active.rot, nx, state.active.y):
+    next_active = { kind: state.active.kind, x: nx, y: state.active.y, rot: state.active.rot }
+    return { id: state.id, board: state.board, active: next_active, next_kind: state.next_kind, score: state.score, lines: state.lines, level: state.level, seed: state.seed, game_over: false }
+  return state
+
+fn soft_drop(state: GameState) -> GameState:
+  if state.game_over:
+    return state
+  ny = state.active.y + 1
+  if can_place(state.board, state.active.kind, state.active.rot, state.active.x, ny):
+    next_active = { kind: state.active.kind, x: state.active.x, y: ny, rot: state.active.rot }
+    return { id: state.id, board: state.board, active: next_active, next_kind: state.next_kind, score: state.score + 1, lines: state.lines, level: state.level, seed: state.seed, game_over: false }
+  return lock_and_advance(state, 0)
+
+fn compute_drop_y(board: Board, kind: PieceKind, rot: int, px: int, py: int, steps: int) -> int:
+  if steps >= 20:
+    return py
+  if can_place(board, kind, rot, px, py + 1):
+    return compute_drop_y(board, kind, rot, px, py + 1, steps + 1)
+  return py
+
+fn hard_drop(state: GameState) -> GameState:
+  if state.game_over:
+    return state
+  final_y = compute_drop_y(state.board, state.active.kind, state.active.rot, state.active.x, state.active.y, 0)
+  dist = final_y - state.active.y
+  drop_pts = dist * 2
+  landed_active = { kind: state.active.kind, x: state.active.x, y: final_y, rot: state.active.rot }
+  landed_state = { id: state.id, board: state.board, active: landed_active, next_kind: state.next_kind, score: state.score, lines: state.lines, level: state.level, seed: state.seed, game_over: state.game_over }
+  return lock_and_advance(landed_state, drop_pts)
+
+fn kick_candidates(kind: PieceKind) -> List<Point>:
+  match kind:
+    "I" => return [pt(0, 0), pt(-1, 0), pt(1, 0), pt(-2, 0), pt(2, 0), pt(0, -1)]
+    _ => return [pt(0, 0), pt(-1, 0), pt(1, 0), pt(0, -1), pt(-1, -1), pt(1, -1)]
+
+fn try_kick(board: Board, kind: PieceKind, new_rot: int, px: int, py: int, kicks: List<Point>, idx: int) -> Point:
+  if idx >= kicks.length:
+    return pt(-999, -999)
+  k = kicks.at(idx)
+  nx = px + k.x
+  ny = py + k.y
+  if can_place(board, kind, new_rot, nx, ny):
+    return pt(nx, ny)
+  return try_kick(board, kind, new_rot, px, py, kicks, idx + 1)
+
+fn rotate_cw(state: GameState) -> GameState:
+  if state.game_over:
+    return state
+  if state.active.kind == "O":
+    return state
+  new_rot = next_rotation(state.active.rot)
+  kicks = kick_candidates(state.active.kind)
+  placed = try_kick(state.board, state.active.kind, new_rot, state.active.x, state.active.y, kicks, 0)
+  if placed.x == -999:
+    return state
+  next_active = { kind: state.active.kind, x: placed.x, y: placed.y, rot: new_rot }
+  return { id: state.id, board: state.board, active: next_active, next_kind: state.next_kind, score: state.score, lines: state.lines, level: state.level, seed: state.seed, game_over: false }
+
+fn apply_move(state: GameState, dir: MoveDir) -> GameState:
+  match dir:
+    "left" => return move_left(state)
+    "right" => return move_right(state)
+    "down" => return soft_drop(state)
+    _ => return state
+
+# --- Inline Unit Tests ---
+
+test "new game creates 10x20 empty board at level 1":
+  g = new_game("550e8400-e29b-41d4-a716-446655440000", 42)
+  assert g.board.length == 20
+  assert g.board.at(0).length == 10
+  assert g.board.at(19).at(9) == 0
+  assert g.score == 0
+  assert g.lines == 0
+  assert g.level == 1
+  assert g.game_over == false
+
+test "all 7 tetrominoes have 4 cells across all 4 rotations":
+  kinds = ["I", "O", "T", "S", "Z", "J", "L"]
+  for k in kinds:
+    for r in [0, 1, 2, 3]:
+      cells = piece_cells(k, r)
+      assert cells.length == 4
+
+test "movement respects left and right board boundaries":
+  g0 = new_game("550e8400-e29b-41d4-a716-446655440000", 7)
+  g_t = { id: g0.id, board: g0.board, active: { kind: "T", x: 0, y: 5, rot: 0 }, next_kind: "I", score: 0, lines: 0, level: 1, seed: 7, game_over: false }
+  g_left = move_left(g_t)
+  assert g_left.active.x == 0
+  g_right = move_right(g_t)
+  assert g_right.active.x == 1
+
+test "clockwise rotation applies wall kick at right wall":
+  g0 = new_game("550e8400-e29b-41d4-a716-446655440000", 1)
+  g_wall = { id: g0.id, board: g0.board, active: { kind: "I", x: 7, y: 5, rot: 1 }, next_kind: "O", score: 0, lines: 0, level: 1, seed: 1, game_over: false }
+  g_rot = rotate_cw(g_wall)
+  assert g_rot.active.rot == 2
+  assert g_rot.active.x == 6
+
+test "hard drop locks piece and awards 2 points per row dropped":
+  g0 = new_game("550e8400-e29b-41d4-a716-446655440000", 3)
+  g_o = { id: g0.id, board: g0.board, active: { kind: "O", x: 4, y: 0, rot: 0 }, next_kind: "T", score: 0, lines: 0, level: 1, seed: 3, game_over: false }
+  g_dropped = hard_drop(g_o)
+  assert g_dropped.score == 36
+  assert g_dropped.board.at(19).at(5) == 2
+  assert g_dropped.board.at(18).at(6) == 2
+
+test "line clearing clears full rows, shifts down, scores 100/300/500/800 and advances level":
+  assert line_clear_points(1, 1) == 100
+  assert line_clear_points(2, 1) == 300
+  assert line_clear_points(3, 1) == 500
+  assert line_clear_points(4, 2) == 1600
+  b0 = empty_board()
+  full = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  partial = [0, 3, 0, 0, 0, 0, 0, 0, 0, 0]
+  b_test = []
+  for r in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]:
+    b_test.push(empty_row())
+  b_test.push(partial)
+  b_test.push(full)
+  res = clear_full_lines(b_test)
+  assert res.lines_cleared == 1
+  assert res.board.length == 20
+  assert res.board.at(19).at(1) == 3
+  assert res.board.at(18).at(1) == 0
+
+test "game over detected when spawn area is blocked":
+  b_full = []
+  for r in rows_20():
+    b_full.push([1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+  g0 = new_game("550e8400-e29b-41d4-a716-446655440000", 5)
+  g_blocked = { id: g0.id, board: b_full, active: { kind: "O", x: 4, y: 0, rot: 0 }, next_kind: "T", score: 0, lines: 9, level: 1, seed: 5, game_over: false }
+  g_after = lock_and_advance(g_blocked, 0)
+  assert g_after.game_over == false
+  assert g_after.level == 3
+  b_top_blocked = empty_board()
+  b_top_blocked_rows = []
+  b_top_blocked_rows.push([0, 0, 0, 1, 1, 1, 1, 0, 0, 0])
+  for r in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]:
+    b_top_blocked_rows.push(empty_row())
+  g_spawn_fail = { id: g0.id, board: b_top_blocked_rows, active: { kind: "O", x: 0, y: 18, rot: 0 }, next_kind: "T", score: 0, lines: 0, level: 1, seed: 5, game_over: false }
+  g_over = lock_and_advance(g_spawn_fail, 0)
+  assert g_over.game_over == true
+
+test "soft drop moves down by 1 with +1 score and locks when blocked below":
+  g0 = new_game("550e8400-e29b-41d4-a716-446655440000", 9)
+  g_mid = { id: g0.id, board: g0.board, active: { kind: "O", x: 4, y: 17, rot: 0 }, next_kind: "T", score: 0, lines: 0, level: 1, seed: 9, game_over: false }
+  g_step = soft_drop(g_mid)
+  assert g_step.active.y == 18
+  assert g_step.score == 1
+  g_locked = soft_drop(g_step)
+  assert g_locked.board.at(19).at(5) == 2
+  assert g_locked.score == 1
+  assert g_locked.active.y == 0
+
+test "collision prevents moving into occupied cells":
+  b = empty_board()
+  obstacle_row = [0, 0, 0, 0, 0, 0, 7, 0, 0, 0]
+  b_obs = []
+  for r in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]:
+    b_obs.push(empty_row())
+  b_obs.push(obstacle_row)
+  g0 = new_game("550e8400-e29b-41d4-a716-446655440000", 2)
+  g_near = { id: g0.id, board: b_obs, active: { kind: "O", x: 3, y: 18, rot: 0 }, next_kind: "I", score: 0, lines: 0, level: 1, seed: 2, game_over: false }
+  g_blocked_right = move_right(g_near)
+  assert g_blocked_right.active.x == 3

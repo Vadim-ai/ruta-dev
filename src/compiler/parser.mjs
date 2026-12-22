@@ -45,6 +45,8 @@ export function parse(tokens) {
         body.push(parseTypeDecl());
       } else if (tok.type === 'KEYWORD' && tok.value === 'fn') {
         body.push(parseFnDecl());
+      } else if (tok.type === 'KEYWORD' && tok.value === 'crud') {
+        body.push(parseCrudDecl());
       } else if (tok.type === 'KEYWORD' && tok.value === 'route') {
         body.push(parseRouteDecl());
       } else if (tok.type === 'KEYWORD' && tok.value === 'test') {
@@ -54,8 +56,8 @@ export function parse(tokens) {
           code: 'SYNTAX_TOP_LEVEL',
           line: tok.line,
           col: tok.col,
-          message: `Only 'import', 'type', 'fn', 'route', and 'test' declarations are allowed at top-level (no global mutable state), got '${tok.value}'`,
-          fix: `Wrap logic inside a 'fn', 'route', or 'test' declaration`,
+          message: `Only 'import', 'type', 'fn', 'crud', 'route', and 'test' declarations are allowed at top-level (no global mutable state), got '${tok.value}'`,
+          fix: `Wrap logic inside a 'fn', 'crud', 'route', or 'test' declaration`,
         };
       }
       skipNewlines();
@@ -78,6 +80,68 @@ export function parse(tokens) {
     const source = expect('STRING').value;
     skipNewlines();
     return { kind: 'ImportDecl', names, source, line: start.line, col: start.col };
+  }
+
+  function parseCrudDecl() {
+    const start = expect('KEYWORD', 'crud');
+    const basePath = expect('STRING').value;
+    expect('OP', '->');
+    const entity = expect('IDENT').value;
+    const schema = parseSingleType(); // ObjectType { id: Uuid, ... }
+    skipNewlines();
+
+    const uses = [];
+    const limits = {};
+    let auth = null;
+
+    if (match('INDENT')) {
+      while (peek().type !== 'DEDENT' && peek().type !== 'EOF') {
+        if (match('KEYWORD', 'uses')) {
+          do {
+            uses.push(parseCapability());
+          } while (match('PUNC', ','));
+          skipNewlines();
+        } else if (match('KEYWORD', 'limit')) {
+          do {
+            const key = expect('IDENT').value;
+            expect('OP', '=');
+            limits[key] = next().value;
+          } while (match('PUNC', ','));
+          skipNewlines();
+        } else if (match('KEYWORD', 'auth')) {
+          const authKey = expect('IDENT').value;
+          if (match('OP', '=')) {
+            const val = next().value;
+            auth = { kind: authKey, value: val };
+          } else {
+            auth = { kind: authKey, value: true };
+          }
+          skipNewlines();
+        } else {
+          const bad = peek();
+          throw {
+            code: 'SYNTAX_CRUD_CLAUSE',
+            line: bad.line,
+            col: bad.col,
+            message: `Expected 'uses', 'auth', or 'limit' in crud block, got '${bad.value}'`,
+            fix: `Specify 'uses db.read<T>, db.write<T>', 'auth role="admin"', and 'limit time=500ms'`,
+          };
+        }
+      }
+      expect('DEDENT');
+    }
+
+    return {
+      kind: 'CrudDecl',
+      basePath,
+      entity,
+      schema,
+      uses,
+      auth,
+      limits,
+      line: start.line,
+      col: start.col,
+    };
   }
 
   function parseRouteDecl() {

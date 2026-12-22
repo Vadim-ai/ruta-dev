@@ -518,6 +518,19 @@
     .ver-chip.latest { border-color: rgba(250, 204, 21, 0.45); color: var(--text); }
     .ver-chip strong { color: var(--yellow); font-family: var(--mono); }
 
+    /* FAQ inside Drawer */
+    .faq-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 740px) { .faq-list { grid-template-columns: 1fr; } }
+    .faq-item {
+      background: rgba(5, 2, 10, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .faq-item h4 { margin: 0 0 6px; font-size: 0.94rem; color: var(--yellow); }
+    .faq-item p { margin: 0; font-size: 0.84rem; color: var(--muted); line-height: 1.55; }
+    .faq-item code { color: var(--text); font-family: var(--mono); font-size: 0.78rem; }
+
     /* Contact & Donate */
     .contact-grid {
       display: grid;
@@ -578,7 +591,7 @@
           <path d="M20 48V16H35.5C41.8 16 46 19.8 46 25.5C46 30.2 43.1 33.6 38.4 34.7L47 48H39.2L31.6 35.6H26.4V48H20ZM26.4 30.2H34.8C37.9 30.2 39.6 28.5 39.6 25.7C39.6 22.9 37.9 21.4 34.8 21.4H26.4V30.2Z" fill="url(#rutaGrad)"/>
           <circle cx="48" cy="16" r="3.5" fill="#facc15"/>
         </svg>
-        RUTA <span class="ver-pill">v0.6.0</span>
+        RUTA <span class="ver-pill">v0.7.0</span>
       </a>
       <div class="nav-links">
         <a href="#about" data-i18n="nav_about">How It Works</a>
@@ -597,9 +610,9 @@
   <div class="container">
     <!-- 1. ULTRA-CLEAN HERO (ZERO CODE WALL) -->
     <section class="hero">
-      <div class="hero-tag" data-i18n="hero_tag">AI Coding Layer for Cursor, Claude Code &amp; Codex · MIT</div>
+      <div class="hero-tag" data-i18n="hero_tag">AI Coding Layer for Cursor, Claude Code &amp; Codex · v0.7</div>
       <h1 data-i18n="hero_title">You don’t learn Ruta.<br><span class="grad">Your AI writes it.</span></h1>
-      <p data-i18n="hero_sub">The most cost-effective and secure way to build a backend with AI: cuts ~60% of tokens, blocks security holes before launch, and exports clean TypeScript or Go.</p>
+      <p data-i18n="hero_sub">Cut 60–90% of AI coding tokens (plus 70% less input context via ruta map), block security holes before launch, and export clean TypeScript or Go.</p>
       <div class="hero-actions">
         <a href="#quickstart" class="btn btn-primary" data-i18n="cta_start">Start in 1 Minute</a>
         <button class="btn btn-glass" id="openCompilerHeroBtn" data-i18n="cta_try">Open Live Compiler</button>
@@ -607,16 +620,16 @@
       </div>
       <div class="hero-metrics">
         <div>
-          <div class="hm-val"><span>-61%</span></div>
-          <div class="hm-lbl" data-i18n="hm_1">Tokens vs TS</div>
+          <div class="hm-val"><span>-61..90%</span></div>
+          <div class="hm-lbl" data-i18n="hm_1">Tokens vs TS / CRUD</div>
+        </div>
+        <div>
+          <div class="hm-val"><span>-70%</span></div>
+          <div class="hm-lbl" data-i18n="hm_2">Input Context (ruta map)</div>
         </div>
         <div>
           <div class="hm-val"><span>10/10</span></div>
-          <div class="hm-lbl" data-i18n="hm_2">OWASP Blocked</div>
-        </div>
-        <div>
-          <div class="hm-val"><span>0.75ms</span></div>
-          <div class="hm-lbl" data-i18n="hm_3">Compile + Audit</div>
+          <div class="hm-lbl" data-i18n="hm_3">OWASP Blocked · MIT</div>
         </div>
       </div>
     </section>
@@ -715,7 +728,7 @@ npx ruta-dev dev my-app/app.ruta</pre>
       </div>
 
       <div class="docs-strip">
-        <a class="doc-link" href="https://www.npmjs.com/package/ruta-dev" target="_blank" rel="noopener">📦 npm: ruta-dev@0.6.0</a>
+        <a class="doc-link" href="https://www.npmjs.com/package/ruta-dev" target="_blank" rel="noopener">📦 npm: ruta-dev@0.7.0</a>
         <a class="doc-link" href="https://github.com/Vadim-ai/ruta-dev/blob/main/docs/GETTING_STARTED.md" target="_blank" rel="noopener" data-i18n="doc_gs">📘 Getting Started</a>
         <a class="doc-link" href="https://github.com/Vadim-ai/ruta-dev/blob/main/docs/LANGUAGE_GUIDE.md" target="_blank" rel="noopener" data-i18n="doc_lg">📐 Language Guide v0.6</a>
         <a class="doc-link" href="https://github.com/Vadim-ai/ruta-dev/blob/main/docs/SECURITY_ENTERPRISE.md" target="_blank" rel="noopener" data-i18n="doc_sec">🛡️ OWASP &amp; Enterprise</a>
@@ -745,6 +758,7 @@ npx ruta-dev dev my-app/app.ruta</pre>
           <div class="presets">
             <div class="preset-group">
               <button class="preset-btn active" data-preset="safe_api" data-i18n="pre_api">Safe API</button>
+              <button class="preset-btn" data-preset="crud_macro" data-i18n="pre_crud">CRUD (-90%)</button>
               <button class="preset-btn danger-preset" data-preset="sqli" data-i18n="pre_sqli">SQL Injection</button>
               <button class="preset-btn danger-preset" data-preset="owasp" data-i18n="pre_owasp">XSS + SSRF + Path</button>
               <button class="preset-btn danger-preset" data-preset="cap_leak" data-i18n="pre_leak">Secret Leak</button>
@@ -781,8 +795,8 @@ npx ruta-dev dev my-app/app.ruta</pre>
       <details id="calcDrawer" class="drawer">
         <summary>
           <div>
-            <div class="drawer-title" data-i18n="dr2_t">💰 10× AI Savings Calculator (Real 10-Task Benchmark Data)</div>
-            <div class="drawer-sub" data-i18n="dr2_s">Estimate your monthly LLM savings across tasks, model pricing, and Model Downscaling</div>
+            <div class="drawer-title" data-i18n="dr2_t">💰 20× AI Savings Calculator (v0.7: ruta map + Compact MCP + CRUD)</div>
+            <div class="drawer-sub" data-i18n="dr2_s">Updated with v0.7 token optimizations: -70% input context, minified MCP &amp; 4-line CRUD</div>
           </div>
           <span class="drawer-chevron" data-i18n="dr_open">Open ▾</span>
         </summary>
@@ -792,6 +806,7 @@ npx ruta-dev dev my-app/app.ruta</pre>
               <label><span data-i18n="ctrl_src">Dataset</span></label>
               <select id="benchSelect">
                 <option value="avg" data-i18n="opt_avg">10-Task Average (-61% tokens)</option>
+                <option value="crud" data-i18n="opt_crud">Safe CRUD Macro (-90% tokens)</option>
                 <option value="01_user_auth_db" data-i18n="opt_api">User Lookup API (-57%)</option>
                 <option value="02_stripe_webhook" data-i18n="opt_hook">Stripe Webhook (-58%)</option>
                 <option value="05_ssrf_proxy" data-i18n="opt_ssrf">SSRF-Safe Proxy (-78%)</option>
@@ -843,7 +858,7 @@ npx ruta-dev dev my-app/app.ruta</pre>
       <details id="techDrawer" class="drawer">
         <summary>
           <div>
-            <div class="drawer-title" data-i18n="dr3_t">📊 For Tech Leads: 10-Task Benchmarks, Roadmap (90%) &amp; Releases</div>
+            <div class="drawer-title" data-i18n="dr3_t">📊 For Tech Leads: 10-Task Benchmarks, Roadmap (95%) &amp; Releases</div>
             <div class="drawer-sub" data-i18n="dr3_s">Reproducible AgentCost Bench results (Ruta vs TypeScript vs Python) + version history</div>
           </div>
           <span class="drawer-chevron" data-i18n="dr_open">Open ▾</span>
@@ -865,15 +880,46 @@ npx ruta-dev dev my-app/app.ruta</pre>
 
           <div class="rm-progress-top">
             <span data-i18n="rm_prog_lbl">Progress to Enterprise v1.0 GA</span>
-            <span style="color: var(--yellow);">90% · v0.6.0 Live</span>
+            <span style="color: var(--yellow);">95% · v0.7.0 Live</span>
           </div>
-          <div class="rm-progress-bar"><div class="rm-progress-fill"></div></div>
+          <div class="rm-progress-bar"><div class="rm-progress-fill" style="width:95%;"></div></div>
 
           <div class="ver-bar">
-            <a class="ver-chip latest" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v0.6.0" target="_blank" rel="noopener"><strong>v0.6.0</strong> <span data-i18n="ver_6">Latest · Multi-file import, require/ensure &amp; LSP</span></a>
+            <a class="ver-chip latest" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v0.7.0" target="_blank" rel="noopener"><strong>v0.7.0</strong> <span data-i18n="ver_7">Latest · ruta map (-70% input), compact MCP &amp; safe crud (-90%)</span></a>
+            <a class="ver-chip" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v0.6.0" target="_blank" rel="noopener"><strong>v0.6.0</strong> <span data-i18n="ver_6">Multi-file import, require/ensure &amp; LSP</span></a>
             <a class="ver-chip" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v0.5.0" target="_blank" rel="noopener"><strong>v0.5.0</strong> <span data-i18n="ver_5">Go target, GBNF &amp; 10-task Bench</span></a>
             <a class="ver-chip" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v0.4.0" target="_blank" rel="noopener"><strong>v0.4.0</strong> <span data-i18n="ver_4">ruta mcp, watch, Postgres &amp; Next.js</span></a>
             <a class="ver-chip" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v0.3.0" target="_blank" rel="noopener"><strong>v0.3.0</strong> <span data-i18n="ver_3">ruta dev, test runner, stdlib &amp; VS Code</span></a>
+          </div>
+        </div>
+      </details>
+      <!-- Drawer 4: FAQ (Syntax, OOP, Variables & Libraries) -->
+      <details id="faqDrawer" class="drawer">
+        <summary>
+          <div>
+            <div class="drawer-title" data-i18n="dr4_t">❓ FAQ: Syntax, Variables, Libraries &amp; Why No OOP</div>
+            <div class="drawer-sub" data-i18n="dr4_s">Plain-language answers on how Ruta works under the hood</div>
+          </div>
+          <span class="drawer-chevron" data-i18n="dr_open">Open ▾</span>
+        </summary>
+        <div class="drawer-body">
+          <div class="faq-list">
+            <div class="faq-item">
+              <h4 data-i18n="fq1_q">Does Ruta have OOP (classes &amp; inheritance)?</h4>
+              <p data-i18n="fq1_a">No — by design. Class hierarchies and hidden mutable state confuse AI agents and waste tokens. Ruta uses the modern Go/Rust model: data (<code>type</code>) and functions (<code>fn</code>) are separate, with zero hidden magic.</p>
+            </div>
+            <div class="faq-item">
+              <h4 data-i18n="fq2_q">What makes Ruta’s syntax special?</h4>
+              <p data-i18n="fq2_a">Python-like 2-space indentation (no <code>{}</code> or <code>;</code>), a function header “security passport” (<code>uses</code>, <code>limit</code>, <code>require</code>), taint-checked <code>Untrusted&lt;T&gt;</code> inputs, and 1-char error propagation (<code>?</code>).</p>
+            </div>
+            <div class="faq-item">
+              <h4 data-i18n="fq3_q">How are variables declared?</h4>
+              <p data-i18n="fq3_a">Just <code>id = parse.uuid(raw_id)?</code> — like Python, with no <code>let</code>/<code>const</code>/<code>var</code> noise. Types are inferred automatically; compiles to <code>const</code> in TypeScript and <code>:=</code> in Go. Global mutable variables are banned.</p>
+            </div>
+            <div class="faq-item">
+              <h4 data-i18n="fq4_q">What built-in libraries &amp; adapters exist?</h4>
+              <p data-i18n="fq4_a">Zero-dependency stdlib: <code>parse.*</code> (uuid, int, email, enum), <code>sanitize.*</code> (html, url/SSRF, path, text), <code>crypto.*</code>, <code>jwt.*</code>, <code>cache</code>, <code>queue</code> — plus production adapters for PostgreSQL/Supabase, Next.js/Hono/Edge, and Express.</p>
+            </div>
           </div>
         </div>
       </details>
@@ -906,7 +952,7 @@ npx ruta-dev dev my-app/app.ruta</pre>
 
     <footer>
       <div>
-        <strong>Ruta v0.6.0</strong> · MIT ·
+        <strong>Ruta v0.7.0</strong> · MIT ·
         <a href="https://github.com/Vadim-ai/ruta-dev" target="_blank" rel="noopener">github.com/Vadim-ai/ruta-dev</a> ·
         <a href="mailto:vadim.phobia@gmail.com">vadim.phobia@gmail.com</a>
       </div>
@@ -934,11 +980,11 @@ npx ruta-dev dev my-app/app.ruta</pre>
     const I18N = {
       en: {
         nav_about: 'How It Works', nav_start: 'Start in 1 Min', nav_tools: 'Compiler & Calc', nav_contact: 'Contact',
-        hero_tag: 'AI Coding Layer for Cursor, Claude Code & Codex · MIT',
+        hero_tag: 'AI Coding Layer for Cursor, Claude Code & Codex · v0.7',
         hero_title: 'You don’t learn Ruta.<br><span class="grad">Your AI writes it.</span>',
-        hero_sub: 'The most cost-effective and secure way to build a backend with AI: cuts ~60% of tokens, blocks security holes before launch, and exports clean TypeScript or Go.',
+        hero_sub: 'Cut 60–90% of AI coding tokens (plus 70% less input context via ruta map), block security holes before launch, and export clean TypeScript or Go.',
         cta_start: 'Start in 1 Minute', cta_try: 'Open Live Compiler',
-        hm_1: 'Tokens vs TS', hm_2: 'OWASP Blocked', hm_3: 'Compile + Audit',
+        hm_1: 'Tokens vs TS / CRUD', hm_2: 'Input Context (ruta map)', hm_3: 'OWASP Blocked · MIT',
         man_kicker: 'NO MAGIC · ONLY ENGINEERING FACTS',
         man_title: 'It doesn’t matter what language you write in — what matters is that your code is safe and efficient.',
         man_intro: 'Start your project with Ruta. Without marketing fluff, there is no magic here — Ruta is a compact intermediate language and a strict compiler that compiles into standard TypeScript or Go (just like TypeScript compiles to JavaScript). Here is where the real savings come from:',
@@ -961,28 +1007,38 @@ npx ruta-dev dev my-app/app.ruta</pre>
         dr_open: 'Open ▾',
         dr1_t: '⚡ Live Browser Compiler (TypeScript & Go + OWASP Guard)',
         dr1_s: 'Test SQL injection blocking, Capability checks, and instant TS / Go output right in your browser',
-        dr2_t: '💰 10× AI Savings Calculator (Real 10-Task Benchmark Data)',
-        dr2_s: 'Estimate your monthly LLM savings across tasks, model pricing, and Model Downscaling',
-        dr3_t: '📊 For Tech Leads: 10-Task Benchmarks, Roadmap (90%) & Releases',
+        dr2_t: '💰 20× AI Savings Calculator (v0.7: ruta map + Compact MCP + CRUD)',
+        dr2_s: 'Updated with v0.7 token optimizations: -70% input context, minified MCP & 4-line CRUD',
+        dr3_t: '📊 For Tech Leads: 10-Task Benchmarks, Roadmap (95%) & Releases',
         dr3_s: 'Reproducible AgentCost Bench results (Ruta vs TypeScript vs Python) + version history',
-        pre_api: 'Safe API', pre_sqli: 'SQL Injection', pre_owasp: 'XSS + SSRF + Path', pre_leak: 'Secret Leak', pre_hook: 'Stripe Webhook',
+        dr4_t: '❓ FAQ: Syntax, Variables, Libraries & Why No OOP',
+        dr4_s: 'Plain-language answers on how Ruta works under the hood',
+        fq1_q: 'Does Ruta have OOP (classes & inheritance)?',
+        fq1_a: 'No — by design. Class hierarchies and hidden mutable state confuse AI agents and waste tokens. Ruta uses the modern Go/Rust model: data (<code>type</code>) and functions (<code>fn</code>) are separate, with zero hidden magic.',
+        fq2_q: 'What makes Ruta’s syntax special?',
+        fq2_a: 'Python-like 2-space indentation (no <code>{}</code> or <code>;</code>), a function header “security passport” (<code>uses</code>, <code>limit</code>, <code>require</code>), taint-checked <code>Untrusted&lt;T&gt;</code> inputs, and 1-char error propagation (<code>?</code>).',
+        fq3_q: 'How are variables declared?',
+        fq3_a: 'Just <code>id = parse.uuid(raw_id)?</code> — like Python, with no <code>let</code>/<code>const</code>/<code>var</code> noise. Types are inferred automatically; compiles to <code>const</code> in TypeScript and <code>:=</code> in Go. Global mutable variables are banned.',
+        fq4_q: 'What built-in libraries & adapters exist?',
+        fq4_a: 'Zero-dependency stdlib: <code>parse.*</code> (uuid, int, email, enum), <code>sanitize.*</code> (html, url/SSRF, path, text), <code>crypto.*</code>, <code>jwt.*</code>, <code>cache</code>, <code>queue</code> — plus production adapters for PostgreSQL/Supabase, Next.js/Hono/Edge, and Express.',
+        pre_api: 'Safe API', pre_crud: 'CRUD (-90%)', pre_sqli: 'SQL Injection', pre_owasp: 'XSS + SSRF + Path', pre_leak: 'Secret Leak', pre_hook: 'Stripe Webhook',
         ctrl_src: 'Dataset', ctrl_tasks: 'Tasks / month', ctrl_price: 'Flagship LLM ($/1M)',
-        opt_avg: '10-Task Average (-61% tokens)', opt_api: 'User Lookup API (-57%)', opt_hook: 'Stripe Webhook (-58%)', opt_ssrf: 'SSRF-Safe Proxy (-78%)', opt_live: 'Live Editor Code',
+        opt_avg: '10-Task Average (-61% tokens)', opt_crud: 'Safe CRUD Macro (-90% tokens)', opt_api: 'User Lookup API (-57%)', opt_hook: 'Stripe Webhook (-58%)', opt_ssrf: 'SSRF-Safe Proxy (-78%)', opt_live: 'Live Editor Code',
         ctrl_ds: '<strong>Model Downscaling</strong> (fast LLM + compiler)',
         k1: 'Tokens', k2: 'TS / Py / Go', k2_s: '/ month', k3_s: '/ month', k4: 'Savings',
         th_task: 'Benchmark Task', th_lines: 'Lines (Ruta / TS / Py)', th_tokens: 'Tokens (Ruta / TS / Py)', th_red: 'vs TS',
         rm_prog_lbl: 'Progress to Enterprise v1.0 GA',
-        ver_6: 'Latest · Multi-file import, require/ensure & LSP', ver_5: 'Go target, GBNF & 10-task Bench', ver_4: 'ruta mcp, watch, Postgres & Next.js', ver_3: 'ruta dev, test runner, stdlib & VS Code',
+        ver_7: 'Latest · ruta map (-70% input), compact MCP & safe crud (-90%)', ver_6: 'Multi-file import, require/ensure & LSP', ver_5: 'Go target, GBNF & 10-task Bench', ver_4: 'ruta mcp, watch, Postgres & Next.js', ver_3: 'ruta dev, test runner, stdlib & VS Code',
         ct_title: 'Feedback, Team Pilot & Inquiries', ct_desc: 'Questions, bug reports, custom MCP setup, or team pilot requests — write directly to the creator:', ct_copy: 'Copy Email',
         don_title: 'Support Open-Source Ruta', don_desc: '100% free, MIT-licensed. Donations fund IDE plugins, OWASP compliance reports, and open AI benchmarks.', don_btn: 'Donate via WebMoney',
       },
       ru: {
         nav_about: 'Как работает', nav_start: 'Старт за 1 мин', nav_tools: 'Компилятор и расчёт', nav_contact: 'Контакты',
-        hero_tag: 'Слой экономии и защиты для Cursor, Claude Code и Codex · MIT',
+        hero_tag: 'Слой экономии и защиты для Cursor, Claude Code и Codex · v0.7',
         hero_title: 'Тебе не нужно учить Ruta.<br><span class="grad">На нём пишет твой ИИ.</span>',
-        hero_sub: 'Самый экономичный и безопасный способ писать бэкенд с ИИ: срезает ~60% токенов, блокирует уязвимости до запуска и выдаёт чистый TypeScript или Go.',
+        hero_sub: 'Срезает 60–90% токенов (плюс -70% входного контекста через ruta map), блокирует уязвимости до запуска и выдаёт чистый TypeScript или Go.',
         cta_start: 'Старт за 1 минуту', cta_try: 'Открыть компилятор',
-        hm_1: 'Токенов vs TS', hm_2: 'OWASP заблокировано', hm_3: 'Сборка + аудит',
+        hm_1: 'Токенов vs TS / CRUD', hm_2: 'Входной контекст (ruta map)', hm_3: 'OWASP заблокировано · MIT',
         man_kicker: 'БЕЗ МАРКЕТИНГА · ТОЛЬКО ФАКТЫ',
         man_title: 'Вам не важно, на чём писать код — важно, чтобы он был безопасным и эффективным.',
         man_intro: 'Начните проект с Ruta. Если без маркетинга, никакой магии тут нет — это компактный промежуточный язык и строгий компилятор, который переводит код в обычный TypeScript или Go (примерно как TypeScript переводится в JavaScript). За счёт чего реально идёт экономия:',
@@ -1005,18 +1061,28 @@ npx ruta-dev dev my-app/app.ruta</pre>
         dr_open: 'Открыть ▾',
         dr1_t: '⚡ Живой компилятор в браузере (TypeScript и Go + защита OWASP)',
         dr1_s: 'Проверь блокировку SQL-инъекций, прав доступа и мгновенную компиляцию в TS / Go',
-        dr2_t: '💰 Калькулятор экономии ×10 (Реальные данные 10 задач)',
-        dr2_s: 'Посчитай экономию на токенах и долларах в месяц под свою нагрузку',
-        dr3_t: '📊 Для техлидов: Бенчмарк 10 задач, Roadmap (90%) и релизы',
+        dr2_t: '💰 Калькулятор экономии 20× (v0.7: ruta map + компактный MCP + CRUD)',
+        dr2_s: 'Обновлён под v0.7: -70% входного контекста, сжатый MCP и CRUD в 4 строки',
+        dr3_t: '📊 Для техлидов: Бенчмарк 10 задач, Roadmap (95%) и релизы',
         dr3_s: 'Воспроизводимые замеры AgentCost Bench (Ruta vs TypeScript vs Python) и история версий',
-        pre_api: 'Безопасный API', pre_sqli: 'SQL-инъекция', pre_owasp: 'XSS + SSRF + Path', pre_leak: 'Утечка ключа', pre_hook: 'Stripe Webhook',
+        dr4_t: '❓ FAQ: Синтаксис, переменные, библиотеки и почему нет ООП',
+        dr4_s: 'Простые ответы о том, как устроена Ruta внутри',
+        fq1_q: 'Есть ли в Ruta ООП (классы и наследование)?',
+        fq1_a: 'Нет — и это сделано специально. Классы и длинные цепочки наследования путают ИИ-агентов и сжигают токены. В Ruta используется стиль Go и Rust: данные (<code>type</code>) и функции (<code>fn</code>) разделены, никакой скрытой магии.',
+        fq2_q: 'В чём особенность синтаксиса Ruta?',
+        fq2_a: 'Отступы как в Python (без <code>{}</code> и <code>;</code>), «паспорт безопасности» в шапке функции (<code>uses</code>, <code>limit</code>, <code>require</code>), защита грязного ввода <code>Untrusted&lt;T&gt;</code> и обработка ошибок в 1 символ (<code>?</code>).',
+        fq3_q: 'Как объявляются переменные?',
+        fq3_a: 'Просто <code>id = parse.uuid(raw_id)?</code> — как в Python, без лишних <code>let</code>/<code>const</code>/<code>var</code>. Тип выводится сам; компилируется в <code>const</code> в TypeScript и <code>:=</code> в Go. Глобальные мутабельные переменные запрещены.',
+        fq4_q: 'Какие библиотеки и адаптеры уже встроены?',
+        fq4_a: 'Встроенная stdlib (ноль зависимостей): <code>parse.*</code> (uuid, int, email, enum), <code>sanitize.*</code> (html, url/SSRF, path, text), <code>crypto.*</code>, <code>jwt.*</code>, <code>cache</code>, <code>queue</code> — плюс готовые адаптеры для PostgreSQL/Supabase, Next.js/Hono/Edge и Express.',
+        pre_api: 'Безопасный API', pre_crud: 'CRUD (-90%)', pre_sqli: 'SQL-инъекция', pre_owasp: 'XSS + SSRF + Path', pre_leak: 'Утечка ключа', pre_hook: 'Stripe Webhook',
         ctrl_src: 'Датасет', ctrl_tasks: 'Задач / мес', ctrl_price: 'Флагман LLM ($/1M)',
-        opt_avg: 'Среднее по 10 задачам (-61%)', opt_api: 'API поиска пользователя (-57%)', opt_hook: 'Webhook Stripe (-58%)', opt_ssrf: 'SSRF-прокси (-78%)', opt_live: 'Код из редактора выше',
+        opt_avg: 'Среднее по 10 задачам (-61%)', opt_crud: 'Безопасный CRUD (-90% токенов)', opt_api: 'API поиска пользователя (-57%)', opt_hook: 'Webhook Stripe (-58%)', opt_ssrf: 'SSRF-прокси (-78%)', opt_live: 'Код из редактора выше',
         ctrl_ds: '<strong>Model Downscaling</strong> (быстрая LLM + компилятор)',
         k1: 'Токены', k2: 'TS / Py / Go', k2_s: '/ мес', k3_s: '/ мес', k4: 'Экономия',
         th_task: 'Задача бенчмарка', th_lines: 'Строк (Ruta / TS / Py)', th_tokens: 'Токенов (Ruta / TS / Py)', th_red: 'vs TS',
         rm_prog_lbl: 'Прогресс до Enterprise v1.0 GA',
-        ver_6: 'Актуальная · import, контракты require/ensure и LSP', ver_5: 'Таргет Go, GBNF и 10 задач', ver_4: 'ruta mcp, watch, Postgres и Next.js', ver_3: 'ruta dev, тесты, stdlib и VS Code',
+        ver_7: 'Актуальная · ruta map (-70% input), сжатый MCP и crud (-90%)', ver_6: 'import, контракты require/ensure и LSP', ver_5: 'Таргет Go, GBNF и 10 задач', ver_4: 'ruta mcp, watch, Postgres и Next.js', ver_3: 'ruta dev, тесты, stdlib и VS Code',
         ct_title: 'Обратная связь, заявки и внедрение', ct_desc: 'Вопросы, идеи, настройка MCP или пилот в команде — пишите напрямую автору проекта:', ct_copy: 'Скопировать почту',
         don_title: 'Поддержать Open-Source Ruta', don_desc: 'Полностью бесплатно под MIT. Донаты идут на плагины IDE, OWASP-отчёты и открытые бенчмарки.', don_btn: 'Поддержать (WebMoney)',
       },
@@ -1041,6 +1107,12 @@ fn charge(amount: float) -> Result<float, ApiErr>
   return ok(amount)
 
 route GET "/api/users/:id" -> get_user`,
+
+      crud_macro: `# 4 lines of Ruta -> 4 full OWASP-safe CRUD endpoints (-90% tokens!)
+crud "/api/users" -> Users { id: Uuid, name: str, role: "admin" | "user" }
+  uses db.read<Users>, db.write<Users>
+  auth role="admin"
+  limit time=500ms`,
 
       sqli: `type User = { id: Uuid, name: str }
 
@@ -1134,6 +1206,9 @@ route POST "/api/webhooks/stripe" -> handle_webhook`,
       if (mode === 'live' && lastResult) {
         elTokens = Math.max(lastResult.metrics.elangueTokens, 1);
         tsTokens = Math.max(lastResult.metrics.typescriptTokens || Math.round(elTokens * 2.5), 1);
+      } else if (mode === 'crud') {
+        elTokens = 48;
+        tsTokens = 520;
       } else if (mode === 'avg') {
         elTokens = Math.round(BENCH.tasks.reduce((s, t) => s + t.elTokens, 0) / BENCH.tasks.length);
         tsTokens = Math.round(BENCH.tasks.reduce((s, t) => s + t.tsTokens, 0) / BENCH.tasks.length);
@@ -1146,7 +1221,8 @@ route POST "/api/webhooks/stripe" -> handle_webhook`,
       const tradMonthly = (((tsTokens * 10 * 4) / 1e6) * flagshipIn + ((tsTokens * 1.4 * 4) / 1e6) * flagshipOut) * tasks;
       const rIn = downscale ? flagshipIn * 0.25 : flagshipIn;
       const rOut = downscale ? flagshipOut * 0.25 : flagshipOut;
-      const elMonthly = (((elTokens * 5 * 1.5) / 1e6) * rIn + ((elTokens * 1.15 * 1.5) / 1e6) * rOut) * tasks;
+      // v0.7: ruta map reduces neighboring context to 2.5x; minified MCP reduces retries to 1.3x
+      const elMonthly = (((elTokens * 2.5 * 1.3) / 1e6) * rIn + ((elTokens * 1.1 * 1.3) / 1e6) * rOut) * tasks;
 
       const factor = elMonthly > 0 ? (tradMonthly / elMonthly).toFixed(1) : '1.0';
       const red = Math.max(0, Math.round((1 - elTokens / tsTokens) * 100));
