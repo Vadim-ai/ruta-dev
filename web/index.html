@@ -4,11 +4,83 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.counterapi.dev; font-src 'self'; object-src 'none'; base-uri 'self';" />
-  <title>RUTA v0.9 — Privacy Shield, Code Cleaner &amp; AI Programming Language</title>
+  <title>RUTA — Local Privacy Shield, AI Code Compressor (-94%) &amp; AI Programming Language</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="apple-touch-icon" href="./favicon.svg" />
   <link rel="canonical" href="https://ruta-dev.space/" />
-  <meta name="description" content="Ruta is an AI programming language you can try in 1 click: drop any Python, TS, JS, PHP, Java, or Go file to compress context up to -94% tokens, connect MCP to Cursor/Claude, and export clean TypeScript or Go." />
+  <link rel="alternate" type="text/plain" href="./llms.txt" title="LLMs.txt" />
+  <meta name="description" content="100% local, zero-dependency AI coding toolkit (MIT): 1) Privacy Shield masks API keys, .env & PII before ChatGPT/Claude/Cursor and restores replies locally; 2) Code Compressor shrinks Python, TS, PHP, Java & Go up to -94%; 3) .ruta AI language + MCP exports clean TypeScript or Go with compile-time OWASP security." />
+  <meta name="keywords" content="mask API keys before ChatGPT, hide secrets from AI, local privacy shield, reduce Cursor tokens, reduce Claude tokens, compress codebase for AI, ruta map, MCP server, AI programming language, OWASP TypeScript Go compiler, скрыть ключи перед ChatGPT, экономия токенов Cursor" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="RUTA" />
+  <meta property="og:title" content="RUTA — Local Privacy Shield &amp; AI Code Compressor (-94% Tokens)" />
+  <meta property="og:description" content="Mask secrets &amp; PII locally (0 bytes uploaded), compress any Python/TS/PHP/Java/Go repo up to -94%, and connect Ruta MCP to Cursor &amp; Claude. Free MIT." />
+  <meta property="og:url" content="https://ruta-dev.space/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RUTA — Local Privacy Shield &amp; AI Code Compressor (-94% Tokens)" />
+  <meta name="twitter:description" content="1. Check &amp; mask secrets locally -> 2. Compress code up to -94% -> 3. Connect MCP to Cursor &amp; Claude. 100% local, zero dependencies, MIT." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Ruta (ruta-dev)",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "macOS, Windows, Linux, Web",
+        "softwareVersion": "0.9.0",
+        "license": "https://opensource.org/licenses/MIT",
+        "url": "https://ruta-dev.space/",
+        "downloadUrl": "https://www.npmjs.com/package/ruta-dev",
+        "codeRepository": "https://github.com/Vadim-ai/ruta-dev",
+        "description": "100% local, zero-dependency AI coding toolkit: Privacy Shield (mask secrets & PII before ChatGPT/Claude/Cursor with reversible local restore), Polyglot Code Compressor (ruta map, up to -94% tokens), and the .ruta AI-native programming language with compile-time OWASP security and MCP server.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does Ruta Privacy Shield protect secrets and restore AI replies?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Everything runs 100% in your browser RAM with strict Content-Security-Policy (0 bytes uploaded) or offline via npx ruta-dev shield. API keys, DB URLs, emails, IPs, and Luhn-validated cards become deterministic placeholders like {{SECRET_1}}, and Restore swaps original values back locally."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I have to learn .ruta to start saving AI tokens?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Start immediately with Privacy Shield or npx ruta-dev map . and MCP on your existing Python, TypeScript, JavaScript, PHP, Java, or Go codebase without modifying source files."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Ruta modify or upload my source code?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. Both ruta map and Privacy Shield are read-only and run 100% locally on your device with zero external dependencies."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What languages does Ruta compile to?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ruta compiles verified .ruta code to clean, strict TypeScript or Go with zero vendor lock-in under the MIT license."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
       --bg: #fffdf6;

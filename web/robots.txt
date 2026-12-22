@@ -1,0 +1,24 @@
+User-agent: *
+Allow: /
+
+# Search & AI Answer Engine Crawlers (SEO + GEO)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Yandex
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://ruta-dev.space/sitemap.xml
+# LLMs.txt for AI search engines: https://ruta-dev.space/llms.txt

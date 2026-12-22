@@ -1,0 +1,46 @@
+# Ruta (ruta-dev)
+
+> 100% local, zero-dependency, open-source (MIT) toolkit for safe and low-cost AI coding: Privacy Shield (mask secrets & PII before ChatGPT/Claude/Cursor), Code Compressor (`ruta map`, up to -94% tokens on Python/TS/JS/PHP/Java/Go), and the `.ruta` AI-native programming language with compile-time OWASP security and MCP server.
+
+- Website: https://ruta-dev.space/
+- Privacy Shield direct tool: https://ruta-dev.space/#shield
+- Code Compressor direct tool: https://ruta-dev.space/#compress
+- GitHub Repository: https://github.com/Vadim-ai/ruta-dev
+- npm Package: https://www.npmjs.com/package/ruta-dev (`npx ruta-dev`)
+- License: MIT (100% free local core, zero dependencies, Node.js 20+ or any modern browser)
+- Contact: vadim.phobia@gmail.com
+
+## Core Tools (All 100% Local — 0 Bytes Sent to External Servers)
+
+1. **Ruta Privacy Shield (`npx ruta-dev shield <file>`)**:
+   - Masks API keys (OpenAI, Anthropic, AWS, GitHub, npm, Stripe, Google, Slack, Telegram), PEM private keys, JWTs, Bearer tokens, database connection URIs, `.env` secrets, emails, phone numbers, Luhn-validated credit cards, IPv4 addresses, internal corporate domains (`*.corp`, `*.internal`, `*.local`), high-entropy strings, and custom client/project terms.
+   - Replaces sensitive values deterministically (`{{SECRET_1}}`, `{{EMAIL_1}}`, or syntax-safe `__RUTA_SECRET_1__`) while preserving code syntax and variable names.
+   - Reversible `unmask(aiOutput, vault)` restores real values locally from browser RAM or `.ruta/shield-vault.json`.
+   - Enforced in browser with strict Content-Security-Policy (works even with Wi-Fi disabled).
+
+2. **Ruta Code Cleaner & Context Map (`npx ruta-dev map .`)**:
+   - Compresses existing Python, TypeScript, JavaScript, PHP, Java, and Go repositories into clean signature-only maps for AI agents (75–94% fewer input tokens, read-only — source files are never modified).
+   - Browser demo also supports lossless code cleaning and 1-click conversion into compact `.ruta` syntax.
+
+3. **Ruta AI-Native Programming Language & MCP (`npx ruta-dev mcp`)**:
+   - Compact Python-like syntax designed for LLMs (no `{}` or `;`, explicit `uses` capabilities, `Untrusted<T>` taint tracking, `require`/`ensure` contracts, 4-line `crud` macro).
+   - Blocks OWASP Top-10 vulnerabilities at compile time (SQL Injection, XSS, SSRF, Path Traversal, undeclared DB/HTTP/env access, non-exhaustive `match`, unbounded loops).
+   - Compiles to clean, strict, dependency-free **TypeScript** or **Go** (zero vendor lock-in).
+   - Zero-dependency JSON-RPC 2.0 MCP server for Cursor, Claude Code, Claude Desktop, and VS Code with tools: `ruta_mask`, `ruta_unmask`, `ruta_map`, `ruta_check`, `ruta_compile`, `ruta_economics`.
+
+## Reproducible Benchmarks
+
+- **10-Task AgentCost Bench**: -61% average tokens vs TypeScript, -34% vs Python, 10/10 OWASP vulnerability probes blocked, 0.75ms average compile time.
+- **Tetris Arena (3 parallel AI agents, same spec)**:
+  - Java 11+: 16 files, 2,612 lines, 25,892 tokens
+  - PHP 8: 20 files, 2,308 lines, 24,353 tokens
+  - Ruta: 2 files, 626 lines, 8,246 tokens (-68% vs Java, -66% vs PHP, 9/9 tests passed, compiles to 897-line TypeScript)
+- **Universal `ruta map` compression**: Java Tetris repo (16 files) compressed by -94%; PHP Tetris repo (20 files) compressed by -94%.
+
+## Documentation
+
+- [Getting Started](https://github.com/Vadim-ai/ruta-dev/blob/main/docs/GETTING_STARTED.md)
+- [Language Guide](https://github.com/Vadim-ai/ruta-dev/blob/main/docs/LANGUAGE_GUIDE.md)
+- [OWASP Security & Enterprise](https://github.com/Vadim-ai/ruta-dev/blob/main/docs/SECURITY_ENTERPRISE.md)
+- [10-Task Benchmark Report](https://github.com/Vadim-ai/ruta-dev/blob/main/benchmark/REPORT.md)
+- [Roadmap](https://github.com/Vadim-ai/ruta-dev/blob/main/docs/ROADMAP.md)
