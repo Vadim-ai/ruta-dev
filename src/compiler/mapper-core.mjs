@@ -231,10 +231,121 @@ export function cleanSource(source, label = 'module.ts') {
   };
 }
 
+export function convertToRuta(source, label = 'module.ts') {
+  const ext = getExt(label);
+  if (ext === '.ruta') {
+    return { ...cleanSource(source, label), mode: 'ruta' };
+  }
+
+  const withoutBlocks = (ext === '.py') ? source : source.replace(/\/\*[\s\S]*?\*\//g, '');
+  const rawLines = withoutBlocks.replace(/\r\n/g, '\n').split('\n');
+
+  // Detect capabilities for Ruta security header
+  const caps = [];
+  if (/\b(SELECT|INSERT|UPDATE|DELETE|db\.|pdo|Pool|query\(|prepare\()/i.test(source)) caps.push('db');
+  if (/\b(fetch\(|http\.|axios|requests\.|curl)/i.test(source)) caps.push('http');
+  if (/\b(os\.getenv|process\.env|System\.getenv|ENV)/i.test(source)) caps.push('env');
+  if (/\b(Scanner|fmt\.Scan|stdin|input\()/i.test(source)) caps.push('io');
+
+  const out = [];
+  let indent = 0;
+
+  for (const raw of rawLines) {
+    let line = raw.trim();
+    if (!line) continue;
+    // Skip comments & boilerplate headers
+    if (line.startsWith('//') || line.startsWith('*') || line.startsWith('<?php') || line.startsWith('?>')) continue;
+    if (ext === '.py' && line.startsWith('#') && !line.startsWith('#!')) continue;
+    if (/^(package\s+|import\s+|from\s+[\w.]+\s+import\s+|use\s+[\w\\]+;|namespace\s+|declare\(|@Override)/.test(line)) continue;
+    if (line === '{' || line === 'break;' || line === 'break') continue;
+    if (/^\}+;?\s*$/.test(line)) {
+      indent = Math.max(0, indent - 1);
+      continue;
+    }
+
+    // Strip inline comments outside strings
+    line = compactOutsideStrings(line);
+    if (!line) continue;
+
+    // Handle leading "} else"
+    if (/^\}\s*else\b/.test(line)) {
+      indent = Math.max(0, indent - 1);
+      line = line.replace(/^\}\s*/, '');
+    }
+
+    const opensBlock = line.endsWith('{') || (ext === '.py' && line.endsWith(':'));
+    line = line.replace(/\s*\{\s*$/, '').replace(/;$/, '').trim();
+    if (!line) continue;
+
+    // Normalize common boilerplate across Java / Go / PHP / TS / Python -> Ruta syntax
+    line = line
+      .replace(/^(?:export\s+|default\s+|public\s+|private\s+|protected\s+|static\s+|final\s+|abstract\s+|async\s+|readonly\s+)+/g, '')
+      .replace(/^(?:class|interface|struct|trait)\s+(\w+).*/, 'type $1:')
+      .replace(/^(?:func|function|def)\s+(?:\([^)]+\)\s*)?(\w+\s*\([^)]*\)).*/, 'fn $1:')
+      .replace(/^(?:void|int|double|float|boolean|bool|String|string|char|array|Promise<[^>]+>)\s+(\w+\s*\([^)]*\)).*/, 'fn $1:')
+      .replace(/^switch\s*\(?([^{:]+?)\)?$/, 'match $1:')
+      .replace(/^case\s+(.+):?$/, '$1:')
+      .replace(/^default:?$/, '_:')
+      .replace(/^if\s*\((.+)\)$/, 'if $1:')
+      .replace(/^if\s+([^:]+)$/, 'if $1:')
+      .replace(/^else\s+if\s*\(?(.+?)\)?$/, 'elif $1:')
+      .replace(/^else$/, 'else:')
+      .replace(/^for\s*\(?(.+?)\)?$/, 'for $1:')
+      .replace(/^while\s*\(?(.+?)\)?$/, 'for $1:')
+      .replace(/^try$/, 'try:')
+      .replace(/^catch\s*\(?([^)]*)\)?$/, 'catch $1:')
+      .replace(/(?:System\.out\.println|System\.out\.print|fmt\.Println|fmt\.Printf|fmt\.Print|console\.log)\(/g, 'print(')
+      .replace(/^(?:var|let|const|double|int|float|char|boolean|bool|String|Scanner)\s+/, '')
+      .replace(/\$(\w+)/g, '$1')
+      .replace(/\bnew\s+(\w+)\(/g, '$1(');
+
+    // Strip redundant type annotations in fn params for ultra-compact AI-native form
+    if (line.startsWith('fn ') && !line.endsWith(':')) line += ':';
+    if (line.startsWith('fn ') && caps.length && out.length <= 2) {
+      out.push('  '.repeat(indent) + line.replace(/:$/, ''));
+      out.push('  '.repeat(indent + 1) + `uses ${caps.join(', ')}:`);
+      indent++;
+      continue;
+    }
+
+    // Preserve Python relative indentation cleanly
+    if (ext === '.py') {
+      const lead = raw.match(/^\s*/)[0].replace(/\t/g, '  ').length;
+      const lvl = Math.round(lead / 2);
+      out.push('  '.repeat(lvl) + line);
+      continue;
+    }
+
+    const isCase = /^(['"][^'"]*['"]|_):$/.test(line);
+    const curIndent = isCase ? Math.max(0, indent) : indent;
+    out.push('  '.repeat(curIndent) + line);
+    if (opensBlock && !isCase) indent++;
+  }
+
+  const rutaText = out.join('\n');
+  const fullTokens = estimateTokens(source);
+  const mapTokens = estimateTokens(rutaText);
+  const fullLines = source ? source.replace(/\r\n/g, '\n').split('\n').length : 0;
+  const mapLines = rutaText ? rutaText.split('\n').length : 0;
+
+  return {
+    map: rutaText,
+    mode: 'ruta',
+    fullLines,
+    mapLines,
+    fullTokens,
+    mapTokens,
+    savedPct: fullTokens > 0 ? Math.max(0, Math.round((1 - mapTokens / fullTokens) * 100)) : 0,
+  };
+}
+
 export function mapSource(source, label = 'module.ruta', options = {}) {
   const mode = options.mode || 'map';
   if (mode === 'clean') {
     return { ...cleanSource(source, label), mode: 'clean' };
+  }
+  if (mode === 'ruta') {
+    return convertToRuta(source, label);
   }
   const ext = getExt(label);
   const mapText = ext === '.ruta' ? mapRutaSource(source, label) : mapPolyglotSource(source, label, ext);

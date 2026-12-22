@@ -1302,7 +1302,10 @@
             </div>
             <div class="pane">
               <div class="pane-head">
-                <span id="mapModeLabel" data-i18n="mp_out_lbl">Clean AI Context Map (ruta map)</span>
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <button class="tab map-mode-btn active" data-map-mode="ruta" data-i18n="mp_mode_ruta">⚡ Convert to .ruta</button>
+                  <button class="tab map-mode-btn" data-map-mode="clean" data-i18n="mp_mode_same">🧹 Same Language</button>
+                </div>
                 <span id="mapCleanBadge" class="tok-badge clean">0 tok</span>
               </div>
               <pre id="mapOutput"></pre>
@@ -1311,7 +1314,7 @@
         </div>
 
         <div class="tool-footer">
-          <span data-i18n="mp_cli_tip">💡 <strong>Next step:</strong> click <strong>Copy Clean Code</strong> and paste into ChatGPT, Claude, or Cursor — 100% logic, fewer tokens. For a whole repo, connect MCP →</span>
+          <span id="mapNextHint" data-i18n="mp_tip_ruta">🚀 <strong>Next step:</strong> Connect Ruta MCP so your AI writes new features directly in <code>.ruta</code> (-60–80% tokens) and auto-compiles to clean TypeScript or Go →</span>
           <button class="btn btn-purple btn-sm open-guide-btn" data-i18n="cta_connect">Connect MCP in 60s →</button>
         </div>
       </div>
@@ -1939,8 +1942,8 @@ npx ruta-dev init my-app</pre>
   </div>
 
   <script type="module">
-    import { compile } from './compiler/index.mjs?v=082';
-    import { mapSource } from './compiler/mapper-core.mjs?v=082';
+    import { compile } from './compiler/index.mjs?v=083';
+    import { mapSource } from './compiler/mapper-core.mjs?v=083';
 
     const FALLBACK_BENCH = {
       tasks: [
@@ -1967,7 +1970,9 @@ npx ruta-dev init my-app</pre>
         drop_sub: 'Python, TypeScript, JS, PHP, Java, Go, or .ruta · Runs 100% locally in your browser (0 bytes uploaded)',
         drop_btn: 'Choose File', paste_btn: 'Paste Code', ex_lbl: 'Or try an instant example:', back_drop: '← New File',
         mp_copy: 'Copy Clean Code', mp_out_lbl: 'Cleaned & Compressed Code (100% logic kept)',
-        mp_mode_map: 'Context Map', mp_mode_clean: 'Clean Code (100% logic)',
+        mp_mode_ruta: '⚡ Convert to .ruta', mp_mode_same: '🧹 Same Language',
+        mp_tip_ruta: '🚀 <strong>Next step:</strong> Connect Ruta MCP so your AI writes new features directly in <code>.ruta</code> (-60–80% tokens) and auto-compiles to clean TypeScript or Go →',
+        mp_tip_same: '💡 <strong>Next step:</strong> Click <strong>Copy Clean Code</strong> and paste into ChatGPT, Claude, or Cursor — same language, 100% logic, fewer tokens →',
         mp_cli_tip: '💡 <strong>Next step:</strong> click <strong>Copy Clean Code</strong> and paste into ChatGPT, Claude, or Cursor — 100% logic, fewer tokens. For a whole repo, connect MCP →',
         cta_connect: 'Connect MCP in 60s →',
         tr_1: '🔒 <strong>100% local</strong> — 0 bytes sent to servers',
@@ -2078,7 +2083,9 @@ npx ruta-dev init my-app</pre>
         drop_sub: 'Python, TypeScript, JS, PHP, Java, Go или .ruta · Работает на 100% в браузере (0 байт на серверы)',
         drop_btn: 'Выбрать файл', paste_btn: 'Вставить код', ex_lbl: 'Или попробуй готовый пример:', back_drop: '← Другой файл',
         mp_copy: 'Скопировать код', mp_out_lbl: 'Очищенный и сжатый код (100% логики)',
-        mp_mode_map: 'Карта проекта', mp_mode_clean: 'Сжатый код (100% логики)',
+        mp_mode_ruta: '⚡ В язык .ruta', mp_mode_same: '🧹 Тот же язык',
+        mp_tip_ruta: '🚀 <strong>Что дальше?</strong> Подключи Ruta MCP — и твой ИИ будет писать новые фичи сразу на <code>.ruta</code> (-60–80% токенов) с авто-сборкой в чистый TypeScript или Go →',
+        mp_tip_same: '💡 <strong>Что дальше?</strong> Нажми <strong>Скопировать код</strong> и вставь в ChatGPT, Claude или Cursor — тот же язык, 100% логики, меньше токенов →',
         mp_cli_tip: '💡 <strong>Что дальше?</strong> Нажми <strong>Скопировать код</strong> и вставь в ChatGPT, Claude или Cursor — вся логика на месте, токенов меньше. Для всего проекта подключи MCP →',
         cta_connect: 'Подключить MCP за 60с →',
         tr_1: '🔒 <strong>100% локально</strong> — 0 байт на серверы',
@@ -2388,19 +2395,23 @@ func GetUser(ctx context.Context, rawID string, db UsersReader) (*User, error) {
     /* Hero Compressor */
     function openWorkbench() { heroTool.classList.add('has-code'); }
 
-    const mapModeLabel = document.getElementById('mapModeLabel');
+    let mapMode = 'ruta';
+    const mapNextHint = document.getElementById('mapNextHint');
+
+    function updateMapHint() {
+      if (!mapNextHint) return;
+      const key = mapMode === 'ruta' ? 'mp_tip_ruta' : 'mp_tip_same';
+      mapNextHint.dataset.i18n = key;
+      if (I18N[lang] && I18N[lang][key]) mapNextHint.innerHTML = I18N[lang][key];
+    }
 
     function runMapDemo() {
       const src = mapEditor.value;
       const file = mapLangSelect.value || 'service.ts';
       try {
-        const res = mapSource(src, file, { mode: 'clean' });
+        const res = mapSource(src, file, { mode: mapMode });
         mapOutput.textContent = res.map;
-        if (mapModeLabel) {
-          mapModeLabel.textContent = lang === 'ru'
-            ? 'Очищенный и сжатый код (100% логики)'
-            : 'Cleaned & Compressed Code (100% logic kept)';
-        }
+        updateMapHint();
         mapRawBadge.textContent = lang === 'ru'
           ? `${res.fullTokens} ток · ${res.fullLines} стр`
           : `${res.fullTokens} tok · ${res.fullLines} lines`;
@@ -2685,6 +2696,12 @@ func GetUser(ctx context.Context, rawID string, db UsersReader) (*User, error) {
 
     mapEditor.addEventListener('input', runMapDemo);
     mapLangSelect.addEventListener('change', runMapDemo);
+    document.querySelectorAll('.map-mode-btn').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('.map-mode-btn').forEach((x) => x.classList.remove('active'));
+      b.classList.add('active');
+      mapMode = b.dataset.mapMode || 'ruta';
+      runMapDemo();
+    }));
     editor.addEventListener('input', runCompile);
     benchSelect.addEventListener('change', updateCalculator);
     tasksSlider.addEventListener('input', updateCalculator);
