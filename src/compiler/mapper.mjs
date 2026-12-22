@@ -39,7 +39,7 @@ export function mapPath(targetPath) {
     const src = readFileSync(f, 'utf8');
     fullLines += src.split('\n').length;
     try {
-      const r = mapSource(src, rel);
+      const r = mapSource(src, rel, { mode: 'map' });
       maps.push(r.map);
       fullTokens += r.fullTokens;
       mapTokens += r.mapTokens;

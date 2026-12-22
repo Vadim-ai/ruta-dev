@@ -179,17 +179,31 @@ export function cleanSource(source, label = 'module.ts') {
 }
 
 export function mapSource(source, label = 'module.ruta', options = {}) {
-  if (options.mode === 'clean') {
-    return cleanSource(source, label);
+  const mode = options.mode || 'map';
+  if (mode === 'clean') {
+    return { ...cleanSource(source, label), mode: 'clean' };
   }
   const ext = getExt(label);
   const mapText = ext === '.ruta' ? mapRutaSource(source, label) : mapPolyglotSource(source, label, ext);
+
+  // Auto mode: if a non-.ruta snippet has <= 2 signatures (e.g. a small 1-function script like Java main()),
+  // automatically return lossless Clean Code so the user never sees "empty" output or loses logic.
+  if (mode === 'auto' && ext !== '.ruta') {
+    const sigCount = mapText.split('\n').filter((l) => l && !l.startsWith('#') && !l.startsWith('  ')).length;
+    const fullLines = source ? source.replace(/\r\n/g, '\n').split('\n').length : 0;
+    if (sigCount <= 2 && fullLines <= 80) {
+      const cleaned = cleanSource(source, label);
+      return { ...cleaned, mode: 'clean' };
+    }
+  }
+
   const fullTokens = estimateTokens(source);
   const mapTokens = estimateTokens(mapText);
   const fullLines = source ? source.replace(/\r\n/g, '\n').split('\n').length : 0;
   const mapLines = mapText ? mapText.split('\n').length : 0;
   return {
     map: mapText,
+    mode: 'map',
     fullLines,
     mapLines,
     fullTokens,

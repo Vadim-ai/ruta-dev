@@ -1302,10 +1302,7 @@
             </div>
             <div class="pane">
               <div class="pane-head">
-                <div style="display:flex; align-items:center; gap:6px;">
-                  <button class="tab map-mode-btn active" data-map-mode="map" data-i18n="mp_mode_map">Context Map</button>
-                  <button class="tab map-mode-btn" data-map-mode="clean" data-i18n="mp_mode_clean">Clean Code (100% logic)</button>
-                </div>
+                <span id="mapModeLabel" data-i18n="mp_out_lbl">Clean AI Context Map (ruta map)</span>
                 <span id="mapCleanBadge" class="tok-badge clean">0 tok</span>
               </div>
               <pre id="mapOutput"></pre>
@@ -2391,14 +2388,19 @@ func GetUser(ctx context.Context, rawID string, db UsersReader) (*User, error) {
     /* Hero Compressor */
     function openWorkbench() { heroTool.classList.add('has-code'); }
 
-    let mapMode = 'map';
+    const mapModeLabel = document.getElementById('mapModeLabel');
 
     function runMapDemo() {
       const src = mapEditor.value;
       const file = mapLangSelect.value || 'service.ts';
       try {
-        const res = mapSource(src, file, { mode: mapMode });
+        const res = mapSource(src, file, { mode: 'auto' });
         mapOutput.textContent = res.map;
+        if (mapModeLabel) {
+          mapModeLabel.textContent = res.mode === 'clean'
+            ? (lang === 'ru' ? 'Сжатый код для ИИ (авто · 100% логики)' : 'Clean AI Code (auto · 100% logic)')
+            : (lang === 'ru' ? 'Чистая карта проекта для ИИ (авто)' : 'Clean AI Context Map (auto)');
+        }
         mapRawBadge.textContent = lang === 'ru'
           ? `${res.fullTokens} ток · ${res.fullLines} стр`
           : `${res.fullTokens} tok · ${res.fullLines} lines`;
@@ -2683,12 +2685,6 @@ func GetUser(ctx context.Context, rawID string, db UsersReader) (*User, error) {
 
     mapEditor.addEventListener('input', runMapDemo);
     mapLangSelect.addEventListener('change', runMapDemo);
-    document.querySelectorAll('.map-mode-btn').forEach((b) => b.addEventListener('click', () => {
-      document.querySelectorAll('.map-mode-btn').forEach((x) => x.classList.remove('active'));
-      b.classList.add('active');
-      mapMode = b.dataset.mapMode || 'map';
-      runMapDemo();
-    }));
     editor.addEventListener('input', runCompile);
     benchSelect.addEventListener('change', updateCalculator);
     tasksSlider.addEventListener('input', updateCalculator);
