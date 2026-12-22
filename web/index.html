@@ -539,8 +539,20 @@
       color: #064e3b;
       border-color: var(--ink);
     }
+    .prod-arrow {
+      display: inline-flex;
+      align-items: center;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--purple);
+      padding: 0 2px;
+      user-select: none;
+    }
     #shieldTool { display: none; }
     #shieldTool.active { display: block; }
+    #shieldTool .shield-workbench { display: none; }
+    #shieldTool.has-code .shield-dropzone { display: none; }
+    #shieldTool.has-code .shield-workbench { display: block; }
     #heroTool.hidden { display: none; }
     .shield-bar {
       display: flex;
@@ -1397,12 +1409,102 @@
         <span style="font-size:1.15rem;">☆ ✦</span>
       </div>
 
-      <div class="product-switch" role="tablist" aria-label="Ruta Tools">
-        <button class="prod-tab active" id="tabCodeBtn" data-prod="code" data-i18n="tab_code">⚡ Code &amp; .ruta</button>
-        <button class="prod-tab shield-tab" id="tabShieldBtn" data-prod="shield" data-i18n="tab_shield">🛡️ Privacy Shield (Secrets &amp; PII)</button>
+      <div class="product-switch" role="tablist" aria-label="Ruta 2-Step Flow">
+        <button class="prod-tab shield-tab active" id="tabShieldBtn" data-prod="shield" data-i18n="tab_shield">1. 🛡️ Check Secrets &amp; PII</button>
+        <span class="prod-arrow" aria-hidden="true">→</span>
+        <button class="prod-tab" id="tabCodeBtn" data-prod="code" data-i18n="tab_code">2. ⚡ Compress &amp; Save Tokens</button>
       </div>
 
-      <div id="heroTool" class="hero-tool">
+      <!-- Step 1 (Default): Clean iLovePDF Dropzone for Ruta Privacy Shield -->
+      <div id="shieldTool" class="hero-tool active">
+        <!-- State A: Clean Dropzone (Zero code wall on load!) -->
+        <div class="shield-dropzone dropzone-stage">
+          <div id="shieldDropArea" class="drop-area" role="button" tabindex="0">
+            <div class="drop-icon">🛡️</div>
+            <h2 class="drop-title" data-i18n="sh_drop_title">Drop any file, .env, or logs to check for leaks</h2>
+            <p class="drop-sub" data-i18n="sh_drop_sub">Masks API keys, passwords, emails, IPs &amp; client names 100% locally in your browser (0 bytes uploaded)</p>
+            <div class="drop-actions">
+              <label class="btn btn-primary" for="shieldFileInput" data-i18n="drop_btn">Choose File</label>
+              <button type="button" class="btn btn-ghost" id="shieldPasteBtn" data-i18n="sh_paste_btn">Paste Text</button>
+            </div>
+            <input id="shieldFileInput" type="file" accept=".env,.txt,.log,.json,.yaml,.yml,.py,.ts,.js,.php,.java,.go,.sql,.md" hidden />
+          </div>
+
+          <div class="examples-bar">
+            <span class="examples-lbl" data-i18n="ex_lbl">Or try an instant example:</span>
+            <button class="preset-btn shield-preset-btn" data-sh-preset="env" data-i18n="sh_pre_env">.env &amp; Keys</button>
+            <button class="preset-btn shield-preset-btn" data-sh-preset="pii" data-i18n="sh_pre_pii">Code &amp; PII</button>
+          </div>
+        </div>
+
+        <!-- State B: Privacy Shield Workbench (opens only after user drops/pastes/clicks example) -->
+        <div class="shield-workbench">
+          <div class="shield-bar">
+            <div class="shield-controls">
+              <button class="copy-btn" id="shieldBackBtn" data-i18n="back_drop">← New File</button>
+              <button class="preset-btn shield-preset-btn" data-sh-preset="env" data-i18n="sh_pre_env">.env &amp; Keys</button>
+              <button class="preset-btn shield-preset-btn" data-sh-preset="pii" data-i18n="sh_pre_pii">Code &amp; PII</button>
+              <input id="shieldCustomTerms" class="shield-input" type="text" placeholder="Custom words: AcmeCorp, ProjectX" />
+              <label class="shield-check">
+                <input id="shieldCompressToggle" type="checkbox" />
+                <span data-i18n="sh_plus_clean">+ Compress</span>
+              </label>
+            </div>
+            <div class="hero-savings-strip">
+              <span id="shieldStatPill" class="saving-pill emerald">🛡️ 0 masked</span>
+              <button class="copy-btn" id="copyShieldBtn" data-i18n="sh_copy">Copy Safe Text</button>
+              <button class="copy-btn" id="clearShieldBtn" data-i18n="sh_clear">🧹 Clear RAM</button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="pane">
+              <div class="pane-head">
+                <span data-i18n="sh_in_lbl">Raw Code / .env / Logs (stays in RAM)</span>
+                <select id="shieldStyleSelect" aria-label="Placeholder style">
+                  <option value="brackets">{{SECRET_1}} (Chat)</option>
+                  <option value="code">__RUTA_SECRET_1__ (Code-safe)</option>
+                </select>
+              </div>
+              <textarea id="shieldEditor" spellcheck="false" placeholder="Drop or paste .env, API keys, DB URLs, emails, IPs, or client names..."></textarea>
+            </div>
+            <div class="pane">
+              <div class="pane-head">
+                <span data-i18n="sh_out_lbl">Safe Output for ChatGPT / Claude / Cursor</span>
+                <span id="shieldDetailBadge" class="tok-badge clean">0 leaks</span>
+              </div>
+              <pre id="shieldOutput"></pre>
+            </div>
+          </div>
+
+          <details id="shieldRestoreDetails" class="shield-restore-box">
+            <summary style="cursor:pointer; font-weight:700; font-size:0.86rem; color:var(--ink);" data-i18n="sh_restore_sum">🔓 Restore AI Reply (Unmask placeholders locally from RAM vault) ▾</summary>
+            <div class="shield-restore-grid">
+              <div class="pane">
+                <div class="pane-head">
+                  <span data-i18n="sh_rin_lbl">Paste ChatGPT / Claude reply here</span>
+                </div>
+                <textarea id="shieldRestoreIn" spellcheck="false" placeholder="Paste AI response containing {{SECRET_1}}, {{EMAIL_1}}..."></textarea>
+              </div>
+              <div class="pane">
+                <div class="pane-head">
+                  <span data-i18n="sh_rout_lbl">Restored Original Code (100% local)</span>
+                  <button class="copy-btn" id="copyRestoredBtn" style="padding:2px 8px; font-size:0.72rem;" data-i18n="sh_rcopy">Copy Restored</button>
+                </div>
+                <pre id="shieldRestoreOut"></pre>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="tool-footer">
+          <span data-i18n="sh_verify_tip">🔒 <strong>Zero-trust check:</strong> open DevTools → Network (or turn off Wi-Fi) — <strong>0 outbound requests</strong> · CLI: <code>npx ruta-dev shield .env</code></span>
+          <button class="btn btn-purple btn-sm" id="sendToCompressBtn" data-i18n="sh_next_step">Step 2: Compress &amp; Save Tokens →</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Code Compressor & .ruta Converter -->
+      <div id="heroTool" class="hero-tool hidden">
         <!-- State A: Clean Dropzone (Default First Impression) -->
         <div class="dropzone-stage">
           <div id="dropArea" class="drop-area" role="button" tabindex="0">
@@ -1476,72 +1578,6 @@
 
         <div class="tool-footer">
           <span id="mapNextHint" data-i18n="mp_tip_ruta">🚀 <strong>Next step:</strong> Connect Ruta MCP so your AI writes new features directly in <code>.ruta</code> (-60–80% tokens) and auto-compiles to clean TypeScript or Go →</span>
-          <button class="btn btn-purple btn-sm open-guide-btn" data-i18n="cta_connect">Connect MCP in 60s →</button>
-        </div>
-      </div>
-
-      <!-- Product #2: Ruta Privacy Shield (100% Local Browser RAM-Only Mask & Restore) -->
-      <div id="shieldTool" class="hero-tool">
-        <div class="shield-bar">
-          <div class="shield-controls">
-            <label class="copy-btn" for="shieldFileInput" data-i18n="sh_drop_btn">📎 File</label>
-            <input id="shieldFileInput" type="file" accept=".env,.txt,.log,.json,.yaml,.yml,.py,.ts,.js,.php,.java,.go,.sql,.md" hidden />
-            <button class="preset-btn shield-preset-btn active" data-sh-preset="env" data-i18n="sh_pre_env">.env &amp; Keys</button>
-            <button class="preset-btn shield-preset-btn" data-sh-preset="pii" data-i18n="sh_pre_pii">Code &amp; PII</button>
-            <input id="shieldCustomTerms" class="shield-input" type="text" placeholder="Custom words: AcmeCorp, ProjectX" />
-            <label class="shield-check">
-              <input id="shieldCompressToggle" type="checkbox" />
-              <span data-i18n="sh_plus_clean">+ Compress</span>
-            </label>
-          </div>
-          <div class="hero-savings-strip">
-            <span id="shieldStatPill" class="saving-pill emerald">🛡️ 0 masked</span>
-            <button class="copy-btn" id="copyShieldBtn" data-i18n="sh_copy">Copy Safe Text</button>
-            <button class="copy-btn" id="clearShieldBtn" data-i18n="sh_clear">🧹 Clear RAM</button>
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div class="pane">
-            <div class="pane-head">
-              <span data-i18n="sh_in_lbl">Raw Code / .env / Logs (stays in RAM)</span>
-              <select id="shieldStyleSelect" aria-label="Placeholder style">
-                <option value="brackets">{{SECRET_1}} (Chat)</option>
-                <option value="code">__RUTA_SECRET_1__ (Code-safe)</option>
-              </select>
-            </div>
-            <textarea id="shieldEditor" spellcheck="false" placeholder="Drop or paste .env, API keys, DB URLs, emails, IPs, or client names..."></textarea>
-          </div>
-          <div class="pane">
-            <div class="pane-head">
-              <span data-i18n="sh_out_lbl">Safe Output for ChatGPT / Claude / Cursor</span>
-              <span id="shieldDetailBadge" class="tok-badge clean">0 leaks</span>
-            </div>
-            <pre id="shieldOutput"></pre>
-          </div>
-        </div>
-
-        <details id="shieldRestoreDetails" class="shield-restore-box">
-          <summary style="cursor:pointer; font-weight:700; font-size:0.86rem; color:var(--ink);" data-i18n="sh_restore_sum">🔓 Restore AI Reply (Unmask placeholders locally from RAM vault) ▾</summary>
-          <div class="shield-restore-grid">
-            <div class="pane">
-              <div class="pane-head">
-                <span data-i18n="sh_rin_lbl">Paste ChatGPT / Claude reply here</span>
-              </div>
-              <textarea id="shieldRestoreIn" spellcheck="false" placeholder="Paste AI response containing {{SECRET_1}}, {{EMAIL_1}}..."></textarea>
-            </div>
-            <div class="pane">
-              <div class="pane-head">
-                <span data-i18n="sh_rout_lbl">Restored Original Code (100% local)</span>
-                <button class="copy-btn" id="copyRestoredBtn" style="padding:2px 8px; font-size:0.72rem;" data-i18n="sh_rcopy">Copy Restored</button>
-              </div>
-              <pre id="shieldRestoreOut"></pre>
-            </div>
-          </div>
-        </details>
-
-        <div class="tool-footer">
-          <span data-i18n="sh_verify_tip">🔒 <strong>Zero-trust check:</strong> open DevTools → Network (or turn off Wi-Fi) — <strong>0 outbound requests</strong> · CLI: <code>npx ruta-dev shield .env</code></span>
           <button class="btn btn-purple btn-sm open-guide-btn" data-i18n="cta_connect">Connect MCP in 60s →</button>
         </div>
       </div>
@@ -2228,7 +2264,11 @@ npx ruta-dev init my-app</pre>
     const I18N = {
       en: {
         nav_try: 'Compressor', nav_cjm: 'How It Works', nav_rm: 'Roadmap', nav_deep: 'Deep Dive',
-        tab_code: '⚡ Code & .ruta', tab_shield: '🛡️ Privacy Shield (Secrets & PII)',
+        tab_code: '2. ⚡ Compress & Save Tokens', tab_shield: '1. 🛡️ Check Secrets & PII',
+        sh_drop_title: 'Drop any file, .env, or logs to check for leaks',
+        sh_drop_sub: 'Masks API keys, passwords, emails, IPs & client names 100% locally in your browser (0 bytes uploaded)',
+        sh_paste_btn: 'Paste Text',
+        sh_next_step: 'Step 2: Compress & Save Tokens →',
         sh_drop_btn: '📎 File', sh_pre_env: '.env & Keys', sh_pre_pii: 'Code & PII',
         sh_plus_clean: '+ Compress', sh_copy: 'Copy Safe Text', sh_clear: '🧹 Clear RAM',
         sh_in_lbl: 'Raw Code / .env / Logs (stays in RAM)',
@@ -2366,7 +2406,11 @@ npx ruta-dev init my-app</pre>
       },
       ru: {
         nav_try: 'Компрессор', nav_cjm: 'Как работает', nav_rm: 'Roadmap', nav_deep: 'Глубже',
-        tab_code: '⚡ Код и .ruta', tab_shield: '🛡️ Privacy Shield (Секреты и ПДн)',
+        tab_code: '2. ⚡ Сожми и экономь токены', tab_shield: '1. 🛡️ Проверь на утечки',
+        sh_drop_title: 'Перетащи любой файл, .env или логи — проверим на утечки',
+        sh_drop_sub: 'Скрывает API-ключи, пароли, email, IP и имена клиентов на 100% в браузере (0 байт в сеть)',
+        sh_paste_btn: 'Вставить текст',
+        sh_next_step: 'Шаг 2: Сжать и сэкономить токены →',
         sh_drop_btn: '📎 Файл', sh_pre_env: '.env и ключи', sh_pre_pii: 'Код и ПДн',
         sh_plus_clean: '+ Сжать код', sh_copy: 'Скопировать безопасно', sh_clear: '🧹 Очистить RAM',
         sh_in_lbl: 'Исходный код / .env / логи (только в RAM)',
@@ -3064,10 +3108,10 @@ export async function refundCustomer(req) {
       shieldTool.classList.toggle('active', isShield);
       document.getElementById('tabCodeBtn').classList.toggle('active', !isShield);
       document.getElementById('tabShieldBtn').classList.toggle('active', isShield);
-      if (isShield && !shieldEditor.value) {
-        shieldEditor.value = SHIELD_PRESETS.env;
-        runShieldDemo();
-      }
+    }
+
+    function openShieldWorkbench() {
+      shieldTool.classList.add('has-code');
     }
 
     function runShieldDemo() {
@@ -3118,19 +3162,53 @@ export async function refundCustomer(req) {
 
     document.querySelectorAll('.shield-preset-btn').forEach((b) => b.addEventListener('click', () => {
       document.querySelectorAll('.shield-preset-btn').forEach((x) => x.classList.remove('active'));
-      b.classList.add('active');
       const key = b.dataset.shPreset;
+      document.querySelectorAll(`.shield-preset-btn[data-sh-preset="${key}"]`).forEach((x) => x.classList.add('active'));
       if (key === 'pii' && !shieldCustomTerms.value) shieldCustomTerms.value = 'AcmeCorp';
       shieldEditor.value = SHIELD_PRESETS[key] || '';
+      openShieldWorkbench();
       runShieldDemo();
     }));
 
-    document.getElementById('shieldFileInput').addEventListener('change', (e) => {
-      const f = e.target.files?.[0];
+    document.getElementById('shieldPasteBtn').addEventListener('click', () => {
+      shieldEditor.value = '';
+      shieldOutput.textContent = '';
+      openShieldWorkbench();
+      runShieldDemo();
+      shieldEditor.focus();
+    });
+
+    document.getElementById('shieldBackBtn').addEventListener('click', () => {
+      shieldTool.classList.remove('has-code');
+    });
+
+    function loadShieldFile(f) {
       if (!f) return;
       const reader = new FileReader();
-      reader.onload = () => { shieldEditor.value = String(reader.result || ''); runShieldDemo(); };
+      reader.onload = () => {
+        shieldEditor.value = String(reader.result || '');
+        openShieldWorkbench();
+        runShieldDemo();
+      };
       reader.readAsText(f);
+    }
+
+    document.getElementById('shieldFileInput').addEventListener('change', (e) => loadShieldFile(e.target.files?.[0]));
+
+    const shieldDropArea = document.getElementById('shieldDropArea');
+    ['dragenter', 'dragover'].forEach((ev) => shieldDropArea.addEventListener(ev, (e) => { e.preventDefault(); shieldDropArea.classList.add('dragover'); }));
+    ['dragleave', 'drop'].forEach((ev) => shieldDropArea.addEventListener(ev, (e) => { e.preventDefault(); shieldDropArea.classList.remove('dragover'); }));
+    shieldDropArea.addEventListener('drop', (e) => loadShieldFile(e.dataTransfer?.files?.[0]));
+
+    document.getElementById('sendToCompressBtn').addEventListener('click', () => {
+      const safeCode = (shieldOutput.textContent || '').trim();
+      switchProduct('code');
+      if (safeCode) {
+        mapEditor.value = safeCode;
+        openWorkbench();
+        runMapDemo();
+      }
+      heroTool.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
 
     document.getElementById('clearShieldBtn').addEventListener('click', () => {
@@ -3141,6 +3219,7 @@ export async function refundCustomer(req) {
       shieldCustomTerms.value = '';
       shieldVault = { version: 1, entries: {} };
       runShieldDemo();
+      shieldTool.classList.remove('has-code');
     });
 
     shieldEditor.addEventListener('input', runShieldDemo);
@@ -3152,15 +3231,14 @@ export async function refundCustomer(req) {
     bindCopy('copyShieldBtn', () => shieldOutput.textContent, 'sh_copy');
     bindCopy('copyRestoredBtn', () => shieldRestoreOut.textContent, 'sh_rcopy');
 
-    /* Init */
+    /* Init — Start clean on Step 1 (Privacy Shield Dropzone, zero code wall!) */
     editor.value = COMPILER_PRESETS.safe_api;
-    shieldEditor.value = SHIELD_PRESETS.env;
     renderExportPreview();
     setStep(1);
     applyLang('en');
-    runShieldDemo();
     initVisitorCounter();
-    if (window.location.hash === '#shield') switchProduct('shield');
+    if (window.location.hash === '#compress' || window.location.hash === '#code') switchProduct('code');
+    else switchProduct('shield');
   </script>
 </body>
 </html>
