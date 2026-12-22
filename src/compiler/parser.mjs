@@ -39,7 +39,9 @@ export function parse(tokens) {
     skipNewlines();
     while (peek().type !== 'EOF') {
       const tok = peek();
-      if (tok.type === 'KEYWORD' && tok.value === 'type') {
+      if (tok.type === 'KEYWORD' && tok.value === 'import') {
+        body.push(parseImportDecl());
+      } else if (tok.type === 'KEYWORD' && tok.value === 'type') {
         body.push(parseTypeDecl());
       } else if (tok.type === 'KEYWORD' && tok.value === 'fn') {
         body.push(parseFnDecl());
@@ -52,13 +54,30 @@ export function parse(tokens) {
           code: 'SYNTAX_TOP_LEVEL',
           line: tok.line,
           col: tok.col,
-          message: `Only 'type', 'fn', 'route', and 'test' declarations are allowed at top-level (no global mutable state), got '${tok.value}'`,
+          message: `Only 'import', 'type', 'fn', 'route', and 'test' declarations are allowed at top-level (no global mutable state), got '${tok.value}'`,
           fix: `Wrap logic inside a 'fn', 'route', or 'test' declaration`,
         };
       }
       skipNewlines();
     }
     return { kind: 'Program', body };
+  }
+
+  function parseImportDecl() {
+    const start = expect('KEYWORD', 'import');
+    let names = null;
+    if (match('PUNC', '{')) {
+      names = [];
+      while (!(peek().type === 'PUNC' && peek().value === '}')) {
+        names.push(expect('IDENT').value);
+        if (!match('PUNC', ',')) break;
+      }
+      expect('PUNC', '}');
+      expect('KEYWORD', 'from');
+    }
+    const source = expect('STRING').value;
+    skipNewlines();
+    return { kind: 'ImportDecl', names, source, line: start.line, col: start.col };
   }
 
   function parseRouteDecl() {
@@ -155,6 +174,8 @@ export function parse(tokens) {
 
     const uses = [];
     const limits = {};
+    const requires = [];
+    const ensures = [];
 
     if (!match('PUNC', ':')) {
       skipNewlines();
@@ -173,14 +194,20 @@ export function parse(tokens) {
               limits[key] = valTok.value;
             } while (match('PUNC', ','));
             skipNewlines();
+          } else if (match('KEYWORD', 'require')) {
+            requires.push(parseExpr());
+            skipNewlines();
+          } else if (match('KEYWORD', 'ensure')) {
+            ensures.push(parseExpr());
+            skipNewlines();
           } else {
             const bad = peek();
             throw {
               code: 'SYNTAX_HEADER_CLAUSE',
               line: bad.line,
               col: bad.col,
-              message: `Expected 'uses' or 'limit' in function header, got '${bad.value}'`,
-              fix: `Use 'uses <capability>' or 'limit time=500ms, mem=16mb' before ':'`,
+              message: `Expected 'uses', 'limit', 'require', or 'ensure' in function header, got '${bad.value}'`,
+              fix: `Use 'uses <cap>', 'limit time=500ms', 'require <cond>', or 'ensure <cond>' before ':'`,
             };
           }
         }
@@ -199,6 +226,8 @@ export function parse(tokens) {
       returnType,
       uses,
       limits,
+      requires,
+      ensures,
       body,
       line: start.line,
       col: start.col,

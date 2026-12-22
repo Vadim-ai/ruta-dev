@@ -1,6 +1,6 @@
 {
   "name": "ruta-dev",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "Ruta — The first AI-native, secure-by-construction backend programming language that compiles to TypeScript.",
   "type": "module",
   "author": "Vadim <vadim.phobia@gmail.com>",
@@ -41,7 +41,8 @@
   "bin": {
     "ruta-dev": "bin/ruta.mjs",
     "ruta": "bin/ruta.mjs",
-    "ruta-mcp": "bin/mcp-server.mjs"
+    "ruta-mcp": "bin/mcp-server.mjs",
+    "ruta-lsp": "bin/lsp-server.mjs"
   },
   "scripts": {
     "test": "node --test test/*.test.mjs",

@@ -4,6 +4,7 @@ import { resolve, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
 import { compile, calculateEconomics } from '../src/compiler/index.mjs';
+import { compileFile } from '../src/compiler/bundler.mjs';
 import { startDevServer, runRutaTests } from '../src/runtime/dev-server.mjs';
 
 const BIN_DIR = dirname(fileURLToPath(import.meta.url));
@@ -13,17 +14,18 @@ const targetArg = args[1];
 const isJson = args.includes('--json');
 
 if (!cmd || cmd === '--help' || cmd === '-h') {
-  console.log(`Ruta v0.5 — AI-Native Multi-Target Secure Backend Language
+  console.log(`Ruta v0.6 — AI-Native Multi-File Secure Backend Language
 
 Usage:
   ruta init <dir>                                    Create a ready-to-run starter project
   ruta dev <file.ruta> [--port 3000]                 Start live hot-reload HTTP dev server
   ruta watch <file.ruta> [--out f.ts]                Auto-compile .ruta -> .ts on every save (<10ms)
   ruta mcp                                           Start zero-dependency MCP server over stdio
+  ruta lsp                                           Start zero-dependency LSP server for VS Code / Cursor
   ruta grammar                                       Print official GBNF grammar for constrained LLM decoding
   ruta test <file.ruta>                              Run inline test blocks in a .ruta file
-  ruta check <file.ruta> [--json]                    Run OWASP Taint & Capability security check
-  ruta compile <file.ruta> [--target ts|go] [--out]  Compile .ruta to strict TypeScript or Go
+  ruta check <file.ruta> [--json]                    Run multi-file OWASP, Taint, Capability & Contract check
+  ruta compile <file.ruta> [--target ts|go] [--out]  Compile multi-file .ruta project to TypeScript or Go
   ruta metrics <file.ruta>                           Show token savings & 10x cost economics
 `);
   process.exit(0);
@@ -34,7 +36,10 @@ if (cmd === 'grammar') {
   process.exit(0);
 }
 
-if (cmd === 'mcp') {
+if (cmd === 'lsp') {
+  const child = spawn(process.execPath, [join(BIN_DIR, 'lsp-server.mjs')], { stdio: 'inherit' });
+  child.on('exit', (code) => process.exit(code ?? 0));
+} else if (cmd === 'mcp') {
   const child = spawn(process.execPath, [join(BIN_DIR, 'mcp-server.mjs')], { stdio: 'inherit' });
   child.on('exit', (code) => process.exit(code ?? 0));
 } else if (cmd === 'init') {
@@ -136,10 +141,10 @@ Always write backend handlers in .ruta files using Ruta v0.3:
   }
   process.exit(report.ok ? 0 : 1);
 } else {
-  const source = readFileSync(resolve(targetArg), 'utf8');
   const targetIdx = args.indexOf('--target');
   const target = targetIdx !== -1 && args[targetIdx + 1] ? args[targetIdx + 1] : 'ts';
-  const result = compile(source, { target });
+  const source = readFileSync(resolve(targetArg), 'utf8');
+  const result = compileFile(targetArg, { target });
 
   if (cmd === 'check') {
     if (isJson) {

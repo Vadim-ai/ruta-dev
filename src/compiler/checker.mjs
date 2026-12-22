@@ -99,6 +99,8 @@ export function checkProgram(ast) {
     functionsChecked: 0,
     routesChecked: 0,
     testsChecked: 0,
+    contractsChecked: 0,
+    importsCount: 0,
     taintSources: 0,
     sanitizersUsed: 0,
     capabilitiesDeclared: [],
@@ -106,7 +108,19 @@ export function checkProgram(ast) {
   };
 
   for (const decl of ast.body) {
-    if (decl.kind === 'TypeDecl') {
+    if (decl.kind === 'ImportDecl') {
+      securityReport.importsCount++;
+      if (!decl.source.endsWith('.ruta')) {
+        diagnostics.push({
+          code: 'INVALID_IMPORT',
+          severity: 'error',
+          line: decl.line,
+          col: decl.col,
+          message: `Only local '.ruta' module imports are allowed, got '${decl.source}'`,
+          fix: `Import a relative .ruta file, e.g. import "./auth.ruta"`,
+        });
+      }
+    } else if (decl.kind === 'TypeDecl') {
       const anyNode = containsAnyType(decl.typeExpr);
       if (anyNode) {
         diagnostics.push({
@@ -367,6 +381,19 @@ function checkFunction(fn, diagnostics, securityReport) {
 
       default:
         return { tainted: false };
+    }
+  }
+
+  if (fn.requires && fn.requires.length > 0) {
+    for (const reqExpr of fn.requires) {
+      securityReport.contractsChecked++;
+      checkExpr(reqExpr);
+    }
+  }
+  if (fn.ensures && fn.ensures.length > 0) {
+    for (const ensExpr of fn.ensures) {
+      securityReport.contractsChecked++;
+      checkExpr(ensExpr);
     }
   }
 

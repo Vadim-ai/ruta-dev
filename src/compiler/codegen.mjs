@@ -49,7 +49,14 @@ export function generateTypeScript(ast) {
   const routes = [];
 
   for (const decl of ast.body) {
-    if (decl.kind === 'TypeDecl') {
+    if (decl.kind === 'ImportDecl') {
+      const tsPath = decl.source.replace(/\.ruta$/, '.ts');
+      if (decl.names && decl.names.length > 0) {
+        lines.push(`import { ${decl.names.join(', ')} } from ${JSON.stringify(tsPath)};`);
+      } else {
+        lines.push(`import ${JSON.stringify(tsPath)};`);
+      }
+    } else if (decl.kind === 'TypeDecl') {
       lines.push(`export type ${decl.name} = ${emitType(decl.typeExpr)};`);
     } else if (decl.kind === 'FnDecl') {
       lines.push('');
@@ -128,7 +135,20 @@ function emitFn(fn, lines) {
     isResultFn: fn.returnType && fn.returnType.kind === 'NamedType' && fn.returnType.name === 'Result',
     tmpCounter: 0,
     declaredVars,
+    ensures: fn.ensures || [],
   };
+
+  if (fn.requires && fn.requires.length > 0) {
+    for (const reqExpr of fn.requires) {
+      const condCode = emitExpr(reqExpr, ctx);
+      const safeLabel = condCode.replace(/"/g, '\\"');
+      if (ctx.isResultFn) {
+        lines.push(`  if (!(${condCode})) return err("CONTRACT_VIOLATION: require ${safeLabel}" as any);`);
+      } else {
+        lines.push(`  if (!(${condCode})) throw new Error("CONTRACT_VIOLATION: require ${safeLabel}");`);
+      }
+    }
+  }
 
   emitBlock(fn.body, '  ', lines, ctx);
   lines.push('}');

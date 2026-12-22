@@ -931,7 +931,7 @@
           <path d="M20 48V16H35.5C41.8 16 46 19.8 46 25.5C46 30.2 43.1 33.6 38.4 34.7L47 48H39.2L31.6 35.6H26.4V48H20ZM26.4 30.2H34.8C37.9 30.2 39.6 28.5 39.6 25.7C39.6 22.9 37.9 21.4 34.8 21.4H26.4V30.2Z" fill="url(#rutaGrad)"/>
           <circle cx="48" cy="16" r="3.5" fill="#facc15"/>
         </svg>
-        RUTA <span class="ver-pill">v0.5.0</span>
+        RUTA <span class="ver-pill">v0.6.0</span>
       </a>
       <div class="nav-links">
         <a href="#about" data-i18n="nav_about">How It Works</a>
@@ -951,7 +951,7 @@
   <div class="container">
     <!-- CONCRETE HERO WITH SIDE-BY-SIDE PROOF -->
     <section class="hero">
-      <div class="hero-tag" data-i18n="hero_tag">Strict Intermediate Compiler for AI Agents · v0.5</div>
+      <div class="hero-tag" data-i18n="hero_tag">Strict Intermediate Compiler for AI Agents · v0.6</div>
       <h1 data-i18n="hero_title">You don’t learn Ruta.<br><span class="grad">Your AI writes it.</span></h1>
       <p data-i18n="hero_sub">A compact middle layer between your LLM and your codebase: cuts ~60% of tokens, blocks SQLi / XSS / SSRF before launch, and compiles to clean TypeScript or Go.</p>
 
@@ -1385,9 +1385,9 @@ npx ruta-dev dev my-app/app.ruta</pre>
       <div class="rm-progress-wrap">
         <div class="rm-progress-top">
           <span data-i18n="rm_prog_lbl">Overall Progress to v1.0 Enterprise GA</span>
-          <span style="color: var(--yellow);">80% · v0.5.0 Live</span>
+          <span style="color: var(--yellow);">90% · v0.6.0 Live</span>
         </div>
-        <div class="rm-progress-bar"><div class="rm-progress-fill" style="width:80%;"></div></div>
+        <div class="rm-progress-bar"><div class="rm-progress-fill" style="width:90%;"></div></div>
       </div>
 
       <div class="roadmap-grid">
@@ -1418,19 +1418,20 @@ npx ruta-dev dev my-app/app.ruta</pre>
             <li data-i18n="rm3_3">✔ Live TS + Go Playground tabs</li>
           </ul>
         </div>
-        <div class="rm-card">
-          <span class="rm-tag" data-i18n="rm4_tag">○ v1.0 · PLANNED (Q3)</span>
-          <h3 data-i18n="rm4_t">Enterprise GA</h3>
+        <div class="rm-card live">
+          <span class="rm-tag" data-i18n="rm4_tag">⚡ v0.6 → v1.0 · RC</span>
+          <h3 data-i18n="rm4_t">Multi-File, Contracts &amp; LSP</h3>
           <ul>
-            <li data-i18n="rm4_1">○ Formal contracts</li>
-            <li data-i18n="rm4_2">○ Full IDE LSP server</li>
-            <li data-i18n="rm4_3">○ OWASP / SOC2 export</li>
+            <li data-i18n="rm4_1">✔ import &amp; require/ensure contracts</li>
+            <li data-i18n="rm4_2">✔ Zero-dep IDE LSP server (ruta lsp)</li>
+            <li data-i18n="rm4_3">○ OWASP / SOC2 PDF export</li>
           </ul>
         </div>
       </div>
 
       <div id="versions" class="ver-bar">
-        <a class="ver-chip latest" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v0.5.0" target="_blank" rel="noopener"><strong>v0.5.0</strong> <span data-i18n="ver_5">Latest · Go target (--target go) &amp; GBNF grammar</span></a>
+        <a class="ver-chip latest" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v0.6.0" target="_blank" rel="noopener"><strong>v0.6.0</strong> <span data-i18n="ver_6">Latest · Multi-file import, require/ensure &amp; LSP</span></a>
+        <a class="ver-chip" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v0.5.0" target="_blank" rel="noopener"><strong>v0.5.0</strong> <span data-i18n="ver_5">Go target (--target go), GBNF &amp; 10-task Bench</span></a>
         <a class="ver-chip" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v0.4.0" target="_blank" rel="noopener"><strong>v0.4.0</strong> <span data-i18n="ver_4">ruta mcp, watch, Postgres &amp; Next.js adapters</span></a>
         <a class="ver-chip" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v0.3.0" target="_blank" rel="noopener"><strong>v0.3.0</strong> <span data-i18n="ver_3">ruta dev, test runner, stdlib &amp; VS Code plugin</span></a>
         <a class="ver-chip" href="https://github.com/Vadim-ai/ruta-dev/releases" target="_blank" rel="noopener"><strong>v0.2.0</strong> <span data-i18n="ver_2">Initial compiler, OWASP Taint &amp; Capabilities</span></a>
@@ -1463,7 +1464,7 @@ npx ruta-dev dev my-app/app.ruta</pre>
 
     <footer>
       <div>
-        <strong>Ruta v0.5</strong> · MIT ·
+        <strong>Ruta v0.6</strong> · MIT ·
         <a href="https://github.com/Vadim-ai/ruta-dev" target="_blank" rel="noopener">github.com/Vadim-ai/ruta-dev</a> ·
         <a href="mailto:vadim.phobia@gmail.com">vadim.phobia@gmail.com</a>
       </div>
@@ -1511,7 +1512,7 @@ npx ruta-dev dev my-app/app.ruta</pre>
         a3_2: 'Compile-time OWASP protection (Untrusted<T>) + explicit uses permissions & timeouts',
         a3_3: 'Outputs readable, strict TypeScript into your existing repo — eject anytime',
         a3_cta: 'Test Compiler & Eject to TS →',
-        hero_tag: 'Strict Intermediate Compiler for AI Agents · v0.5',
+        hero_tag: 'Strict Intermediate Compiler for AI Agents · v0.6',
         hero_title: 'You don’t learn Ruta.<br><span class="grad">Your AI writes it.</span>',
         hero_sub: 'A compact middle layer between your LLM and your codebase: cuts ~60% of tokens, blocks SQLi / XSS / SSRF before launch, and compiles to clean TypeScript or Go.',
         cta_try: 'Try Live Compiler', cta_install: 'Install via npm',
@@ -1551,7 +1552,7 @@ npx ruta-dev dev my-app/app.ruta</pre>
         s2_t: 'Connect MCP to Cursor / Claude', s2_d: 'Paste into your AI editor MCP config — your agent checks & compiles automatically:', s2_mcp: 'Copy MCP JSON', s2_btn: 'Copy Prompt',
         s3_t: 'Compile to Production TS', s3_d: 'Auto-compile on save (<10ms) and mount into Postgres, Next.js, Hono or Express:', s3_docs: 'Read Docs →', s3_contact: 'Team Help',
         doc_gs: '📘 Getting Started', doc_lg: '📐 Language Guide v0.4', doc_sec: '🛡️ OWASP & Enterprise', doc_bench: '📊 AgentCost Bench (10 Tasks)', doc_sk: '🤖 Agent SKILL.md',
-        ver_5: 'Latest · Go target (--target go) & GBNF grammar', ver_4: 'ruta mcp, watch, Postgres & Next.js adapters', ver_3: 'ruta dev, test runner, stdlib & VS Code plugin', ver_2: 'Initial compiler, OWASP Taint & Capabilities',
+        ver_6: 'Latest · Multi-file import, require/ensure & LSP', ver_5: 'Go target (--target go), GBNF & 10-task Bench', ver_4: 'ruta mcp, watch, Postgres & Next.js adapters', ver_3: 'ruta dev, test runner, stdlib & VS Code plugin', ver_2: 'Initial compiler, OWASP Taint & Capabilities',
         cmp_title: 'Ruta vs Python vs Java', cmp_sub: 'Designed for AI agents from day one',
         cmp_h1: 'Criterion', c1: 'Tokens / endpoint', c2: 'Type Safety', c2_r: 'Strict (no any / null)', c2_p: 'Dynamic', c2_j: 'Static (NPE)',
         c3: 'OWASP Security', c3_r: 'Compile-time (Untrusted<T>)', c3_p: 'Manual', c3_j: 'Manual',
@@ -1562,7 +1563,7 @@ npx ruta-dev dev my-app/app.ruta</pre>
         rm1_tag: '✔ v0.2 · COMPLETED', rm1_t: 'Core & OWASP', rm1_1: '✔ Python syntax → TS', rm1_2: '✔ Taint & Capabilities', rm1_3: '✔ CLI, MCP & Playground',
         rm2_tag: '✔ v0.3–0.4 · COMPLETED', rm2_t: 'Vibe-Coder & Prod DX', rm2_1: '✔ ruta dev, watch & 1-line MCP', rm2_2: '✔ Postgres, Next.js & Express adapters', rm2_3: '✔ VS Code / Cursor + Safe Stdlib',
         rm3_tag: '⚡ v0.5 · LIVE NOW', rm3_t: 'Multi-Target Go & GBNF', rm3_1: '✔ Go compiler target (--target go)', rm3_2: '✔ Official GBNF grammar (ruta grammar)', rm3_3: '✔ Live TS + Go Playground tabs',
-        rm4_tag: '○ v1.0 · PLANNED (Q3)', rm4_t: 'Enterprise GA', rm4_1: '○ Formal contracts', rm4_2: '○ Full IDE LSP server', rm4_3: '○ OWASP / SOC2 export',
+        rm4_tag: '⚡ v0.6 → v1.0 · RC', rm4_t: 'Multi-File, Contracts & LSP', rm4_1: '✔ import & require/ensure contracts', rm4_2: '✔ Zero-dep IDE LSP server (ruta lsp)', rm4_3: '○ OWASP / SOC2 PDF export',
         don_title: 'Support Open-Source Ruta', don_desc: '100% free, MIT-licensed. Donations fund Go/WASM targets, IDE plugins, and open AI benchmarks.',
         don_btn: 'Donate via WebMoney',
       },
@@ -1588,7 +1589,7 @@ npx ruta-dev dev my-app/app.ruta</pre>
         a3_2: 'OWASP-защита при сборке (Untrusted<T>) + явные права uses и таймауты',
         a3_3: 'Компилируется в читаемый строгий TypeScript прямо в твой репо — eject в любой момент',
         a3_cta: 'Проверить компилятор и TS →',
-        hero_tag: 'Строгий промежуточный компилятор для ИИ · v0.5',
+        hero_tag: 'Строгий промежуточный компилятор для ИИ · v0.6',
         hero_title: 'Тебе не нужно учить Ruta.<br><span class="grad">На нём пишет твой ИИ.</span>',
         hero_sub: 'Компактный слой между вашей LLM и проектом: срезает ~60% токенов, блокирует SQLi / XSS / SSRF до запуска и компилирует код в обычный TypeScript или Go.',
         cta_try: 'Открыть компилятор', cta_install: 'Установить через npm',
@@ -1628,7 +1629,7 @@ npx ruta-dev dev my-app/app.ruta</pre>
         s2_t: 'Подключи MCP к Cursor / Claude', s2_d: 'Вставь в конфиг MCP редактора — агент сам проверяет и компилирует код:', s2_mcp: 'Скопировать MCP', s2_btn: 'Промпт',
         s3_t: 'Собирай в продакшен TypeScript', s3_d: 'Авто-сборка за <10мс и готовые адаптеры для Postgres, Next.js, Hono и Express:', s3_docs: 'Документация →', s3_contact: 'Помощь командам',
         doc_gs: '📘 Быстрый старт (EN)', doc_lg: '📐 Справочник v0.4 (EN)', doc_sec: '🛡️ OWASP и Enterprise (EN)', doc_bench: '📊 Бенчмарк (10 задач)', doc_sk: '🤖 Agent SKILL.md',
-        ver_5: 'Актуальная · компиляция в Go (--target go) и GBNF-грамматика', ver_4: 'ruta mcp, watch, адаптеры Postgres и Next.js', ver_3: 'ruta dev, тесты, stdlib и плагин VS Code', ver_2: 'Первое ядро, OWASP Taint и Capabilities',
+        ver_6: 'Актуальная · import, контракты require/ensure и LSP', ver_5: 'Таргет Go, GBNF и бенчмарк на 10 задач', ver_4: 'ruta mcp, watch, адаптеры Postgres и Next.js', ver_3: 'ruta dev, тесты, stdlib и плагин VS Code', ver_2: 'Первое ядро, OWASP Taint и Capabilities',
         cmp_title: 'Ruta против Python и Java', cmp_sub: 'Создан для ИИ-агентов с первого дня',
         cmp_h1: 'Критерий', c1: 'Токенов / эндпоинт', c2: 'Типизация', c2_r: 'Строгая (без any / null)', c2_p: 'Динамическая', c2_j: 'Строгая (NPE)',
         c3: 'Защита OWASP', c3_r: 'На этапе сборки (Untrusted<T>)', c3_p: 'Вручную', c3_j: 'Вручную',
@@ -1639,7 +1640,7 @@ npx ruta-dev dev my-app/app.ruta</pre>
         rm1_tag: '✔ v0.2 · ВЫПОЛНЕНО', rm1_t: 'Ядро и OWASP', rm1_1: '✔ Синтаксис Python → TS', rm1_2: '✔ Taint и Capabilities', rm1_3: '✔ CLI, MCP и Playground',
         rm2_tag: '✔ v0.3–0.4 · ВЫПОЛНЕНО', rm2_t: 'Для вайбкодеров и прода', rm2_1: '✔ ruta dev, watch и MCP в 1 строку', rm2_2: '✔ Адаптеры Postgres, Next.js, Express', rm2_3: '✔ Плагин VS Code / Cursor + Stdlib',
         rm3_tag: '⚡ v0.5 · УЖЕ В РЕЛИЗЕ', rm3_t: 'Компиляция в Go и GBNF', rm3_1: '✔ Таргет Go (--target go)', rm3_2: '✔ Официальная GBNF-грамматика', rm3_3: '✔ Вкладки TypeScript + Go на сайте',
-        rm4_tag: '○ v1.0 · В ПЛАНЕ (Q3)', rm4_t: 'Enterprise v1.0', rm4_1: '○ Формальные контракты', rm4_2: '○ Полноценный LSP', rm4_3: '○ Экспорт OWASP / SOC2',
+        rm4_tag: '⚡ v0.6 → v1.0 · RC', rm4_t: 'Модули, Контракты и LSP', rm4_1: '✔ import и контракты require/ensure', rm4_2: '✔ LSP-сервер для IDE (ruta lsp)', rm4_3: '○ Экспорт OWASP / SOC2',
         don_title: 'Поддержать Open-Source Ruta', don_desc: 'Полностью бесплатно под MIT. Донаты идут на Go/WASM, плагины IDE и открытые бенчмарки.',
         don_btn: 'Поддержать (WebMoney)',
       },

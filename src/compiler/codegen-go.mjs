@@ -121,6 +121,18 @@ function emitGoFn(fn, lines) {
     declared: new Set(fn.params.map((p) => p.name)),
   };
 
+  if (fn.requires && fn.requires.length > 0) {
+    for (const reqExpr of fn.requires) {
+      const cond = emitGoExpr(reqExpr, ctx);
+      const msg = JSON.stringify(`CONTRACT_VIOLATION: require ${cond}`);
+      if (isResult) {
+        lines.push(`\tif !(${cond}) { return ${ctx.zeroRet}, errors.New(${msg}) }`);
+      } else {
+        lines.push(`\tif !(${cond}) { panic(${msg}) }`);
+      }
+    }
+  }
+
   emitGoBlock(fn.body, '\t', lines, ctx);
   lines.push('}');
 }

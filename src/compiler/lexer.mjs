@@ -1,10 +1,14 @@
 // Ruta v0.2 Lexer — zero dependencies, works in Node.js and Browser
 
 const KEYWORDS = new Set([
+  'import',
+  'from',
   'type',
   'fn',
   'uses',
   'limit',
+  'require',
+  'ensure',
   'return',
   'if',
   'else',
