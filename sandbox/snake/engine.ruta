@@ -1,0 +1,188 @@
+# SnakeGame (Engine.java -> Ruta v0.6)
+# Functional port of Swing SnakeGame: immutable state, pure game loop,
+# Untrusted<str> key/seed validation, exhaustive match, and inline tests.
+
+type Direction = "U" | "D" | "L" | "R"
+type KeyCode = "ArrowUp" | "ArrowDown" | "ArrowLeft" | "ArrowRight"
+type Point = { x: int, y: int }
+type SnakeErr = InvalidKey | InvalidSeed
+type SnakeState = { width: int, height: int, unit_size: int, body: List<Point>, apple: Point, direction: Direction, apples_eaten: int, running: bool, seed: int }
+type Frame = { screen: "playing" | "game_over", title: str, score: int, apple: Point, body: List<Point> }
+
+# --- Deterministic PRNG for newApple() ---
+
+fn mod_int(a: int, b: int) -> int:
+  r = a - Math.floor(a / b) * b
+  if r < 0:
+    return r + b
+  return r
+
+fn next_rand(seed: int) -> int:
+  return mod_int(seed * 1103515245 + 12345, 2147483647)
+
+# --- Engine.java: newApple() ---
+
+fn new_apple(state: SnakeState) -> SnakeState:
+  cols = Math.floor(state.width / state.unit_size)
+  rows = Math.floor(state.height / state.unit_size)
+  s1 = next_rand(state.seed)
+  s2 = next_rand(s1)
+  ax = mod_int(s1, cols) * state.unit_size
+  ay = mod_int(s2, rows) * state.unit_size
+  return { width: state.width, height: state.height, unit_size: state.unit_size, body: state.body, apple: { x: ax, y: ay }, direction: state.direction, apples_eaten: state.apples_eaten, running: state.running, seed: s2 }
+
+# --- Engine.java: startGame() ---
+
+fn start_game(seed: int) -> SnakeState:
+  initial_body = [{ x: 150, y: 150 }, { x: 125, y: 150 }, { x: 100, y: 150 }, { x: 75, y: 150 }, { x: 50, y: 150 }, { x: 25, y: 150 }]
+  base = { width: 600, height: 600, unit_size: 25, body: initial_body, apple: { x: 0, y: 0 }, direction: "R", apples_eaten: 0, running: true, seed: seed }
+  return new_apple(base)
+
+# --- Engine.java: move() ---
+
+fn next_head(head: Point, dir: Direction, unit: int) -> Point:
+  match dir:
+    "U" => return { x: head.x, y: head.y - unit }
+    "D" => return { x: head.x, y: head.y + unit }
+    "L" => return { x: head.x - unit, y: head.y }
+    "R" => return { x: head.x + unit, y: head.y }
+    _ => return head
+
+fn move(state: SnakeState) -> SnakeState:
+  head = state.body.at(0)
+  moved_head = next_head(head, state.direction, state.unit_size)
+  tail_without_last = state.body.slice(0, state.body.length - 1)
+  new_body = [moved_head]
+  for seg in tail_without_last:
+    new_body.push(seg)
+  return { width: state.width, height: state.height, unit_size: state.unit_size, body: new_body, apple: state.apple, direction: state.direction, apples_eaten: state.apples_eaten, running: state.running, seed: state.seed }
+
+# --- Engine.java: checkApple() ---
+
+fn check_apple(state: SnakeState) -> SnakeState:
+  head = state.body.at(0)
+  if head.x == state.apple.x and head.y == state.apple.y:
+    grown = []
+    for seg in state.body:
+      grown.push(seg)
+    tail = state.body.at(state.body.length - 1)
+    grown.push(tail)
+    updated = { width: state.width, height: state.height, unit_size: state.unit_size, body: grown, apple: state.apple, direction: state.direction, apples_eaten: state.apples_eaten + 1, running: state.running, seed: state.seed }
+    return new_apple(updated)
+  return state
+
+# --- Engine.java: checkCollisions() ---
+
+fn has_self_collision(head: Point, rest: List<Point>) -> bool:
+  for seg in rest:
+    if head.x == seg.x and head.y == seg.y:
+      return true
+  return false
+
+fn check_collisions(state: SnakeState) -> SnakeState:
+  head = state.body.at(0)
+  hit_wall = head.x < 0 or head.x >= state.width or head.y < 0 or head.y >= state.height
+  hit_self = has_self_collision(head, state.body.slice(1))
+  if hit_wall or hit_self:
+    return { width: state.width, height: state.height, unit_size: state.unit_size, body: state.body, apple: state.apple, direction: state.direction, apples_eaten: state.apples_eaten, running: false, seed: state.seed }
+  return state
+
+# --- Engine.java: gameOver(Graphics g), draw(Graphics g), paintComponent(Graphics g) ---
+
+fn game_over(state: SnakeState) -> Frame:
+  return { screen: "game_over", title: "Game Over", score: state.apples_eaten, apple: state.apple, body: state.body }
+
+fn draw(state: SnakeState) -> Frame:
+  if state.running:
+    return { screen: "playing", title: "Score: " + String(state.apples_eaten), score: state.apples_eaten, apple: state.apple, body: state.body }
+  return game_over(state)
+
+fn paint_component(state: SnakeState) -> Frame:
+  return draw(state)
+
+# --- Engine.java: actionPerformed(ActionEvent e) ---
+
+fn action_performed(state: SnakeState) -> SnakeState:
+  if not state.running:
+    return state
+  s1 = move(state)
+  s2 = check_apple(s1)
+  return check_collisions(s2)
+
+# --- Engine.java: MyKeyAdapter.keyPressed(KeyEvent e) ---
+
+fn turn_if_not_opposite(current: Direction, blocked: Direction, target: Direction) -> Direction:
+  if current == blocked:
+    return current
+  return target
+
+fn resolve_direction(current: Direction, key: KeyCode) -> Direction:
+  match key:
+    "ArrowLeft" => return turn_if_not_opposite(current, "R", "L")
+    "ArrowRight" => return turn_if_not_opposite(current, "L", "R")
+    "ArrowUp" => return turn_if_not_opposite(current, "D", "U")
+    "ArrowDown" => return turn_if_not_opposite(current, "U", "D")
+    _ => return current
+
+fn key_pressed(state: SnakeState, raw_key: Untrusted<str>) -> Result<SnakeState, SnakeErr>:
+  clean_key = sanitize.text(raw_key)
+  key = parse.enum(clean_key, ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"])?
+  next_dir = resolve_direction(state.direction, key)
+  return ok({ width: state.width, height: state.height, unit_size: state.unit_size, body: state.body, apple: state.apple, direction: next_dir, apples_eaten: state.apples_eaten, running: state.running, seed: state.seed })
+
+# --- Engine.java: main(String[] args) ---
+
+fn main(raw_seed: Untrusted<str>) -> Result<Frame, SnakeErr>
+  limit time=100ms, mem=8mb
+:
+  clean = sanitize.text(raw_seed)
+  parsed = parse.int(clean)
+  if not parsed.ok:
+    return err(InvalidSeed)
+  state = start_game(parsed.value)
+  return ok(paint_component(state))
+
+route POST "/api/snake/start" -> main
+
+# --- Inline Unit Tests ---
+
+test "start_game initializes 6-segment snake and valid apple":
+  g = start_game(42)
+  assert g.running == true
+  assert g.body.length == 6
+  assert g.apple.x >= 0
+  assert g.apple.x < 600
+  assert g.apple.y >= 0
+  assert g.apple.y < 600
+
+test "action_performed moves snake right by unit_size":
+  g0 = start_game(42)
+  g1 = action_performed(g0)
+  assert g1.body.at(0).x == 175
+  assert g1.body.at(0).y == 150
+
+test "key_pressed prevents 180-degree reversal and allows valid turns":
+  g0 = start_game(42)
+  rev = key_pressed(g0, "ArrowLeft")
+  assert rev.ok == true
+  assert rev.value.direction == "R"
+  up = key_pressed(g0, "ArrowUp")
+  assert up.ok == true
+  assert up.value.direction == "U"
+
+test "check_apple grows snake and increments score":
+  g0 = start_game(7)
+  g_aligned = { width: g0.width, height: g0.height, unit_size: g0.unit_size, body: g0.body, apple: { x: 175, y: 150 }, direction: "R", apples_eaten: 0, running: true, seed: 7 }
+  g1 = action_performed(g_aligned)
+  assert g1.apples_eaten == 1
+  assert g1.body.length == 7
+
+test "check_collisions stops game on wall hit and renders Game Over":
+  g0 = start_game(7)
+  g_edge = { width: g0.width, height: g0.height, unit_size: g0.unit_size, body: [{ x: 575, y: 150 }, { x: 550, y: 150 }], apple: { x: 0, y: 0 }, direction: "R", apples_eaten: 3, running: true, seed: 7 }
+  g1 = action_performed(g_edge)
+  assert g1.running == false
+  frame = paint_component(g1)
+  assert frame.screen == "game_over"
+  assert frame.title == "Game Over"
+  assert frame.score == 3

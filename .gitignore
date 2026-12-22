@@ -3,3 +3,6 @@ dist-site/
 ruta-site.zip
 .DS_Store
 *.log
+
+.ruta/
+backups/

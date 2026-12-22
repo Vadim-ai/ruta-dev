@@ -5,6 +5,9 @@
 import readline from 'node:readline';
 import { compile, calculateEconomics } from '../src/compiler/index.mjs';
 import { mapSource, mapPath } from '../src/compiler/mapper.mjs';
+import { mask, unmask } from '../src/shield/index.mjs';
+
+let sessionVault = { version: 1, entries: {} };
 
 const TOOLS = [
   {
@@ -52,6 +55,30 @@ const TOOLS = [
       required: ['code'],
     },
   },
+  {
+    name: 'ruta_mask',
+    description: 'Local Privacy Shield: mask secrets (API keys, JWT, DB URLs, .env), PII (emails, phones, IPs, Luhn cards) and custom terms before sending to an LLM. Vault stays strictly in local RAM.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        text: { type: 'string', description: 'Code, logs, .env, or prompt text to sanitize' },
+        style: { type: 'string', enum: ['brackets', 'code'], description: 'Placeholder style: brackets ({{SECRET_1}}) or syntax-safe code' },
+        customTerms: { type: 'array', items: { type: 'string' }, description: 'Optional custom words/client names to redact' },
+      },
+      required: ['text'],
+    },
+  },
+  {
+    name: 'ruta_unmask',
+    description: 'Local Privacy Shield: reversibly restore placeholders ({{SECRET_1}}, {{EMAIL_1}}, etc.) in an AI response using the local session vault.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        text: { type: 'string', description: 'AI response containing placeholders to restore locally' },
+      },
+      required: ['text'],
+    },
+  },
 ];
 
 function send(msg) {
@@ -78,7 +105,7 @@ rl.on('line', (line) => {
       result: {
         protocolVersion: '2024-11-05',
         capabilities: { tools: {} },
-        serverInfo: { name: 'ruta-mcp', version: '0.7.0' },
+        serverInfo: { name: 'ruta-mcp', version: '0.9.0' },
       },
     });
     return;
@@ -121,6 +148,17 @@ rl.on('line', (line) => {
         compiledTsCode: res.typescript || '',
         tasksPerMonth: args.tasksPerMonth || 1000,
       });
+    } else if (toolName === 'ruta_mask') {
+      const res = mask(args.text || '', {
+        style: args.style || 'brackets',
+        customTerms: Array.isArray(args.customTerms) ? args.customTerms : [],
+        vault: sessionVault,
+      });
+      sessionVault = res.vault;
+      // Never return raw vault entries back to the LLM — only maskedText and stats!
+      payload = { maskedText: res.maskedText, stats: res.stats };
+    } else if (toolName === 'ruta_unmask') {
+      payload = unmask(args.text || '', sessionVault);
     } else {
       send({ jsonrpc: '2.0', id, error: { code: -32601, message: `Unknown tool: ${toolName}` } });
       return;

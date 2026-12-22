@@ -6,6 +6,7 @@ import { spawn } from 'node:child_process';
 import { compile, calculateEconomics } from '../src/compiler/index.mjs';
 import { compileFile } from '../src/compiler/bundler.mjs';
 import { mapPath } from '../src/compiler/mapper.mjs';
+import { shieldFile, restoreFile } from '../src/shield/cli-fs.mjs';
 import { startDevServer, runRutaTests } from '../src/runtime/dev-server.mjs';
 
 const BIN_DIR = dirname(fileURLToPath(import.meta.url));
@@ -15,13 +16,15 @@ const targetArg = args[1];
 const isJson = args.includes('--json');
 
 if (!cmd || cmd === '--help' || cmd === '-h') {
-  console.log(`Ruta v0.7 — AI-Native Token-Optimized Secure Backend Language
+  console.log(`Ruta v0.9 — AI-Native Secure Language, Code Cleaner & Privacy Shield
 
 Usage:
+  ruta shield <file> [--restore] [--style code|brackets] [--terms a,b] [--out f]
+                                                     Mask secrets/PII locally (0 bytes to cloud) or restore AI reply
+  ruta map <file|dir>                                Print compact contract map (-70–94% AI input tokens)
   ruta init <dir>                                    Create a ready-to-run starter project
   ruta dev <file.ruta> [--port 3000]                 Start live hot-reload HTTP dev server
   ruta watch <file.ruta> [--out f.ts]                Auto-compile .ruta -> .ts on every save (<10ms)
-  ruta map <file|dir>                                Print compact contract map (-70% AI input tokens)
   ruta mcp                                           Start minified zero-dependency MCP server over stdio
   ruta lsp                                           Start zero-dependency LSP server for VS Code / Cursor
   ruta grammar                                       Print official GBNF grammar for constrained LLM decoding
@@ -30,6 +33,44 @@ Usage:
   ruta compile <file.ruta> [--target ts|go] [--out]  Compile multi-file .ruta project to TypeScript or Go
   ruta metrics <file.ruta>                           Show token savings & 10x+ cost economics
 `);
+  process.exit(0);
+}
+
+if (cmd === 'shield') {
+  if (!targetArg) {
+    console.error("Missing file argument for 'shield'. Usage: ruta shield <file> [--restore] [--style code|brackets]");
+    process.exit(1);
+  }
+  const vaultIdx = args.indexOf('--vault');
+  const vaultPath = vaultIdx !== -1 && args[vaultIdx + 1] ? args[vaultIdx + 1] : '.ruta/shield-vault.json';
+  const outIdx = args.indexOf('--out');
+  const outPath = outIdx !== -1 && args[outIdx + 1] ? resolve(args[outIdx + 1]) : null;
+
+  if (args.includes('--restore')) {
+    const res = restoreFile(targetArg, vaultPath);
+    if (outPath) writeFileSync(outPath, res.restoredText, 'utf8');
+    if (isJson) {
+      console.log(JSON.stringify(res));
+    } else {
+      if (!outPath) process.stdout.write(res.restoredText + '\n');
+      console.error(`\n✔ Restored ${res.restoredCount} placeholder(s) locally from ${vaultPath}`);
+    }
+    process.exit(0);
+  }
+
+  const styleIdx = args.indexOf('--style');
+  const style = styleIdx !== -1 && args[styleIdx + 1] === 'code' ? 'code' : 'brackets';
+  const termsIdx = args.indexOf('--terms');
+  const customTerms = termsIdx !== -1 && args[termsIdx + 1] ? args[termsIdx + 1].split(',') : [];
+
+  const res = shieldFile(targetArg, { style, customTerms, vaultPath });
+  if (outPath) writeFileSync(outPath, res.maskedText, 'utf8');
+  if (isJson) {
+    console.log(JSON.stringify({ maskedText: res.maskedText, stats: res.stats, vaultPath: res.vaultPath }));
+  } else {
+    if (!outPath) process.stdout.write(res.maskedText + '\n');
+    console.error(`\n✔ Masked ${res.stats.totalMasked} item(s) (${res.stats.uniqueEntities} unique). Local vault saved -> ${res.vaultPath}`);
+  }
   process.exit(0);
 }
 

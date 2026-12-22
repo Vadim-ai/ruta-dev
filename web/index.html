@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RUTA — AI Programming Language · Compress Any Repo up to -94%</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.counterapi.dev; font-src 'self'; object-src 'none'; base-uri 'self';" />
+  <title>RUTA v0.9 — Privacy Shield, Code Cleaner &amp; AI Programming Language</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="apple-touch-icon" href="./favicon.svg" />
   <link rel="canonical" href="https://ruta-dev.space/" />
@@ -501,6 +502,161 @@
       color: var(--muted);
     }
     .trust-strip strong { color: var(--text); }
+
+    /* Product Switcher, Privacy Shield & Ecosystem Strip (v0.9) */
+    .product-switch {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding: 6px;
+      margin: 0 auto 14px;
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+    }
+    .prod-tab {
+      border: 2px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .prod-tab.active {
+      background: var(--yellow);
+      color: var(--ink);
+      border-color: var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .prod-tab.shield-tab.active {
+      background: var(--green-soft);
+      color: #064e3b;
+      border-color: var(--ink);
+    }
+    #shieldTool { display: none; }
+    #shieldTool.active { display: block; }
+    #heroTool.hidden { display: none; }
+    .shield-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--surface-soft);
+      border-bottom: 2px dashed var(--border-soft);
+    }
+    .shield-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .shield-input {
+      background: var(--surface);
+      border: 2px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-family: var(--mono);
+      color: var(--text);
+      min-width: 170px;
+    }
+    .shield-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      padding: 4px 10px;
+      background: var(--surface);
+      border: 2px solid var(--border-soft);
+      border-radius: 999px;
+    }
+    .shield-restore-box {
+      border-top: 2px dashed var(--border-soft);
+      background: var(--surface-soft);
+      padding: 12px 16px;
+      text-align: left;
+    }
+    .shield-restore-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    @media (max-width: 780px) { .shield-restore-grid { grid-template-columns: 1fr; } }
+    textarea#shieldEditor, pre#shieldOutput, textarea#shieldRestoreIn, pre#shieldRestoreOut {
+      width: 100%;
+      height: 240px;
+      margin: 0;
+      padding: 14px 16px;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-family: var(--mono);
+      font-size: 0.79rem;
+      line-height: 1.52;
+      resize: vertical;
+    }
+    textarea#shieldEditor, textarea#shieldRestoreIn { color: #f5f3ff; }
+    pre#shieldOutput, pre#shieldRestoreOut { color: #a7f3d0; overflow: auto; white-space: pre-wrap; word-break: break-word; }
+    textarea#shieldRestoreIn, pre#shieldRestoreOut { height: 130px; }
+
+    .eco-strip {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-md);
+      text-align: left;
+    }
+    .eco-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .eco-core-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--purple-soft);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--purple);
+    }
+    .eco-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 780px) { .eco-grid { grid-template-columns: 1fr; } }
+    .eco-card {
+      background: var(--surface-soft);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .eco-card:hover { transform: translateY(-2px); border-color: var(--ink); }
+    .eco-card h4 { margin: 0 0 6px; font-size: 0.94rem; color: var(--ink); }
+    .eco-card p { margin: 0; font-size: 0.8rem; color: var(--muted); line-height: 1.48; }
 
     /* Section Headings */
     .section { padding-top: 72px; }
@@ -1206,7 +1362,7 @@
           <path d="M20 48V16H35.5C41.8 16 46 19.8 46 25.5C46 30.2 43.1 33.6 38.4 34.7L47 48H39.2L31.6 35.6H26.4V48H20ZM26.4 30.2H34.8C37.9 30.2 39.6 28.5 39.6 25.7C39.6 22.9 37.9 21.4 34.8 21.4H26.4V30.2Z" fill="url(#rutaGrad)"/>
           <circle cx="48" cy="16" r="3.5" fill="#facc15"/>
         </svg>
-        RUTA <span class="ver-pill">v0.8.0</span>
+        RUTA <span class="ver-pill">v0.9.0</span>
       </a>
       <div class="nav-links">
         <a href="#compressor" data-i18n="nav_try">Compressor</a>
@@ -1239,6 +1395,11 @@
           <path d="M45 27 L 56 30 L 57 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <span style="font-size:1.15rem;">☆ ✦</span>
+      </div>
+
+      <div class="product-switch" role="tablist" aria-label="Ruta Tools">
+        <button class="prod-tab active" id="tabCodeBtn" data-prod="code" data-i18n="tab_code">⚡ Code &amp; .ruta</button>
+        <button class="prod-tab shield-tab" id="tabShieldBtn" data-prod="shield" data-i18n="tab_shield">🛡️ Privacy Shield (Secrets &amp; PII)</button>
       </div>
 
       <div id="heroTool" class="hero-tool">
@@ -1319,10 +1480,98 @@
         </div>
       </div>
 
+      <!-- Product #2: Ruta Privacy Shield (100% Local Browser RAM-Only Mask & Restore) -->
+      <div id="shieldTool" class="hero-tool">
+        <div class="shield-bar">
+          <div class="shield-controls">
+            <label class="copy-btn" for="shieldFileInput" data-i18n="sh_drop_btn">📎 File</label>
+            <input id="shieldFileInput" type="file" accept=".env,.txt,.log,.json,.yaml,.yml,.py,.ts,.js,.php,.java,.go,.sql,.md" hidden />
+            <button class="preset-btn shield-preset-btn active" data-sh-preset="env" data-i18n="sh_pre_env">.env &amp; Keys</button>
+            <button class="preset-btn shield-preset-btn" data-sh-preset="pii" data-i18n="sh_pre_pii">Code &amp; PII</button>
+            <input id="shieldCustomTerms" class="shield-input" type="text" placeholder="Custom words: AcmeCorp, ProjectX" />
+            <label class="shield-check">
+              <input id="shieldCompressToggle" type="checkbox" />
+              <span data-i18n="sh_plus_clean">+ Compress</span>
+            </label>
+          </div>
+          <div class="hero-savings-strip">
+            <span id="shieldStatPill" class="saving-pill emerald">🛡️ 0 masked</span>
+            <button class="copy-btn" id="copyShieldBtn" data-i18n="sh_copy">Copy Safe Text</button>
+            <button class="copy-btn" id="clearShieldBtn" data-i18n="sh_clear">🧹 Clear RAM</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="pane">
+            <div class="pane-head">
+              <span data-i18n="sh_in_lbl">Raw Code / .env / Logs (stays in RAM)</span>
+              <select id="shieldStyleSelect" aria-label="Placeholder style">
+                <option value="brackets">{{SECRET_1}} (Chat)</option>
+                <option value="code">__RUTA_SECRET_1__ (Code-safe)</option>
+              </select>
+            </div>
+            <textarea id="shieldEditor" spellcheck="false" placeholder="Drop or paste .env, API keys, DB URLs, emails, IPs, or client names..."></textarea>
+          </div>
+          <div class="pane">
+            <div class="pane-head">
+              <span data-i18n="sh_out_lbl">Safe Output for ChatGPT / Claude / Cursor</span>
+              <span id="shieldDetailBadge" class="tok-badge clean">0 leaks</span>
+            </div>
+            <pre id="shieldOutput"></pre>
+          </div>
+        </div>
+
+        <details id="shieldRestoreDetails" class="shield-restore-box">
+          <summary style="cursor:pointer; font-weight:700; font-size:0.86rem; color:var(--ink);" data-i18n="sh_restore_sum">🔓 Restore AI Reply (Unmask placeholders locally from RAM vault) ▾</summary>
+          <div class="shield-restore-grid">
+            <div class="pane">
+              <div class="pane-head">
+                <span data-i18n="sh_rin_lbl">Paste ChatGPT / Claude reply here</span>
+              </div>
+              <textarea id="shieldRestoreIn" spellcheck="false" placeholder="Paste AI response containing {{SECRET_1}}, {{EMAIL_1}}..."></textarea>
+            </div>
+            <div class="pane">
+              <div class="pane-head">
+                <span data-i18n="sh_rout_lbl">Restored Original Code (100% local)</span>
+                <button class="copy-btn" id="copyRestoredBtn" style="padding:2px 8px; font-size:0.72rem;" data-i18n="sh_rcopy">Copy Restored</button>
+              </div>
+              <pre id="shieldRestoreOut"></pre>
+            </div>
+          </div>
+        </details>
+
+        <div class="tool-footer">
+          <span data-i18n="sh_verify_tip">🔒 <strong>Zero-trust check:</strong> open DevTools → Network (or turn off Wi-Fi) — <strong>0 outbound requests</strong> · CLI: <code>npx ruta-dev shield .env</code></span>
+          <button class="btn btn-purple btn-sm open-guide-btn" data-i18n="cta_connect">Connect MCP in 60s →</button>
+        </div>
+      </div>
+
       <div class="trust-strip">
         <span data-i18n="tr_1">🔒 <strong>100% local</strong> — 0 bytes sent to servers</span>
         <span data-i18n="tr_2">🛡️ <strong>Read-only</strong> — source files stay untouched</span>
         <span data-i18n="tr_3">⚡ <strong>Free MIT</strong> — export clean TS or Go</span>
+      </div>
+
+      <!-- Compact Ecosystem Architecture Strip (1 Local Core -> 3 Tools) -->
+      <div class="eco-strip">
+        <div class="eco-head">
+          <span class="eco-core-pill" data-i18n="eco_core">⚙️ RUTA CORE · 100% Local · 0 Dependencies · Strict CSP</span>
+          <span style="font-size:0.8rem; color:var(--muted);" data-i18n="eco_sub">One local toolkit for safe &amp; cheap AI coding:</span>
+        </div>
+        <div class="eco-grid">
+          <div class="eco-card" id="ecoCardShield">
+            <h4 data-i18n="eco_1_t">1. 🛡️ Privacy Shield</h4>
+            <p data-i18n="eco_1_p">Mask API keys, DB URLs, emails, IPs &amp; client names locally before ChatGPT/Claude — restore AI replies in 1 click.</p>
+          </div>
+          <div class="eco-card" id="ecoCardClean">
+            <h4 data-i18n="eco_2_t">2. ⚡ Code Cleaner &amp; Map</h4>
+            <p data-i18n="eco_2_p">Clean or compress existing Python, TS, PHP, Java, and Go codebases (up to -94% context tokens via <code>ruta map</code>).</p>
+          </div>
+          <div class="eco-card" id="ecoCardLang">
+            <h4 data-i18n="eco_3_t">3. 🧠 .ruta Language &amp; MCP</h4>
+            <p data-i18n="eco_3_p">Let your AI write new backend logic in <code>.ruta</code> (3× shorter, compile-time OWASP security) and export clean TS or Go.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1852,6 +2101,14 @@ npx ruta-dev init my-app</pre>
               <h4 data-i18n="fq3_q">What do I do with the compressed / .ruta code next?</h4>
               <p data-i18n="fq3_a">In <strong>Same Language</strong> mode, copy &amp; paste it straight into ChatGPT, Claude, or Cursor. In <strong>.ruta</strong> mode, connect Ruta MCP so your AI writes new features in <code>.ruta</code> (-60–80% tokens) and auto-exports clean TypeScript or Go.</p>
             </div>
+            <div class="faq-item">
+              <h4 data-i18n="fq6_q">How does Privacy Shield protect my secrets &amp; restore replies?</h4>
+              <p data-i18n="fq6_a">Everything runs 100% in your browser RAM (with strict CSP blocking external requests) or offline via <code>npx ruta-dev shield</code>. Secrets become <code>{{SECRET_1}}</code>; paste the AI reply into <strong>Restore</strong> to swap real values back locally.</p>
+            </div>
+            <div class="faq-item">
+              <h4 data-i18n="fq7_q">Why 3 tools (Shield, Cleaner, .ruta) in one ecosystem?</h4>
+              <p data-i18n="fq7_a">They form one local pipeline for AI coding: <strong>1)</strong> Strip secrets with Privacy Shield, <strong>2)</strong> Compress existing code with <code>ruta map</code>, <strong>3)</strong> Write new secure backend features in <code>.ruta</code> + MCP.</p>
+            </div>
           </div>
         </div>
       </details>
@@ -1950,8 +2207,9 @@ npx ruta-dev init my-app</pre>
   </div>
 
   <script type="module">
-    import { compile } from './compiler/index.mjs?v=083';
-    import { mapSource } from './compiler/mapper-core.mjs?v=083';
+    import { compile } from './compiler/index.mjs?v=090';
+    import { mapSource } from './compiler/mapper-core.mjs?v=090';
+    import { mask, unmask } from './shield/index.mjs?v=090';
 
     const FALLBACK_BENCH = {
       tasks: [
@@ -1970,6 +2228,23 @@ npx ruta-dev init my-app</pre>
     const I18N = {
       en: {
         nav_try: 'Compressor', nav_cjm: 'How It Works', nav_rm: 'Roadmap', nav_deep: 'Deep Dive',
+        tab_code: '⚡ Code & .ruta', tab_shield: '🛡️ Privacy Shield (Secrets & PII)',
+        sh_drop_btn: '📎 File', sh_pre_env: '.env & Keys', sh_pre_pii: 'Code & PII',
+        sh_plus_clean: '+ Compress', sh_copy: 'Copy Safe Text', sh_clear: '🧹 Clear RAM',
+        sh_in_lbl: 'Raw Code / .env / Logs (stays in RAM)',
+        sh_out_lbl: 'Safe Output for ChatGPT / Claude / Cursor',
+        sh_restore_sum: '🔓 Restore AI Reply (Unmask placeholders locally from RAM vault) ▾',
+        sh_rin_lbl: 'Paste ChatGPT / Claude reply here',
+        sh_rout_lbl: 'Restored Original Code (100% local)', sh_rcopy: 'Copy Restored',
+        sh_verify_tip: '🔒 <strong>Zero-trust check:</strong> open DevTools → Network (or turn off Wi-Fi) — <strong>0 outbound requests</strong> · CLI: <code>npx ruta-dev shield .env</code>',
+        eco_core: '⚙️ RUTA CORE · 100% Local · 0 Dependencies · Strict CSP',
+        eco_sub: 'One local toolkit for safe & cheap AI coding:',
+        eco_1_t: '1. 🛡️ Privacy Shield',
+        eco_1_p: 'Mask API keys, DB URLs, emails, IPs & client names locally before ChatGPT/Claude — restore AI replies in 1 click.',
+        eco_2_t: '2. ⚡ Code Cleaner & Map',
+        eco_2_p: 'Clean or compress existing Python, TS, PHP, Java, and Go codebases (up to -94% context tokens via <code>ruta map</code>).',
+        eco_3_t: '3. 🧠 .ruta Language & MCP',
+        eco_3_p: 'Let your AI write new backend logic in <code>.ruta</code> (3× shorter, compile-time OWASP security) and export clean TS or Go.',
         hero_tag: '📓 AI Programming Language · Free MIT · Start in 1 Click ✨',
         doodle_try: '💡 Try right here! 😊',
         hero_title: 'Work with AI 3–10× cheaper and smarter.<br><span class="accent">Code in a language built for AI agents.</span>',
@@ -2066,6 +2341,10 @@ npx ruta-dev init my-app</pre>
         fq2_a: 'Python-like 2-space indentation (no <code>{}</code> or <code>;</code>), variables without <code>let</code>/<code>const</code> noise (<code>id = parse.uuid(raw)?</code>), a security header (<code>uses</code>, <code>limit</code>, <code>require</code>), and <code>Untrusted&lt;T&gt;</code> taint checks.',
         fq3_q: 'What do I do with the compressed / .ruta code next?',
         fq3_a: 'In <strong>Same Language</strong> mode, copy &amp; paste it straight into ChatGPT, Claude, or Cursor. In <strong>.ruta</strong> mode, connect Ruta MCP so your AI writes new features in <code>.ruta</code> (-60–80% tokens) and auto-exports clean TypeScript or Go.',
+        fq6_q: 'How does Privacy Shield protect my secrets & restore replies?',
+        fq6_a: 'Everything runs 100% in your browser RAM (with strict CSP blocking external requests) or offline via <code>npx ruta-dev shield</code>. Secrets become <code>{{SECRET_1}}</code>; paste the AI reply into <strong>Restore</strong> to swap real values back locally.',
+        fq7_q: 'Why 3 tools (Shield, Cleaner, .ruta) in one ecosystem?',
+        fq7_a: 'They form one local pipeline for AI coding: <strong>1)</strong> Strip secrets with Privacy Shield, <strong>2)</strong> Compress existing code with <code>ruta map</code>, <strong>3)</strong> Write new secure backend features in <code>.ruta</code> + MCP.',
 
         pre_api: 'Safe API', pre_crud: 'CRUD (-90%)', pre_sqli: 'SQL Injection', pre_owasp: 'XSS + SSRF + Path', pre_leak: 'Secret Leak', pre_hook: 'Stripe Webhook',
         ctrl_src: 'Dataset', ctrl_tasks: 'Tasks / month', ctrl_price: 'Flagship LLM ($/1M)',
@@ -2087,6 +2366,23 @@ npx ruta-dev init my-app</pre>
       },
       ru: {
         nav_try: 'Компрессор', nav_cjm: 'Как работает', nav_rm: 'Roadmap', nav_deep: 'Глубже',
+        tab_code: '⚡ Код и .ruta', tab_shield: '🛡️ Privacy Shield (Секреты и ПДн)',
+        sh_drop_btn: '📎 Файл', sh_pre_env: '.env и ключи', sh_pre_pii: 'Код и ПДн',
+        sh_plus_clean: '+ Сжать код', sh_copy: 'Скопировать безопасно', sh_clear: '🧹 Очистить RAM',
+        sh_in_lbl: 'Исходный код / .env / логи (только в RAM)',
+        sh_out_lbl: 'Безопасный текст для ChatGPT / Claude / Cursor',
+        sh_restore_sum: '🔓 Восстановить ответ ИИ (вернуть оригиналы локально из RAM) ▾',
+        sh_rin_lbl: 'Вставьте ответ ChatGPT / Claude сюда',
+        sh_rout_lbl: 'Восстановленный код (100% локально)', sh_rcopy: 'Скопировать',
+        sh_verify_tip: '🔒 <strong>Проверка ИБ:</strong> откройте DevTools → Network (или выключите Wi-Fi) — <strong>0 исходящих запросов</strong> · CLI: <code>npx ruta-dev shield .env</code>',
+        eco_core: '⚙️ RUTA CORE · 100% локально · 0 зависимостей · Жёсткий CSP',
+        eco_sub: 'Один локальный конвейер для безопасной и дешёвой работы с ИИ:',
+        eco_1_t: '1. 🛡️ Privacy Shield',
+        eco_1_p: 'Локально скрывает API-ключи, БД, email, IP и имена клиентов перед ChatGPT/Claude — и возвращает их обратно в 1 клик.',
+        eco_2_t: '2. ⚡ Очистка и сжатие (ruta map)',
+        eco_2_p: 'Очищает и сжимает текущий проект на Python, TS, PHP, Java и Go (до -94% входных токенов через <code>ruta map</code>).',
+        eco_3_t: '3. 🧠 Язык .ruta и MCP',
+        eco_3_p: 'ИИ пишет новые фичи на <code>.ruta</code> (в 3× короче, с защитой OWASP на компиляции) и экспортирует в чистый TS или Go.',
         hero_tag: '📓 Язык программирования для ИИ · Бесплатно MIT · Старт в 1 клик ✨',
         doodle_try: '💡 Попробуй прямо здесь! 😊',
         hero_title: 'Работай с ИИ в 3–10 раз дешевле и эффективнее.<br><span class="accent">Пиши на языке, который удобен ИИ-агентам.</span>',
@@ -2183,6 +2479,10 @@ npx ruta-dev init my-app</pre>
         fq2_a: 'Отступы как в Python (без <code>{}</code> и <code>;</code>), переменные без <code>let</code>/<code>const</code> (<code>id = parse.uuid(raw)?</code>), «паспорт безопасности» в шапке (<code>uses</code>, <code>limit</code>, <code>require</code>) и защита ввода <code>Untrusted&lt;T&gt;</code>.',
         fq3_q: 'Что делать со сжатым или переведённым в .ruta кодом дальше?',
         fq3_a: 'В режиме <strong>«Тот же язык»</strong> просто скопируйте и вставьте код в ChatGPT, Claude или Cursor. В режиме <strong>«В язык .ruta»</strong> подключите Ruta MCP — ИИ будет писать новые фичи на <code>.ruta</code> (-60–80% токенов) с авто-экспортом в чистый TypeScript или Go.',
+        fq6_q: 'Как Privacy Shield защищает секреты и восстанавливает ответы?',
+        fq6_a: 'Всё работает на 100% в оперативной памяти браузера (жёсткий CSP блокирует любые внешние запросы) или оффлайн через <code>npx ruta-dev shield</code>. Секреты заменяются на <code>{{SECRET_1}}</code>; вставьте ответ ИИ в блок <strong>Восстановить</strong> — оригиналы вернутся локально.',
+        fq7_q: 'Зачем 3 инструмента (Shield, Сжатие, .ruta) в одной экосистеме?',
+        fq7_a: 'Это единый локальный конвейер работы с ИИ: <strong>1)</strong> Убираем секреты и ПДн через Privacy Shield, <strong>2)</strong> Сжимаем старый код через <code>ruta map</code>, <strong>3)</strong> Пишем новые защищённые модули на <code>.ruta</code> + MCP.',
 
         pre_api: 'Безопасный API', pre_crud: 'CRUD (-90%)', pre_sqli: 'SQL-инъекция', pre_owasp: 'XSS + SSRF + Path', pre_leak: 'Утечка ключа', pre_hook: 'Stripe Webhook',
         ctrl_src: 'Датасет', ctrl_tasks: 'Задач / мес', ctrl_price: 'Флагман LLM ($/1M)',
@@ -2724,12 +3024,143 @@ func GetUser(ctx context.Context, rawID string, db UsersReader) (*User, error) {
     priceSlider.addEventListener('input', updateCalculator);
     downscaleToggle.addEventListener('change', updateCalculator);
 
+    /* Privacy Shield (v0.9 — 100% Local RAM-Only) */
+    const SHIELD_PRESETS = {
+      env: [
+        '# Production .env — try turning off Wi-Fi, 0 bytes leave your browser!',
+        'OPENAI_API_KEY="' + 'sk-' + 'proj-9xYzAbCdEfGhIjKlMnOpQrStUvWxYz0123456789"',
+        'STRIPE_SECRET_KEY="' + 'sk_' + 'live_51NxYzAbCdEfGhIjKlMnOpQrStUv"',
+        'DATABASE_URL=postgres://admin:S3cr3tPass!@10.20.30.40:5432/prod_billing',
+        'ADMIN_EMAIL=ceo@acme-corp.ru',
+        'SUPPORT_PHONE="+7 (999) 123-45-67"',
+        'INTERNAL_API=https://billing.svc.internal/v2',
+      ].join('\n'),
+      pii: `// Support ticket handler for AcmeCorp
+export async function refundCustomer(req) {
+  const token = "Bearer eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyIjoiYWRtaW4ifQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c";
+  const customerEmail = "ivan.petrov@client-bank.ru";
+  const clientIp = "185.44.12.91";
+  const card = "4532 0151 1283 0366";
+  // Send refund request to AcmeCorp gateway
+  return { ok: true, customerEmail, clientIp, card };
+}`,
+    };
+
+    const shieldTool = document.getElementById('shieldTool');
+    const shieldEditor = document.getElementById('shieldEditor');
+    const shieldOutput = document.getElementById('shieldOutput');
+    const shieldCustomTerms = document.getElementById('shieldCustomTerms');
+    const shieldCompressToggle = document.getElementById('shieldCompressToggle');
+    const shieldStyleSelect = document.getElementById('shieldStyleSelect');
+    const shieldStatPill = document.getElementById('shieldStatPill');
+    const shieldDetailBadge = document.getElementById('shieldDetailBadge');
+    const shieldRestoreIn = document.getElementById('shieldRestoreIn');
+    const shieldRestoreOut = document.getElementById('shieldRestoreOut');
+    let shieldVault = { version: 1, entries: {} };
+
+    function switchProduct(prod) {
+      const isShield = prod === 'shield';
+      heroTool.classList.toggle('hidden', isShield);
+      shieldTool.classList.toggle('active', isShield);
+      document.getElementById('tabCodeBtn').classList.toggle('active', !isShield);
+      document.getElementById('tabShieldBtn').classList.toggle('active', isShield);
+      if (isShield && !shieldEditor.value) {
+        shieldEditor.value = SHIELD_PRESETS.env;
+        runShieldDemo();
+      }
+    }
+
+    function runShieldDemo() {
+      const raw = shieldEditor.value || '';
+      const terms = (shieldCustomTerms.value || '').split(',').map((s) => s.trim()).filter(Boolean);
+      const style = shieldStyleSelect.value || 'brackets';
+      const res = mask(raw, { style, customTerms: terms });
+      shieldVault = res.vault;
+
+      let finalOut = res.maskedText;
+      if (shieldCompressToggle.checked && finalOut.trim()) {
+        finalOut = mapSource(finalOut, 'snippet.ts', { mode: 'clean' }).map;
+      }
+      shieldOutput.textContent = finalOut;
+
+      const c = res.stats.totalMasked;
+      const cats = Object.entries(res.stats.byCategory || {}).map(([k, v]) => `${k}: ${v}`).join(' · ');
+      shieldStatPill.textContent = lang === 'ru' ? `🛡️ Скрыто: ${c}` : `🛡️ Masked: ${c}`;
+      shieldDetailBadge.textContent = cats || (lang === 'ru' ? '0 утечек' : '0 leaks');
+
+      runShieldRestore();
+    }
+
+    function runShieldRestore() {
+      const aiText = shieldRestoreIn.value || '';
+      if (!aiText) {
+        shieldRestoreOut.textContent = '';
+        return;
+      }
+      const restored = unmask(aiText, shieldVault);
+      shieldRestoreOut.textContent = restored.restoredText;
+    }
+
+    document.getElementById('tabCodeBtn').addEventListener('click', () => switchProduct('code'));
+    document.getElementById('tabShieldBtn').addEventListener('click', () => switchProduct('shield'));
+    document.getElementById('ecoCardShield').addEventListener('click', () => {
+      switchProduct('shield');
+      shieldTool.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    document.getElementById('ecoCardClean').addEventListener('click', () => {
+      switchProduct('code');
+      heroTool.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    document.getElementById('ecoCardLang').addEventListener('click', () => {
+      const cd = document.getElementById('compilerDrawer');
+      if (cd) { cd.open = true; cd.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+
+    document.querySelectorAll('.shield-preset-btn').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('.shield-preset-btn').forEach((x) => x.classList.remove('active'));
+      b.classList.add('active');
+      const key = b.dataset.shPreset;
+      if (key === 'pii' && !shieldCustomTerms.value) shieldCustomTerms.value = 'AcmeCorp';
+      shieldEditor.value = SHIELD_PRESETS[key] || '';
+      runShieldDemo();
+    }));
+
+    document.getElementById('shieldFileInput').addEventListener('change', (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => { shieldEditor.value = String(reader.result || ''); runShieldDemo(); };
+      reader.readAsText(f);
+    });
+
+    document.getElementById('clearShieldBtn').addEventListener('click', () => {
+      shieldEditor.value = '';
+      shieldOutput.textContent = '';
+      shieldRestoreIn.value = '';
+      shieldRestoreOut.textContent = '';
+      shieldCustomTerms.value = '';
+      shieldVault = { version: 1, entries: {} };
+      runShieldDemo();
+    });
+
+    shieldEditor.addEventListener('input', runShieldDemo);
+    shieldCustomTerms.addEventListener('input', runShieldDemo);
+    shieldCompressToggle.addEventListener('change', runShieldDemo);
+    shieldStyleSelect.addEventListener('change', runShieldDemo);
+    shieldRestoreIn.addEventListener('input', runShieldRestore);
+
+    bindCopy('copyShieldBtn', () => shieldOutput.textContent, 'sh_copy');
+    bindCopy('copyRestoredBtn', () => shieldRestoreOut.textContent, 'sh_rcopy');
+
     /* Init */
     editor.value = COMPILER_PRESETS.safe_api;
+    shieldEditor.value = SHIELD_PRESETS.env;
     renderExportPreview();
     setStep(1);
     applyLang('en');
+    runShieldDemo();
     initVisitorCounter();
+    if (window.location.hash === '#shield') switchProduct('shield');
   </script>
 </body>
 </html>
