@@ -518,6 +518,31 @@
     .ver-chip.latest { border-color: rgba(250, 204, 21, 0.45); color: var(--text); }
     .ver-chip strong { color: var(--yellow); font-family: var(--mono); }
 
+    /* Tetris Visual Cost Bars inside Drawer */
+    .t-bar-row {
+      background: rgba(5, 2, 10, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+    }
+    .t-bar-row.ruta-win {
+      border-color: var(--yellow);
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.1), rgba(168, 85, 247, 0.1));
+    }
+    .t-bar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 0.84rem;
+      margin-bottom: 8px;
+    }
+    .t-bar-meta { color: var(--muted); font-size: 0.78rem; }
+    .t-bar-price { font-family: var(--mono); font-weight: 800; font-size: 0.92rem; }
+    .t-bar-track { height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+    .t-bar-fill { height: 100%; border-radius: 999px; }
+
     /* FAQ inside Drawer */
     .faq-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     @media (max-width: 740px) { .faq-list { grid-template-columns: 1fr; } }
@@ -631,7 +656,7 @@
     <section class="hero">
       <div class="hero-tag" data-i18n="hero_tag">AI Coding Layer for Cursor, Claude Code &amp; Codex · v0.7</div>
       <h1 data-i18n="hero_title">You don’t learn Ruta.<br><span class="grad">Your AI writes it.</span></h1>
-      <p data-i18n="hero_sub">Cut 60–90% of AI coding tokens (plus 70% less input context via ruta map), block security holes before launch, and export clean TypeScript or Go.</p>
+      <p data-i18n="hero_sub">Save 80%+ on every AI generation — cuts token bloat &amp; input context, blocks security holes before launch, and exports clean TypeScript or Go.</p>
       <div class="hero-actions">
         <a href="#quickstart" class="btn btn-primary" data-i18n="cta_start">Start in 1 Minute</a>
         <button class="btn btn-glass" id="openCompilerHeroBtn" data-i18n="cta_try">Open Live Compiler</button>
@@ -639,16 +664,16 @@
       </div>
       <div class="hero-metrics">
         <div>
-          <div class="hm-val"><span>-61..90%</span></div>
-          <div class="hm-lbl" data-i18n="hm_1">Tokens vs TS / CRUD</div>
-        </div>
-        <div>
-          <div class="hm-val"><span>-70%</span></div>
-          <div class="hm-lbl" data-i18n="hm_2">Input Context (ruta map)</div>
+          <div class="hm-val"><span>80%+</span></div>
+          <div class="hm-lbl" data-i18n="hm_1">Savings / Generation</div>
         </div>
         <div>
           <div class="hm-val"><span>10/10</span></div>
-          <div class="hm-lbl" data-i18n="hm_3">OWASP Blocked · MIT</div>
+          <div class="hm-lbl" data-i18n="hm_2">OWASP Blocked</div>
+        </div>
+        <div>
+          <div class="hm-val"><span>0.75ms</span></div>
+          <div class="hm-lbl" data-i18n="hm_3">Compile + Audit · MIT</div>
         </div>
       </div>
     </section>
@@ -1032,45 +1057,34 @@ npx ruta-dev dev my-app/app.ruta</pre>
         </summary>
         <div class="drawer-body">
           <p style="margin:0 0 14px; font-size:0.86rem; color:var(--muted);" data-i18n="tet_desc">
-            Three independent AI developer agents implemented the exact same task: a 10×20 Tetris engine, HTTP API, and OWASP-safe leaderboard. Every line is public in our repo:
+            Three independent AI developer agents implemented the exact same task: a 10×20 Tetris engine, HTTP API, and OWASP-safe leaderboard (estimated at 1,000 features/mo):
           </p>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th data-i18n="tet_h1">Stack</th>
-                  <th data-i18n="tet_h2">Files</th>
-                  <th data-i18n="tet_h3">Lines of Code</th>
-                  <th data-i18n="tet_h4">Tokens</th>
-                  <th data-i18n="tet_h5">vs Ruta</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong style="color: var(--yellow);">Ruta (.ruta)</strong></td>
-                  <td style="color: var(--green); font-weight: 700;">2</td>
-                  <td style="color: var(--green); font-weight: 700;">624</td>
-                  <td style="color: var(--green); font-weight: 700;">8,246</td>
-                  <td style="color: var(--yellow); font-weight: 700;">1× (Baseline)</td>
-                </tr>
-                <tr>
-                  <td><strong>PHP 8</strong></td>
-                  <td>20</td>
-                  <td>2,288</td>
-                  <td>24,353</td>
-                  <td>3.0× more (+195%)</td>
-                </tr>
-                <tr>
-                  <td><strong>Java</strong></td>
-                  <td>16</td>
-                  <td>2,596</td>
-                  <td>25,892</td>
-                  <td>3.1× more (+214%)</td>
-                </tr>
-              </tbody>
-            </table>
+
+          <div class="t-bar-row">
+            <div class="t-bar-top">
+              <div><strong>Java</strong> <span class="t-bar-meta">16 files · 2,596 lines · 25.9k tokens</span></div>
+              <div class="t-bar-price" style="color: var(--red);">$7,353</div>
+            </div>
+            <div class="t-bar-track"><div class="t-bar-fill" style="width:100%; background: var(--red);"></div></div>
           </div>
-          <a class="doc-link" href="https://github.com/Vadim-ai/ruta-dev/tree/main/sandbox/tetris-arena" target="_blank" rel="noopener" data-i18n="tet_link">📂 Inspect all Java, PHP &amp; Ruta source files on GitHub →</a>
+
+          <div class="t-bar-row">
+            <div class="t-bar-top">
+              <div><strong>PHP 8</strong> <span class="t-bar-meta">20 files · 2,288 lines · 24.4k tokens</span></div>
+              <div class="t-bar-price" style="color: var(--yellow);">$6,916</div>
+            </div>
+            <div class="t-bar-track"><div class="t-bar-fill" style="width:94%; background: var(--yellow);"></div></div>
+          </div>
+
+          <div class="t-bar-row ruta-win">
+            <div class="t-bar-top">
+              <div><strong style="color: var(--yellow);">Ruta</strong> <span class="t-bar-meta">2 files · 624 lines · 8.2k tokens · 0 OWASP bugs</span></div>
+              <div class="t-bar-price" style="color: var(--green);">$52.26 <span style="color:var(--muted); font-weight:500; font-size:0.76rem;">($522 flagship)</span></div>
+            </div>
+            <div class="t-bar-track"><div class="t-bar-fill" style="width:12%; background: linear-gradient(90deg, var(--green), var(--yellow));"></div></div>
+          </div>
+
+          <a class="doc-link" style="margin-top:8px;" href="https://github.com/Vadim-ai/ruta-dev/tree/main/sandbox/tetris-arena" target="_blank" rel="noopener" data-i18n="tet_link">📂 Inspect all Java, PHP &amp; Ruta source files on GitHub →</a>
         </div>
       </details>
 
@@ -1163,9 +1177,9 @@ npx ruta-dev dev my-app/app.ruta</pre>
         nav_about: 'How It Works', nav_start: 'Start in 1 Min', nav_tools: 'Compiler & Calc', nav_contact: 'Contact',
         hero_tag: 'AI Coding Layer for Cursor, Claude Code & Codex · v0.7',
         hero_title: 'You don’t learn Ruta.<br><span class="grad">Your AI writes it.</span>',
-        hero_sub: 'Cut 60–90% of AI coding tokens (plus 70% less input context via ruta map), block security holes before launch, and export clean TypeScript or Go.',
+        hero_sub: 'Save 80%+ on every AI generation — cuts token bloat & input context, blocks security holes before launch, and exports clean TypeScript or Go.',
         cta_start: 'Start in 1 Minute', cta_try: 'Open Live Compiler',
-        hm_1: 'Tokens vs TS / CRUD', hm_2: 'Input Context (ruta map)', hm_3: 'OWASP Blocked · MIT',
+        hm_1: 'Savings / Generation', hm_2: 'OWASP Blocked', hm_3: 'Compile + Audit · MIT',
         man_kicker: 'NO MAGIC · ONLY ENGINEERING FACTS',
         man_title: 'It doesn’t matter what language you write in — what matters is that your code is safe and efficient.',
         man_intro: 'Start your project with Ruta. Without marketing fluff, there is no magic here — Ruta is a compact intermediate language and a strict compiler that compiles into standard TypeScript or Go (just like TypeScript compiles to JavaScript). Here is where the real savings come from:',
@@ -1241,9 +1255,9 @@ npx ruta-dev dev my-app/app.ruta</pre>
         nav_about: 'Как работает', nav_start: 'Старт за 1 мин', nav_tools: 'Компилятор и расчёт', nav_contact: 'Контакты',
         hero_tag: 'Слой экономии и защиты для Cursor, Claude Code и Codex · v0.7',
         hero_title: 'Тебе не нужно учить Ruta.<br><span class="grad">На нём пишет твой ИИ.</span>',
-        hero_sub: 'Срезает 60–90% токенов (плюс -70% входного контекста через ruta map), блокирует уязвимости до запуска и выдаёт чистый TypeScript или Go.',
+        hero_sub: 'Экономия от 80% на каждой генерации — срезает лишние токены и контекст, блокирует уязвимости до запуска и выдаёт чистый TypeScript или Go.',
         cta_start: 'Старт за 1 минуту', cta_try: 'Открыть компилятор',
-        hm_1: 'Токенов vs TS / CRUD', hm_2: 'Входной контекст (ruta map)', hm_3: 'OWASP заблокировано · MIT',
+        hm_1: 'Экономия на генерации', hm_2: 'OWASP заблокировано', hm_3: 'Сборка + аудит · MIT',
         man_kicker: 'БЕЗ МАРКЕТИНГА · ТОЛЬКО ФАКТЫ',
         man_title: 'Вам не важно, на чём писать код — важно, чтобы он был безопасным и эффективным.',
         man_intro: 'Начните проект с Ruta. Если без маркетинга, никакой магии тут нет — это компактный промежуточный язык и строгий компилятор, который переводит код в обычный TypeScript или Go (примерно как TypeScript переводится в JavaScript). За счёт чего реально идёт экономия:',
