@@ -435,13 +435,19 @@
     }
     .pane-head select {
       width: auto;
-      padding: 4px 10px;
+      padding: 5px 10px;
       font-size: 0.75rem;
       font-family: var(--mono);
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background-color: #221540;
+      border: 1px solid rgba(255, 255, 255, 0.24);
       color: #ffffff;
+      color-scheme: dark;
       border-radius: 8px;
+      cursor: pointer;
+    }
+    .pane-head select option {
+      background-color: #160c2e;
+      color: #f5f3ff;
     }
     .tok-badge { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; }
     .tok-badge.raw { color: #fda4af; }
@@ -984,7 +990,8 @@
     .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
     .control label { display: flex; justify-content: space-between; font-size: 0.79rem; color: var(--muted); margin-bottom: 8px; }
     .control label strong { color: var(--purple); }
-    .control select { width: 100%; background: var(--surface); color: var(--text); border: 1px solid var(--border-strong); border-radius: 10px; padding: 8px 10px; font-size: 0.82rem; }
+    .control select { width: 100%; background: var(--surface); color: var(--text); color-scheme: light; border: 1px solid var(--border-strong); border-radius: 10px; padding: 8px 10px; font-size: 0.82rem; cursor: pointer; }
+    .control select option { background: #ffffff; color: #111827; }
     input[type="range"] { width: 100%; accent-color: var(--purple); }
     .toggle-row { display: flex; align-items: center; gap: 10px; font-size: 0.82rem; cursor: pointer; }
     .toggle-row input { width: 16px; height: 16px; accent-color: var(--purple); }
