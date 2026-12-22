@@ -132,6 +132,62 @@ export function mapPolyglotSource(source, label, ext) {
   return out.join('\n');
 }
 
+function compactOutsideStrings(line) {
+  let out = '';
+  let quote = null;
+  let escaped = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (quote) {
+      out += ch;
+      if (escaped) { escaped = false; continue; }
+      if (ch === '\\') { escaped = true; continue; }
+      if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === '`') {
+      quote = ch;
+      out += ch;
+      continue;
+    }
+    // Strip inline // comments outside strings (skip http:// or https://)
+    if (ch === '/' && line[i + 1] === '/' && (i === 0 || line[i - 1] !== ':')) {
+      break;
+    }
+    out += ch;
+  }
+  // Compact spaces around punctuation outside strings
+  let res = '';
+  quote = null;
+  escaped = false;
+  const trimmed = out.trim();
+  for (let i = 0; i < trimmed.length; i++) {
+    const ch = trimmed[i];
+    if (quote) {
+      res += ch;
+      if (escaped) { escaped = false; continue; }
+      if (ch === '\\') { escaped = true; continue; }
+      if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === '`') {
+      quote = ch;
+      res += ch;
+      continue;
+    }
+    if (ch === ' ' || ch === '\t') {
+      const prev = res[res.length - 1] || '';
+      const next = trimmed[i + 1] || '';
+      if (!next || next === ' ' || next === '\t') continue;
+      if (',;({[=+-*/<>!&|:'.includes(prev) || ',;)}]=+-*/<>!&|:'.includes(next)) continue;
+      res += ' ';
+      continue;
+    }
+    res += ch;
+  }
+  return res;
+}
+
 export function cleanSource(source, label = 'module.ts') {
   const ext = getExt(label);
   const indentSignificant = ext === '.py' || ext === '.ruta';
@@ -149,16 +205,13 @@ export function cleanSource(source, label = 'module.ts') {
     if (indentSignificant && trimmed.startsWith('#') && !trimmed.startsWith('#!')) continue;
 
     if (indentSignificant) {
-      // Preserve relative indentation using 1 space per 2/4-space level
       const leading = raw.match(/^\s*/)[0].replace(/\t/g, '  ').length;
       const level = Math.round(leading / 2);
-      out.push(' '.repeat(level) + trimmed);
+      const body = compactOutsideStrings(trimmed);
+      if (body) out.push(' '.repeat(level) + body);
     } else {
-      // Collapse indentation & redundant whitespace outside strings
-      const compact = trimmed
-        .replace(/\s+([;,){\]])/g, '$1')
-        .replace(/([({\[])\s+/g, '$1');
-      out.push(compact);
+      const compact = compactOutsideStrings(trimmed);
+      if (compact) out.push(compact);
     }
   }
 

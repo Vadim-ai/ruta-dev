@@ -1966,7 +1966,7 @@ npx ruta-dev init my-app</pre>
         drop_title: 'Drop any code file here to compress it',
         drop_sub: 'Python, TypeScript, JS, PHP, Java, Go, or .ruta · Runs 100% locally in your browser (0 bytes uploaded)',
         drop_btn: 'Choose File', paste_btn: 'Paste Code', ex_lbl: 'Or try an instant example:', back_drop: '← New File',
-        mp_copy: 'Copy AI Map', mp_out_lbl: 'Clean AI Context Map (ruta map)',
+        mp_copy: 'Copy Clean Code', mp_out_lbl: 'Cleaned & Compressed Code (100% logic kept)',
         mp_mode_map: 'Context Map', mp_mode_clean: 'Clean Code (100% logic)',
         mp_cli_tip: 'Whole repo locally: <code>npx ruta-dev map .</code> · Benchmarks: Java <strong>-94%</strong>, PHP <strong>-94%</strong>',
         cta_connect: 'Connect MCP in 60s →',
@@ -2077,7 +2077,7 @@ npx ruta-dev init my-app</pre>
         drop_title: 'Перетащи любой файл с кодом, чтобы сжать его',
         drop_sub: 'Python, TypeScript, JS, PHP, Java, Go или .ruta · Работает на 100% в браузере (0 байт на серверы)',
         drop_btn: 'Выбрать файл', paste_btn: 'Вставить код', ex_lbl: 'Или попробуй готовый пример:', back_drop: '← Другой файл',
-        mp_copy: 'Скопировать карту', mp_out_lbl: 'Чистая карта для ИИ (ruta map)',
+        mp_copy: 'Скопировать код', mp_out_lbl: 'Очищенный и сжатый код (100% логики)',
         mp_mode_map: 'Карта проекта', mp_mode_clean: 'Сжатый код (100% логики)',
         mp_cli_tip: 'Весь проект локально: <code>npx ruta-dev map .</code> · Замеры: Java <strong>-94%</strong>, PHP <strong>-94%</strong>',
         cta_connect: 'Подключить MCP за 60с →',
@@ -2394,12 +2394,12 @@ func GetUser(ctx context.Context, rawID string, db UsersReader) (*User, error) {
       const src = mapEditor.value;
       const file = mapLangSelect.value || 'service.ts';
       try {
-        const res = mapSource(src, file, { mode: 'auto' });
+        const res = mapSource(src, file, { mode: 'clean' });
         mapOutput.textContent = res.map;
         if (mapModeLabel) {
-          mapModeLabel.textContent = res.mode === 'clean'
-            ? (lang === 'ru' ? 'Сжатый код для ИИ (авто · 100% логики)' : 'Clean AI Code (auto · 100% logic)')
-            : (lang === 'ru' ? 'Чистая карта проекта для ИИ (авто)' : 'Clean AI Context Map (auto)');
+          mapModeLabel.textContent = lang === 'ru'
+            ? 'Очищенный и сжатый код (100% логики)'
+            : 'Cleaned & Compressed Code (100% logic kept)';
         }
         mapRawBadge.textContent = lang === 'ru'
           ? `${res.fullTokens} ток · ${res.fullLines} стр`
