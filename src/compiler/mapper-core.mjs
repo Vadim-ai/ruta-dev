@@ -284,7 +284,7 @@ export function convertToRuta(source, label = 'module.ts') {
       .replace(/^(?:func|function|def)\s+(?:\([^)]+\)\s*)?(\w+\s*\([^)]*\)).*/, 'fn $1:')
       .replace(/^(?:void|int|double|float|boolean|bool|String|string|char|array|Promise<[^>]+>)\s+(\w+\s*\([^)]*\)).*/, 'fn $1:')
       .replace(/^switch\s*\(?([^{:]+?)\)?$/, 'match $1:')
-      .replace(/^case\s+(.+):?$/, '$1:')
+      .replace(/^case\s+([^:]+):?$/, '$1:')
       .replace(/^default:?$/, '_:')
       .replace(/^if\s*\((.+)\)$/, 'if $1:')
       .replace(/^if\s+([^:]+)$/, 'if $1:')
