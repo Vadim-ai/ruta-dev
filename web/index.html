@@ -1844,6 +1844,14 @@ npx ruta-dev init my-app</pre>
               <h4 data-i18n="fq4_q">What libraries &amp; adapters are built in?</h4>
               <p data-i18n="fq4_a">Zero-dep stdlib: <code>parse.*</code>, <code>sanitize.*</code>, <code>crypto.*</code>, <code>jwt.*</code>, <code>cache</code>, <code>queue</code> + adapters for PostgreSQL/Supabase, Next.js/Hono, and Express.</p>
             </div>
+            <div class="faq-item">
+              <h4 data-i18n="fq2_q">What makes Ruta’s syntax &amp; variables special?</h4>
+              <p data-i18n="fq2_a">Python-like 2-space indentation (no <code>{}</code> or <code>;</code>), variables without <code>let</code>/<code>const</code> noise (<code>id = parse.uuid(raw)?</code>), a security header (<code>uses</code>, <code>limit</code>, <code>require</code>), and <code>Untrusted&lt;T&gt;</code> taint checks.</p>
+            </div>
+            <div class="faq-item">
+              <h4 data-i18n="fq3_q">What do I do with the compressed / .ruta code next?</h4>
+              <p data-i18n="fq3_a">In <strong>Same Language</strong> mode, copy &amp; paste it straight into ChatGPT, Claude, or Cursor. In <strong>.ruta</strong> mode, connect Ruta MCP so your AI writes new features in <code>.ruta</code> (-60–80% tokens) and auto-exports clean TypeScript or Go.</p>
+            </div>
           </div>
         </div>
       </details>
@@ -2054,6 +2062,10 @@ npx ruta-dev init my-app</pre>
         fq1_a: 'Class hierarchies confuse AI agents and waste tokens. Ruta follows Go/Rust: data (<code>type</code>) and functions (<code>fn</code>) stay separate.',
         fq4_q: 'What libraries & adapters are built in?',
         fq4_a: 'Zero-dep stdlib: <code>parse.*</code>, <code>sanitize.*</code>, <code>crypto.*</code>, <code>jwt.*</code>, <code>cache</code>, <code>queue</code> + adapters for PostgreSQL/Supabase, Next.js/Hono, and Express.',
+        fq2_q: 'What makes Ruta’s syntax & variables special?',
+        fq2_a: 'Python-like 2-space indentation (no <code>{}</code> or <code>;</code>), variables without <code>let</code>/<code>const</code> noise (<code>id = parse.uuid(raw)?</code>), a security header (<code>uses</code>, <code>limit</code>, <code>require</code>), and <code>Untrusted&lt;T&gt;</code> taint checks.',
+        fq3_q: 'What do I do with the compressed / .ruta code next?',
+        fq3_a: 'In <strong>Same Language</strong> mode, copy &amp; paste it straight into ChatGPT, Claude, or Cursor. In <strong>.ruta</strong> mode, connect Ruta MCP so your AI writes new features in <code>.ruta</code> (-60–80% tokens) and auto-exports clean TypeScript or Go.',
 
         pre_api: 'Safe API', pre_crud: 'CRUD (-90%)', pre_sqli: 'SQL Injection', pre_owasp: 'XSS + SSRF + Path', pre_leak: 'Secret Leak', pre_hook: 'Stripe Webhook',
         ctrl_src: 'Dataset', ctrl_tasks: 'Tasks / month', ctrl_price: 'Flagship LLM ($/1M)',
@@ -2167,6 +2179,10 @@ npx ruta-dev init my-app</pre>
         fq1_a: 'Иерархии классов путают ИИ-агентов и сжигают токены. В Ruta стиль Go/Rust: данные (<code>type</code>) и функции (<code>fn</code>) разделены.',
         fq4_q: 'Какие библиотеки и адаптеры уже встроены?',
         fq4_a: 'Stdlib без зависимостей: <code>parse.*</code>, <code>sanitize.*</code>, <code>crypto.*</code>, <code>jwt.*</code>, <code>cache</code>, <code>queue</code> + адаптеры для PostgreSQL/Supabase, Next.js/Hono и Express.',
+        fq2_q: 'В чём особенность синтаксиса и как объявляются переменные?',
+        fq2_a: 'Отступы как в Python (без <code>{}</code> и <code>;</code>), переменные без <code>let</code>/<code>const</code> (<code>id = parse.uuid(raw)?</code>), «паспорт безопасности» в шапке (<code>uses</code>, <code>limit</code>, <code>require</code>) и защита ввода <code>Untrusted&lt;T&gt;</code>.',
+        fq3_q: 'Что делать со сжатым или переведённым в .ruta кодом дальше?',
+        fq3_a: 'В режиме <strong>«Тот же язык»</strong> просто скопируйте и вставьте код в ChatGPT, Claude или Cursor. В режиме <strong>«В язык .ruta»</strong> подключите Ruta MCP — ИИ будет писать новые фичи на <code>.ruta</code> (-60–80% токенов) с авто-экспортом в чистый TypeScript или Go.',
 
         pre_api: 'Безопасный API', pre_crud: 'CRUD (-90%)', pre_sqli: 'SQL-инъекция', pre_owasp: 'XSS + SSRF + Path', pre_leak: 'Утечка ключа', pre_hook: 'Stripe Webhook',
         ctrl_src: 'Датасет', ctrl_tasks: 'Задач / мес', ctrl_price: 'Флагман LLM ($/1M)',
