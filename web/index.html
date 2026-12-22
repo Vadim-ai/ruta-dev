@@ -531,6 +531,25 @@
     .faq-item p { margin: 0; font-size: 0.84rem; color: var(--muted); line-height: 1.55; }
     .faq-item code { color: var(--text); font-family: var(--mono); font-size: 0.78rem; }
 
+    /* Research & Tests Drawer (Tetris Arena) */
+    .arena-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .arena-headline { font-size: 1rem; font-weight: 700; color: var(--text); }
+    .arena-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .arena-scales { display: inline-flex; gap: 6px; background: rgba(5, 2, 10, 0.7); border: 1px solid var(--border); border-radius: 999px; padding: 3px; }
+    .arena-scale-btn { background: transparent; border: none; color: var(--muted); padding: 5px 12px; border-radius: 999px; cursor: pointer; font-size: 0.76rem; font-weight: 600; font-family: var(--sans); }
+    .arena-scale-btn.active { background: rgba(250, 204, 21, 0.16); color: var(--yellow); }
+    .arena-bars { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .arena-bar-card { background: rgba(5, 2, 10, 0.55); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; }
+    .arena-bar-card.win { border-color: rgba(168, 85, 247, 0.55); background: linear-gradient(135deg, rgba(168, 85, 247, 0.12), rgba(52, 211, 153, 0.06)); }
+    .arena-bar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.82rem; }
+    .arena-bar-meta { color: var(--muted); font-size: 0.78rem; }
+    .arena-bar-cost { font-family: var(--mono); font-weight: 700; }
+    .arena-bar-track { height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); overflow: hidden; margin-top: 8px; }
+    .arena-bar-fill { height: 100%; border-radius: 999px; }
+    .arena-takeaways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+    @media (max-width: 740px) { .arena-takeaways { grid-template-columns: 1fr; } }
+    .arena-note { font-size: 0.78rem; color: var(--muted); margin-top: -8px; }
+
     /* Contact & Donate */
     .contact-grid {
       display: grid;
@@ -854,7 +873,116 @@ npx ruta-dev dev my-app/app.ruta</pre>
         </div>
       </details>
 
-      <!-- Drawer 3: For Tech Leads — Benchmarks, Python/Java Comparison & Roadmap -->
+      <!-- Drawer 3: Research & Sandbox Tests (Tetris Arena: Java vs PHP vs Ruta) -->
+      <details id="researchDrawer" class="drawer">
+        <summary>
+          <div>
+            <div class="drawer-title" data-i18n="dr5_t">🧪 Research &amp; Tests: Tetris Arena (Java vs PHP 8 vs Ruta)</div>
+            <div class="drawer-sub" data-i18n="dr5_s">3 parallel AI agents built the same Tetris engine + leaderboard API: tokens, security &amp; real $ cost</div>
+          </div>
+          <span class="drawer-chevron" data-i18n="dr_open">Open ▾</span>
+        </summary>
+        <div class="drawer-body">
+          <div class="arena-top">
+            <div>
+              <div class="arena-headline" data-i18n="ar_head">Tetris for 5 Cents: Why Vibe-Coders Pick Ruta</div>
+              <div class="arena-sub" data-i18n="ar_sub">10×20 board, 7 tetrominoes, wall kicks, line clearing, scoring + SQLi-safe leaderboard API</div>
+            </div>
+            <div class="arena-scales" role="tablist">
+              <button class="arena-scale-btn" data-ar-scale="1" data-i18n="ar_s1">1 task</button>
+              <button class="arena-scale-btn active" data-ar-scale="100" data-i18n="ar_s100">100 / mo</button>
+              <button class="arena-scale-btn" data-ar-scale="1000" data-i18n="ar_s1000">1,000 / mo</button>
+            </div>
+          </div>
+
+          <div class="arena-bars">
+            <div class="arena-bar-card">
+              <div class="arena-bar-row">
+                <div><strong>Java 11+</strong> <span class="arena-bar-meta" data-i18n="ar_java_m">16 files · 2,612 lines · 25,892 tokens</span></div>
+                <div class="arena-bar-cost" id="arCostJava" style="color: var(--red);">$735.33</div>
+              </div>
+              <div class="arena-bar-track"><div class="arena-bar-fill" style="width: 100%; background: var(--red);"></div></div>
+            </div>
+            <div class="arena-bar-card">
+              <div class="arena-bar-row">
+                <div><strong>PHP 8</strong> <span class="arena-bar-meta" data-i18n="ar_php_m">20 files · 2,308 lines · 24,353 tokens</span></div>
+                <div class="arena-bar-cost" id="arCostPhp" style="color: var(--yellow);">$691.63</div>
+              </div>
+              <div class="arena-bar-track"><div class="arena-bar-fill" style="width: 94%; background: var(--yellow);"></div></div>
+            </div>
+            <div class="arena-bar-card win">
+              <div class="arena-bar-row">
+                <div>
+                  <strong style="color: var(--purple-soft);">Ruta v0.6</strong>
+                  <span class="arena-bar-meta" data-i18n="ar_ruta_m">2 files · 626 lines · 8,246 tokens · ✔ 9/9 tests</span>
+                </div>
+                <div class="arena-bar-cost">
+                  <span id="arCostRuta" style="color: var(--green);">$5.23</span>
+                  <span id="arCostRutaFlag" class="arena-bar-meta" style="margin-left: 6px;">($52.26 flagship)</span>
+                </div>
+              </div>
+              <div class="arena-bar-track"><div class="arena-bar-fill" style="width: 32%; background: linear-gradient(90deg, var(--purple-soft), var(--green));"></div></div>
+            </div>
+          </div>
+
+          <div class="arena-takeaways">
+            <div class="faq-item">
+              <h4 data-i18n="ar_t1_h">1. Up to 140× Cheaper</h4>
+              <p data-i18n="ar_t1_p">3× fewer tokens plus fast-model downscaling ($0.5/$1.5) instead of burning flagship API budgets.</p>
+            </div>
+            <div class="faq-item">
+              <h4 data-i18n="ar_t2_h">2. Security Holes Won’t Compile</h4>
+              <p data-i18n="ar_t2_p">SQLi, XSS, unbounded loops, and undeclared DB/env access are blocked by <code>ruta check</code> before launch.</p>
+            </div>
+            <div class="faq-item">
+              <h4 data-i18n="ar_t3_h">3. AI Keeps Full Context</h4>
+              <p data-i18n="ar_t3_p">2 compact files instead of 16–20: the agent doesn’t get lost, passes 9/9 inline tests, and emits clean TypeScript.</p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="ar_th1">Stack</th>
+                  <th data-i18n="ar_th2">Lines (src / total)</th>
+                  <th data-i18n="ar_th3">Tokens (src / total)</th>
+                  <th data-i18n="ar_th4">Security &amp; Verification</th>
+                  <th data-i18n="ar_th5">100 tasks ($5/$15)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Java 11+</strong></td>
+                  <td>2,088 / 2,612</td>
+                  <td>18,955 / 25,892</td>
+                  <td data-i18n="ar_sec_java">PreparedStatement, regex, 5s timeout, rate limit · manual discipline (no auth/CORS)</td>
+                  <td style="font-family: var(--mono); color: var(--red);">$735.33</td>
+                </tr>
+                <tr>
+                  <td><strong>PHP 8</strong></td>
+                  <td>1,908 / 2,308</td>
+                  <td>17,585 / 24,353</td>
+                  <td data-i18n="ar_sec_php">PDO prepared, regex, 5s timeout, CORS &amp; opt. API key · manual discipline</td>
+                  <td style="font-family: var(--mono); color: var(--yellow);">$691.63</td>
+                </tr>
+                <tr>
+                  <td><strong style="color: var(--purple-soft);">Ruta v0.6</strong></td>
+                  <td><strong>526 / 626</strong></td>
+                  <td><strong>6,588 / 8,246</strong></td>
+                  <td data-i18n="ar_sec_ruta">Compile-time taint (11 sources), $1..$6 SQL, db.read/write caps, 500ms AbortSignal · ✔ 9/9 tests</td>
+                  <td style="font-family: var(--mono); color: var(--green);"><strong>$5.23</strong> <span class="arena-bar-meta">($52.26)</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="arena-note" data-i18n="ar_note">
+            Honest note: Java &amp; PHP were audited statically (no JDK/PHP on test host); Ruta passed <code>ruta check --json</code> (0 errors), 9/9 tests, and compiled to 897-line TypeScript. Model: <code>src/compiler/metrics.mjs</code> ($5/$15 flagship vs $0.5/$1.5 downscaling).
+          </div>
+        </div>
+      </details>
+
+      <!-- Drawer 4: For Tech Leads — Benchmarks, Python/Java Comparison & Roadmap -->
       <details id="techDrawer" class="drawer">
         <summary>
           <div>
@@ -893,6 +1021,59 @@ npx ruta-dev dev my-app/app.ruta</pre>
           </div>
         </div>
       </details>
+      <!-- Drawer 3b: Live Case Study — 3 AI Agents Built Tetris (Java vs PHP vs Ruta) -->
+      <details id="tetrisDrawer" class="drawer">
+        <summary>
+          <div>
+            <div class="drawer-title" data-i18n="dr5_t">🎮 Case Study: 3 AI Agents Built Tetris (Java vs PHP vs Ruta)</div>
+            <div class="drawer-sub" data-i18n="dr5_s">Real multi-agent arena: 2 files &amp; -68% tokens vs Java (16 files) and -66% vs PHP (20 files)</div>
+          </div>
+          <span class="drawer-chevron" data-i18n="dr_open">Open ▾</span>
+        </summary>
+        <div class="drawer-body">
+          <p style="margin:0 0 14px; font-size:0.86rem; color:var(--muted);" data-i18n="tet_desc">
+            Three independent AI developer agents implemented the exact same task: a 10×20 Tetris engine, HTTP API, and OWASP-safe leaderboard. Every line is public in our repo:
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="tet_h1">Stack</th>
+                  <th data-i18n="tet_h2">Files</th>
+                  <th data-i18n="tet_h3">Lines of Code</th>
+                  <th data-i18n="tet_h4">Tokens</th>
+                  <th data-i18n="tet_h5">vs Ruta</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong style="color: var(--yellow);">Ruta (.ruta)</strong></td>
+                  <td style="color: var(--green); font-weight: 700;">2</td>
+                  <td style="color: var(--green); font-weight: 700;">624</td>
+                  <td style="color: var(--green); font-weight: 700;">8,246</td>
+                  <td style="color: var(--yellow); font-weight: 700;">1× (Baseline)</td>
+                </tr>
+                <tr>
+                  <td><strong>PHP 8</strong></td>
+                  <td>20</td>
+                  <td>2,288</td>
+                  <td>24,353</td>
+                  <td>3.0× more (+195%)</td>
+                </tr>
+                <tr>
+                  <td><strong>Java</strong></td>
+                  <td>16</td>
+                  <td>2,596</td>
+                  <td>25,892</td>
+                  <td>3.1× more (+214%)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <a class="doc-link" href="https://github.com/Vadim-ai/ruta-dev/tree/main/sandbox/tetris-arena" target="_blank" rel="noopener" data-i18n="tet_link">📂 Inspect all Java, PHP &amp; Ruta source files on GitHub →</a>
+        </div>
+      </details>
+
       <!-- Drawer 4: FAQ (Syntax, OOP, Variables & Libraries) -->
       <details id="faqDrawer" class="drawer">
         <summary>
@@ -1011,6 +1192,30 @@ npx ruta-dev dev my-app/app.ruta</pre>
         dr2_s: 'Updated with v0.7 token optimizations: -70% input context, minified MCP & 4-line CRUD',
         dr3_t: '📊 For Tech Leads: 10-Task Benchmarks, Roadmap (95%) & Releases',
         dr3_s: 'Reproducible AgentCost Bench results (Ruta vs TypeScript vs Python) + version history',
+        dr5_t: '🎮 Case Study: 3 AI Agents Built Tetris (Java vs PHP vs Ruta)',
+        dr5_s: 'Real multi-agent arena: 2 files & -68% tokens vs Java (16 files) and -66% vs PHP (20 files)',
+        tet_desc: 'Three independent AI developer agents implemented the exact same task: a 10×20 Tetris engine, HTTP API, and OWASP-safe leaderboard. Every line is public in our repo:',
+        tet_h1: 'Stack', tet_h2: 'Files', tet_h3: 'Lines of Code', tet_h4: 'Tokens', tet_h5: 'vs Ruta',
+        tet_link: '📂 Inspect all Java, PHP & Ruta source files on GitHub →',
+        dr5_t: '🧪 Research & Tests: Tetris Arena (Java vs PHP 8 vs Ruta)',
+        dr5_s: '3 parallel AI agents built the same Tetris engine + leaderboard API: tokens, security & real $ cost',
+        ar_head: 'Tetris for 5 Cents: Why Vibe-Coders Pick Ruta',
+        ar_sub: '10×20 board, 7 tetrominoes, wall kicks, line clearing, scoring + SQLi-safe leaderboard API',
+        ar_s1: '1 task', ar_s100: '100 / mo', ar_s1000: '1,000 / mo',
+        ar_java_m: '16 files · 2,612 lines · 25,892 tokens',
+        ar_php_m: '20 files · 2,308 lines · 24,353 tokens',
+        ar_ruta_m: '2 files · 626 lines · 8,246 tokens · ✔ 9/9 tests',
+        ar_t1_h: '1. Up to 140× Cheaper',
+        ar_t1_p: '3× fewer tokens plus fast-model downscaling ($0.5/$1.5) instead of burning flagship API budgets.',
+        ar_t2_h: '2. Security Holes Won’t Compile',
+        ar_t2_p: 'SQLi, XSS, unbounded loops, and undeclared DB/env access are blocked by <code>ruta check</code> before launch.',
+        ar_t3_h: '3. AI Keeps Full Context',
+        ar_t3_p: '2 compact files instead of 16–20: the agent doesn’t get lost, passes 9/9 inline tests, and emits clean TypeScript.',
+        ar_th1: 'Stack', ar_th2: 'Lines (src / total)', ar_th3: 'Tokens (src / total)', ar_th4: 'Security & Verification', ar_th5: '100 tasks ($5/$15)',
+        ar_sec_java: 'PreparedStatement, regex, 5s timeout, rate limit · manual discipline (no auth/CORS)',
+        ar_sec_php: 'PDO prepared, regex, 5s timeout, CORS & opt. API key · manual discipline',
+        ar_sec_ruta: 'Compile-time taint (11 sources), $1..$6 SQL, db.read/write caps, 500ms AbortSignal · ✔ 9/9 tests',
+        ar_note: 'Honest note: Java & PHP were audited statically (no JDK/PHP on test host); Ruta passed <code>ruta check --json</code> (0 errors), 9/9 tests, and compiled to 897-line TypeScript. Model: <code>src/compiler/metrics.mjs</code> ($5/$15 flagship vs $0.5/$1.5 downscaling).',
         dr4_t: '❓ FAQ: Syntax, Variables, Libraries & Why No OOP',
         dr4_s: 'Plain-language answers on how Ruta works under the hood',
         fq1_q: 'Does Ruta have OOP (classes & inheritance)?',
@@ -1065,6 +1270,30 @@ npx ruta-dev dev my-app/app.ruta</pre>
         dr2_s: 'Обновлён под v0.7: -70% входного контекста, сжатый MCP и CRUD в 4 строки',
         dr3_t: '📊 Для техлидов: Бенчмарк 10 задач, Roadmap (95%) и релизы',
         dr3_s: 'Воспроизводимые замеры AgentCost Bench (Ruta vs TypeScript vs Python) и история версий',
+        dr5_t: '🎮 Кейс: 3 ИИ-агента написали Тетрис (Java vs PHP vs Ruta)',
+        dr5_s: 'Реальный эксперимент: 2 файла и -68% токенов против Java (16 файлов) и -66% против PHP (20 файлов)',
+        tet_desc: 'Три независимых ИИ-агента выполнили одну и ту же задачу: движок Тетриса 10×20, HTTP API и защищённую таблицу рекордов. Весь код открыт в репозитории:',
+        tet_h1: 'Язык', tet_h2: 'Файлов', tet_h3: 'Строк кода', tet_h4: 'Токенов', tet_h5: 'Против Ruta',
+        tet_link: '📂 Посмотреть весь код Java, PHP и Ruta на GitHub →',
+        dr5_t: '🧪 Исследования и тесты: Тетрис-арена (Java vs PHP 8 vs Ruta)',
+        dr5_s: '3 параллельных ИИ-агента написали один Тетрис + API рекордов: токены, безопасность и реальная цена в $',
+        ar_head: 'Тетрис за 5 центов: зачем вайбкодеру Ruta?',
+        ar_sub: 'Поле 10×20, 7 фигур, wall kicks, сгорание линий, очки + защищённый от SQLi API таблицы рекордов',
+        ar_s1: '1 фича', ar_s100: '100 / мес', ar_s1000: '1 000 / мес',
+        ar_java_m: '16 файлов · 2 612 строк · 25 892 токена',
+        ar_php_m: '20 файлов · 2 308 строк · 24 353 токена',
+        ar_ruta_m: '2 файла · 626 строк · 8 246 токенов · ✔ 9/9 тестов',
+        ar_t1_h: '1. Экономия до 140×',
+        ar_t1_p: 'В 3× меньше токенов + можно юзать быстрые модели ($0.5/$1.5) вместо сжигания бюджета на топ-моделях.',
+        ar_t2_h: '2. Дыры не компилятся',
+        ar_t2_p: 'SQLi, XSS, бесконечные циклы и лишний доступ к БД/секретам блокируются <code>ruta check</code> ещё до запуска.',
+        ar_t3_h: '3. ИИ не тупит',
+        ar_t3_p: '2 компактных файла вместо 16–20: нейронка держит весь проект в голове, сама проходит 9/9 тестов и выдаёт чистый TS.',
+        ar_th1: 'Стек', ar_th2: 'Строк (src / всего)', ar_th3: 'Токенов (src / всего)', ar_th4: 'Безопасность и тесты', ar_th5: '100 задач ($5/$15)',
+        ar_sec_java: 'PreparedStatement, regex, таймаут 5с, rate limit · ручная дисциплина (нет auth/CORS)',
+        ar_sec_php: 'PDO prepared, regex, таймаут 5с, CORS и опц. API-ключ · ручная дисциплина',
+        ar_sec_ruta: 'Compile-time taint (11 источников), $1..$6 SQL, права db.read/write, AbortSignal 500ms · ✔ 9/9 тестов',
+        ar_note: 'Честное примечание: Java и PHP проверены статическим аудитом (на хосте нет JDK/PHP); Ruta прошла <code>ruta check --json</code> (0 ошибок), 9/9 тестов и скомпилировалась в 897 строк TypeScript. Расчёт по <code>src/compiler/metrics.mjs</code> ($5/$15 флагман vs $0.5/$1.5 downscaling).',
         dr4_t: '❓ FAQ: Синтаксис, переменные, библиотеки и почему нет ООП',
         dr4_s: 'Простые ответы о том, как устроена Ruta внутри',
         fq1_q: 'Есть ли в Ruta ООП (классы и наследование)?',
@@ -1180,6 +1409,28 @@ route POST "/api/webhooks/stripe" -> handle_webhook`,
       document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b.dataset.lang === l));
       renderBenchTable();
       updateCalculator();
+      updateArenaCosts();
+    }
+
+    let arenaScale = '100';
+    const ARENA_COSTS = {
+      '1':    { java: '$7.35',     php: '$6.92',     ruta: '$0.05',  flagEn: '($0.52 flagship)',    flagRu: '($0.52 топ-модель)' },
+      '100':  { java: '$735.33',   php: '$691.63',   ruta: '$5.23',  flagEn: '($52.26 flagship)',   flagRu: '($52.26 топ-модель)' },
+      '1000': { java: '$7,353.33', php: '$6,916.25', ruta: '$52.26', flagEn: '($522.59 flagship)',  flagRu: '($522.59 топ-модель)' },
+    };
+    function updateArenaCosts() {
+      const c = ARENA_COSTS[arenaScale] || ARENA_COSTS['100'];
+      const j = document.getElementById('arCostJava');
+      const p = document.getElementById('arCostPhp');
+      const r = document.getElementById('arCostRuta');
+      const rf = document.getElementById('arCostRutaFlag');
+      if (j) j.textContent = c.java;
+      if (p) p.textContent = c.php;
+      if (r) r.textContent = c.ruta;
+      if (rf) rf.textContent = lang === 'ru' ? c.flagRu : c.flagEn;
+      document.querySelectorAll('.arena-scale-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.arScale === arenaScale);
+      });
     }
 
     function renderBenchTable() {
@@ -1318,6 +1569,10 @@ route POST "/api/webhooks/stripe" -> handle_webhook`,
       t.classList.add('active');
       currentTab = t.dataset.tab;
       renderOutput();
+    }));
+    document.querySelectorAll('.arena-scale-btn').forEach((b) => b.addEventListener('click', () => {
+      arenaScale = b.dataset.arScale;
+      updateArenaCosts();
     }));
 
     function bindCopy(btnId, textFn, i18nKey) {
