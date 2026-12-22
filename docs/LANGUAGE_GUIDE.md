@@ -1,6 +1,29 @@
-# Ruta v0.4 — Language Guide
+# Ruta v0.6 — Language Guide
 
-**Ruta** (`.ruta`) combines **Python** readability, **TypeScript** union/record types, **Go** explicit error handling, and **compile-time OWASP security**.
+**Ruta** (`.ruta`) combines **Python** readability, **TypeScript** union/record types, **Go** explicit error handling, **multi-file imports**, **business contracts (`require`/`ensure`)**, and **compile-time OWASP security**.
+
+---
+
+## 0. Multi-File Imports & Business Contracts (v0.6)
+
+Split large backends across multiple `.ruta` modules and enforce preconditions directly in function headers:
+
+```ruta
+import "./types.ruta"
+import { check_role } from "./auth.ruta"
+
+fn charge_order(amount: float, raw_id: Untrusted<str>) -> Result<Receipt, PayErr>
+  uses db.write<Orders>
+  require amount > 0
+  require amount <= 100000
+  limit time=500ms
+:
+  id = parse.uuid(raw_id)?
+  db.exec("UPDATE orders SET paid = $1 WHERE id = $2", amount, id)?
+  return { order_id: id, status: "paid" }
+```
+
+Use `npx ruta-dev lsp` for real-time OWASP diagnostics in VS Code, Cursor, Neovim, and Zed.
 
 ---
 

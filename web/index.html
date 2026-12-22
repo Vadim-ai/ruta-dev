@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RUTA — AI-Native Backend Language</title>
+  <title>RUTA — The Most Cost-Effective &amp; Secure Way to Build Backends with AI</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="apple-touch-icon" href="./favicon.svg" />
   <link rel="canonical" href="https://ruta-dev.space/" />
-  <meta name="description" content="The first AI-native backend language. Python syntax, TypeScript output, compile-time OWASP security, 10x lower LLM costs." />
+  <meta name="description" content="You don't learn Ruta — your AI writes it. Cut ~60% of LLM tokens, block SQLi/XSS/SSRF before launch, and compile to clean TypeScript or Go." />
   <style>
     :root {
       --bg: #05020a;
       --glass: rgba(255, 255, 255, 0.035);
-      --glass-strong: rgba(255, 255, 255, 0.06);
+      --glass-strong: rgba(255, 255, 255, 0.065);
       --border: rgba(255, 255, 255, 0.09);
       --border-glow: rgba(168, 85, 247, 0.45);
       --text: #f5f5f7;
-      --muted: #9898a6;
+      --muted: #9b9aa9;
       --purple: #a855f7;
       --purple-soft: #c084fc;
       --yellow: #facc15;
@@ -36,28 +36,27 @@
       margin: 0;
       font-family: var(--sans);
       background:
-        radial-gradient(60% 45% at 50% -10%, rgba(168, 85, 247, 0.28), transparent 70%),
-        radial-gradient(35% 30% at 82% 8%, rgba(250, 204, 21, 0.14), transparent 70%),
+        radial-gradient(60% 42% at 50% -10%, rgba(168, 85, 247, 0.28), transparent 70%),
+        radial-gradient(35% 28% at 82% 8%, rgba(250, 204, 21, 0.13), transparent 70%),
         radial-gradient(45% 40% at 15% 65%, rgba(126, 34, 206, 0.14), transparent 70%),
         var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
     }
-
     a { color: inherit; text-decoration: none; }
 
-    /* Apple-style Sticky Glass Nav */
+    /* Sticky Apple-Style Glass Nav */
     .nav-wrap {
       position: sticky;
       top: 0;
       z-index: 50;
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
-      background: rgba(5, 2, 10, 0.72);
+      background: rgba(5, 2, 10, 0.74);
       border-bottom: 1px solid var(--border);
     }
     nav {
-      max-width: 1120px;
+      max-width: 1060px;
       margin: 0 auto;
       padding: 14px 24px;
       display: flex;
@@ -66,12 +65,18 @@
       gap: 16px;
     }
     .logo {
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       display: flex;
       align-items: center;
       gap: 10px;
+    }
+    .logo-mark {
+      width: 28px;
+      height: 28px;
+      display: block;
+      filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.3));
     }
     .ver-pill {
       font-size: 0.68rem;
@@ -82,56 +87,6 @@
       border: 1px solid rgba(250, 204, 21, 0.35);
       padding: 2px 8px;
       border-radius: 999px;
-      margin-left: 2px;
-    }
-    .docs-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 20px;
-    }
-    .doc-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: var(--glass);
-      border: 1px solid var(--border);
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text);
-      transition: all 0.15s ease;
-    }
-    .doc-link:hover { border-color: var(--yellow); color: var(--yellow); }
-    .ver-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
-    }
-    .ver-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      border-radius: 12px;
-      background: var(--glass);
-      border: 1px solid var(--border);
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-    .ver-chip.latest {
-      border-color: rgba(250, 204, 21, 0.45);
-      color: var(--text);
-    }
-    .ver-chip strong { color: var(--yellow); font-family: var(--mono); }
-
-    .logo-mark {
-      width: 28px;
-      height: 28px;
-      display: block;
-      filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.32));
     }
     .nav-links {
       display: flex;
@@ -141,9 +96,8 @@
       color: var(--muted);
       font-weight: 500;
     }
-    .nav-links a { transition: color 0.15s ease; }
     .nav-links a:hover { color: var(--text); }
-    @media (max-width: 760px) { .nav-links { display: none; } }
+    @media (max-width: 740px) { .nav-links { display: none; } }
 
     .lang-switch {
       display: inline-flex;
@@ -161,7 +115,6 @@
       padding: 4px 10px;
       border-radius: 999px;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
     .lang-btn.active {
       background: var(--yellow);
@@ -169,60 +122,17 @@
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1060px;
       margin: 0 auto;
-      padding: 0 24px 96px;
+      padding: 0 24px 88px;
     }
 
-    /* Ultra-minimalist Apple Futuristic Hero */
+    /* Ultra-Clean Airy Hero (Zero Code Wall) */
     .hero {
-      position: relative;
       text-align: center;
-      padding: 86px 0 56px;
-      max-width: 820px;
+      padding: 96px 0 64px;
+      max-width: 740px;
       margin: 0 auto;
-    }
-    /* Concrete Hero Before/After Proof Card */
-    .hero-proof {
-      margin: 0 auto 36px;
-      max-width: 860px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      text-align: left;
-    }
-    @media (max-width: 720px) { .hero-proof { grid-template-columns: 1fr; } }
-    .hp-box {
-      background: rgba(14, 7, 26, 0.85);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-      backdrop-filter: blur(18px);
-    }
-    .hp-box.ruta-side {
-      border-color: rgba(250, 204, 21, 0.45);
-      box-shadow: 0 10px 40px rgba(250, 204, 21, 0.08);
-    }
-    .hp-head {
-      padding: 9px 14px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-    .hp-head strong { color: var(--yellow); }
-    .hp-head .ts-tag { color: var(--green); font-weight: 700; }
-    .hp-box pre {
-      margin: 0;
-      padding: 13px 15px;
-      font-family: var(--mono);
-      font-size: 0.74rem;
-      line-height: 1.5;
-      color: #eae6f5;
-      overflow-x: auto;
     }
     .hero-tag {
       display: inline-flex;
@@ -230,7 +140,6 @@
       gap: 8px;
       font-size: 0.78rem;
       font-weight: 600;
-      letter-spacing: 0.02em;
       color: var(--yellow);
       background: rgba(250, 204, 21, 0.08);
       border: 1px solid rgba(250, 204, 21, 0.28);
@@ -239,24 +148,23 @@
       margin-bottom: 24px;
     }
     .hero h1 {
-      font-size: clamp(2.6rem, 6vw, 4.4rem);
+      font-size: clamp(2.5rem, 6vw, 4.3rem);
       font-weight: 700;
-      line-height: 1.04;
+      line-height: 1.05;
       letter-spacing: -0.045em;
       margin: 0 0 20px;
     }
     .hero h1 .grad {
-      background: linear-gradient(95deg, #ffffff 10%, var(--yellow) 52%, var(--purple-soft) 95%);
+      background: linear-gradient(95deg, #ffffff 10%, var(--yellow) 54%, var(--purple-soft) 95%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .hero p {
-      font-size: clamp(1.05rem, 2vw, 1.25rem);
-      font-weight: 400;
+      font-size: clamp(1.04rem, 2vw, 1.2rem);
       color: var(--muted);
-      letter-spacing: -0.015em;
-      margin: 0 auto 36px;
-      max-width: 580px;
+      letter-spacing: -0.012em;
+      margin: 0 auto 34px;
+      max-width: 600px;
     }
     .hero-actions {
       display: flex;
@@ -283,7 +191,7 @@
       background: var(--yellow);
       color: #0b0414;
       border-color: transparent;
-      box-shadow: 0 0 32px rgba(250, 204, 21, 0.28);
+      box-shadow: 0 0 32px rgba(250, 204, 21, 0.26);
     }
     .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
     .btn-glass {
@@ -295,53 +203,35 @@
 
     .hero-metrics {
       display: inline-grid;
-      grid-template-columns: repeat(3, minmax(110px, 1fr));
+      grid-template-columns: repeat(3, minmax(120px, 1fr));
       gap: 28px;
       padding-top: 28px;
       border-top: 1px solid var(--border);
     }
-    .hm-val {
-      font-size: 1.55rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--text);
-    }
+    .hm-val { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.03em; }
     .hm-val span { color: var(--yellow); }
-    .hm-lbl {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .hm-lbl { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
 
     /* Section Spacing */
-    .section {
-      padding-top: 72px;
-    }
+    .section { padding-top: 56px; }
     .section-head {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-end;
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
     .section-head h2 {
       margin: 0;
-      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-size: clamp(1.45rem, 3vw, 2rem);
       font-weight: 700;
       letter-spacing: -0.035em;
     }
-    .section-head .sub {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-top: 4px;
-    }
+    .section-head .sub { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
 
-    /* Expanded No-Hype About Ruta Section */
+    /* About Ruta (No Magic, Only Facts) */
     .manifesto {
-      margin: 0 auto 48px;
-      max-width: 960px;
-      text-align: left;
       background: linear-gradient(160deg, rgba(168, 85, 247, 0.1), rgba(250, 204, 21, 0.04));
       border: 1px solid rgba(168, 85, 247, 0.32);
       border-radius: 26px;
@@ -359,15 +249,14 @@
     }
     .manifesto h2 {
       margin: 0 0 12px;
-      font-size: clamp(1.3rem, 2.7vw, 1.85rem);
+      font-size: clamp(1.28rem, 2.6vw, 1.8rem);
       font-weight: 700;
       letter-spacing: -0.03em;
       line-height: 1.22;
-      color: var(--text);
     }
     .manifesto-intro {
       margin: 0 0 24px;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       color: var(--muted);
       line-height: 1.6;
     }
@@ -391,401 +280,19 @@
       color: var(--yellow);
       margin-bottom: 6px;
     }
-    .fact-item h3 {
-      margin: 0 0 6px;
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--text);
-      letter-spacing: -0.015em;
-    }
-    .fact-item p {
-      margin: 0;
-      font-size: 0.85rem;
-      color: var(--muted);
-      line-height: 1.55;
-    }
+    .fact-item h3 { margin: 0 0 6px; font-size: 0.98rem; font-weight: 700; }
+    .fact-item p { margin: 0; font-size: 0.85rem; color: var(--muted); line-height: 1.55; }
     .manifesto-summary {
       background: rgba(250, 204, 21, 0.08);
       border: 1px solid rgba(250, 204, 21, 0.3);
       border-radius: 14px;
       padding: 14px 18px;
       font-size: 0.9rem;
-      color: var(--text);
       line-height: 1.55;
     }
     .manifesto-summary strong { color: var(--yellow); }
 
-    /* Feedback / Contact Card */
-    .contact-card {
-      margin-top: 28px;
-      background: var(--glass);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 26px 32px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 18px;
-    }
-    .contact-card h3 { margin: 0 0 4px; font-size: 1.15rem; letter-spacing: -0.02em; }
-    .contact-card p { margin: 0; color: var(--muted); font-size: 0.88rem; }
-
-    /* Audience Cards (Built for how you ship) */
-    .aud-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-    @media (max-width: 900px) { .aud-grid { grid-template-columns: 1fr; } }
-    .aud-card {
-      background: linear-gradient(165deg, rgba(255, 255, 255, 0.055), rgba(168, 85, 247, 0.05));
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-    .aud-card:hover {
-      border-color: rgba(250, 204, 21, 0.45);
-      transform: translateY(-2px);
-    }
-    .aud-tag {
-      display: inline-block;
-      align-self: flex-start;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--yellow);
-      background: rgba(250, 204, 21, 0.1);
-      border: 1px solid rgba(250, 204, 21, 0.3);
-      padding: 4px 11px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    .aud-card h3 {
-      margin: 0 0 8px;
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-    }
-    .aud-lead {
-      margin: 0 0 14px;
-      font-size: 0.9rem;
-      color: var(--text);
-      font-weight: 500;
-    }
-    .aud-card ul {
-      margin: 0 0 20px;
-      padding-left: 17px;
-      color: var(--muted);
-      font-size: 0.84rem;
-    }
-    .aud-card li { margin-bottom: 7px; }
-    .aud-cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      background: var(--glass-strong);
-      border: 1px solid var(--border);
-      color: var(--yellow);
-      transition: all 0.15s ease;
-    }
-    .aud-cta:hover {
-      background: rgba(250, 204, 21, 0.14);
-      border-color: var(--yellow);
-    }
-
-    /* Roadmap Progress Bar */
-    .rm-progress-wrap {
-      margin-bottom: 20px;
-      background: var(--glass);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 18px;
-    }
-    .rm-progress-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-    .rm-progress-bar {
-      height: 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      overflow: hidden;
-    }
-    .rm-progress-fill {
-      width: 50%;
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--green), var(--yellow));
-      box-shadow: 0 0 14px rgba(250, 204, 21, 0.5);
-    }
-    .rm-card.done {
-      border-color: rgba(52, 211, 153, 0.38);
-      background: linear-gradient(160deg, rgba(52, 211, 153, 0.08), var(--glass));
-    }
-    .rm-card.done .rm-tag { color: var(--green); }
-
-    /* Minimal 6 USP Grid */
-    .usp-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-    @media (max-width: 860px) { .usp-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 560px) { .usp-grid { grid-template-columns: 1fr; } }
-    .usp-card {
-      background: var(--glass);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-    .usp-card:hover {
-      border-color: var(--border-glow);
-      background: var(--glass-strong);
-    }
-    .usp-dot {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--yellow);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-    .usp-card h3 {
-      margin: 0 0 6px;
-      font-size: 1.02rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-    }
-    .usp-card p {
-      margin: 0;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    /* Futuristic Playground */
-    .presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .preset-btn {
-      background: var(--glass);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 7px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 0.8rem;
-      font-weight: 600;
-      transition: all 0.15s ease;
-    }
-    .preset-btn:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.25); }
-    .preset-btn.active {
-      background: rgba(250, 204, 21, 0.14);
-      border-color: var(--yellow);
-      color: var(--yellow);
-    }
-    .preset-btn.danger-preset.active {
-      background: rgba(251, 113, 133, 0.14);
-      border-color: var(--red);
-      color: var(--red);
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    @media (max-width: 880px) { .grid-2 { grid-template-columns: 1fr; } }
-
-    .panel {
-      background: rgba(14, 8, 24, 0.8);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      overflow: hidden;
-      backdrop-filter: blur(18px);
-    }
-    .panel-header {
-      padding: 12px 18px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-    .tabs { display: flex; gap: 6px; }
-    .tab {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--muted);
-      padding: 4px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
-    .tab.active {
-      background: rgba(168, 85, 247, 0.22);
-      border-color: rgba(168, 85, 247, 0.5);
-      color: var(--text);
-    }
-
-    textarea#editor {
-      width: 100%;
-      min-height: 340px;
-      background: transparent;
-      color: #f5f5f7;
-      border: none;
-      padding: 18px;
-      font-family: var(--mono);
-      font-size: 0.84rem;
-      line-height: 1.6;
-      resize: vertical;
-      outline: none;
-      tab-size: 2;
-    }
-    pre#output {
-      margin: 0;
-      padding: 18px;
-      min-height: 340px;
-      max-height: 460px;
-      overflow: auto;
-      font-family: var(--mono);
-      font-size: 0.82rem;
-      line-height: 1.6;
-      white-space: pre-wrap;
-      word-break: break-word;
-      color: #e4e4ec;
-    }
-
-    .status-pill {
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 5px 12px;
-      border-radius: 999px;
-    }
-    .status-ok { background: rgba(52, 211, 153, 0.12); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.35); }
-    .status-err { background: rgba(251, 113, 133, 0.12); color: var(--red); border: 1px solid rgba(251, 113, 133, 0.35); }
-
-    .diag-list { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
-    .diag-item {
-      background: rgba(251, 113, 133, 0.08);
-      border: 1px solid rgba(251, 113, 133, 0.3);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.84rem;
-    }
-    .diag-code { color: var(--red); font-family: var(--mono); font-weight: 700; }
-    .diag-fix { color: var(--yellow); font-family: var(--mono); margin-top: 6px; font-size: 0.8rem; }
-
-    /* Calculator & Benchmarks */
-    .glass-card {
-      background: var(--glass);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 26px;
-      backdrop-filter: blur(18px);
-    }
-    .controls {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 18px;
-      margin-bottom: 24px;
-      padding-bottom: 22px;
-      border-bottom: 1px solid var(--border);
-    }
-    .control label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-    .control label strong { color: var(--yellow); }
-    select {
-      width: 100%;
-      background: rgba(5, 2, 10, 0.8);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 0.84rem;
-      font-family: var(--sans);
-    }
-    input[type="range"] { width: 100%; accent-color: var(--yellow); }
-    .toggle-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.84rem;
-      cursor: pointer;
-    }
-    .toggle-row input { width: 17px; height: 17px; accent-color: var(--yellow); }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-    @media (max-width: 820px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-    .kpi {
-      background: rgba(5, 2, 10, 0.55);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 18px;
-    }
-    .kpi .label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-    .kpi .value { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.03em; margin-top: 6px; }
-    .kpi .sub { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
-    .kpi.highlight {
-      border-color: rgba(250, 204, 21, 0.45);
-      background: linear-gradient(145deg, rgba(250, 204, 21, 0.12), rgba(168, 85, 247, 0.12));
-    }
-    .kpi.highlight .value { color: var(--yellow); }
-
-    .table-wrap {
-      overflow-x: auto;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      background: rgba(5, 2, 10, 0.5);
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.84rem;
-    }
-    th, td {
-      padding: 12px 16px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-    }
-    tr:last-child td { border-bottom: none; }
-    th {
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    /* 3 Steps — aligned equal-height cards */
+    /* 3 Steps — Equal Height Aligned */
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -803,15 +310,8 @@
       justify-content: space-between;
       gap: 14px;
     }
-    .step-top { display: flex; flex-direction: column; }
-    .step-num {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--yellow);
-      letter-spacing: 0.05em;
-      margin-bottom: 8px;
-    }
-    .step-card h3 { margin: 0 0 8px; font-size: 1.05rem; letter-spacing: -0.02em; }
+    .step-num { font-size: 0.72rem; font-weight: 700; color: var(--yellow); letter-spacing: 0.05em; margin-bottom: 8px; }
+    .step-card h3 { margin: 0 0 8px; font-size: 1.04rem; letter-spacing: -0.02em; }
     .step-card p { margin: 0 0 14px; font-size: 0.84rem; color: var(--muted); min-height: 42px; }
     .step-card pre {
       background: rgba(5, 2, 10, 0.75);
@@ -823,83 +323,230 @@
       line-height: 1.5;
       white-space: pre-wrap;
       margin: 0;
-      min-height: 86px;
+      min-height: 82px;
       color: #e4e4ec;
     }
-    .step-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      padding-top: 4px;
-    }
-
-    /* Roadmap */
-    .roadmap-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
-    @media (max-width: 900px) { .roadmap-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 540px) { .roadmap-grid { grid-template-columns: 1fr; } }
-    .rm-card {
-      background: var(--glass);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
-    }
-    .rm-card.live {
-      border-color: rgba(250, 204, 21, 0.45);
-      background: linear-gradient(160deg, rgba(250, 204, 21, 0.08), var(--glass));
-    }
-    .rm-tag {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      color: var(--purple-soft);
-      margin-bottom: 8px;
-      display: block;
-    }
-    .rm-card.live .rm-tag { color: var(--yellow); }
-    .rm-card h3 { margin: 0 0 10px; font-size: 0.98rem; letter-spacing: -0.02em; }
-    .rm-card ul { margin: 0; padding-left: 16px; color: var(--muted); font-size: 0.82rem; }
-    .rm-card li { margin-bottom: 5px; }
-
-    /* Minimal Donate */
-    .donate-card {
-      margin-top: 72px;
-      background: linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(250, 204, 21, 0.08));
-      border: 1px solid rgba(168, 85, 247, 0.4);
-      border-radius: 26px;
-      padding: 36px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 24px;
-    }
-    .donate-card h2 { margin: 0 0 8px; font-size: 1.65rem; letter-spacing: -0.03em; }
-    .donate-card p { margin: 0; color: var(--muted); max-width: 520px; font-size: 0.92rem; }
-    .donate-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
+    .step-actions { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 4px; }
     .copy-btn {
       background: var(--glass-strong);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 6px 12px;
+      padding: 6px 13px;
       font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
     }
     .copy-btn:hover { border-color: var(--yellow); color: var(--yellow); }
 
+    .docs-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .doc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .doc-link:hover { border-color: var(--yellow); color: var(--yellow); }
+
+    /* Sleek Expandable Drawers (Compiler, Calculator, Tech Leads Benchmarks & Roadmap) */
+    .drawer {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+    .drawer[open] {
+      border-color: rgba(168, 85, 247, 0.45);
+      background: rgba(14, 7, 26, 0.65);
+    }
+    .drawer summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      user-select: none;
+    }
+    .drawer summary::-webkit-details-marker { display: none; }
+    .drawer-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .drawer-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .drawer-chevron {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--yellow);
+      background: rgba(250, 204, 21, 0.1);
+      border: 1px solid rgba(250, 204, 21, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .drawer-body {
+      padding: 0 24px 24px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+
+    /* Playground inside Drawer */
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; justify-content: space-between; }
+    .preset-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .preset-btn {
+      background: var(--glass);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .preset-btn.active { background: rgba(250, 204, 21, 0.14); border-color: var(--yellow); color: var(--yellow); }
+    .preset-btn.danger-preset.active { background: rgba(251, 113, 133, 0.14); border-color: var(--red); color: var(--red); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+    .panel { background: rgba(8, 3, 16, 0.85); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+    .panel-header {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .tabs { display: flex; gap: 6px; }
+    .tab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .tab.active { background: rgba(168, 85, 247, 0.24); border-color: rgba(168, 85, 247, 0.5); color: var(--text); }
+    textarea#editor {
+      width: 100%;
+      min-height: 300px;
+      background: transparent;
+      color: #f5f5f7;
+      border: none;
+      padding: 14px;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      resize: vertical;
+      outline: none;
+      tab-size: 2;
+    }
+    pre#output {
+      margin: 0;
+      padding: 14px;
+      min-height: 300px;
+      max-height: 420px;
+      overflow: auto;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #e4e4ec;
+    }
+    .status-pill { font-size: 0.74rem; font-weight: 600; padding: 4px 11px; border-radius: 999px; }
+    .status-ok { background: rgba(52, 211, 153, 0.12); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.35); }
+    .status-err { background: rgba(251, 113, 133, 0.12); color: var(--red); border: 1px solid rgba(251, 113, 133, 0.35); }
+    .diag-list { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .diag-item { background: rgba(251, 113, 133, 0.08); border: 1px solid rgba(251, 113, 133, 0.3); border-radius: 12px; padding: 12px; font-size: 0.82rem; }
+    .diag-code { color: var(--red); font-family: var(--mono); font-weight: 700; }
+    .diag-fix { color: var(--yellow); font-family: var(--mono); margin-top: 6px; font-size: 0.78rem; }
+
+    /* Calculator inside Drawer */
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+    .control label { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); margin-bottom: 8px; }
+    .control label strong { color: var(--yellow); }
+    select { width: 100%; background: rgba(5, 2, 10, 0.85); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 0.82rem; font-family: var(--sans); }
+    input[type="range"] { width: 100%; accent-color: var(--yellow); }
+    .toggle-row { display: flex; align-items: center; gap: 10px; font-size: 0.82rem; cursor: pointer; }
+    .toggle-row input { width: 16px; height: 16px; accent-color: var(--yellow); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    @media (max-width: 780px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi { background: rgba(5, 2, 10, 0.6); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+    .kpi .label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi .value { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.03em; margin-top: 5px; }
+    .kpi .sub { font-size: 0.76rem; color: var(--muted); margin-top: 3px; }
+    .kpi.highlight { border-color: rgba(250, 204, 21, 0.45); background: linear-gradient(145deg, rgba(250, 204, 21, 0.12), rgba(168, 85, 247, 0.12)); }
+    .kpi.highlight .value { color: var(--yellow); }
+
+    /* Tables & Roadmap inside Tech-Lead Drawer */
+    .table-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid var(--border); background: rgba(5, 2, 10, 0.55); margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+    tr:last-child td { border-bottom: none; }
+    th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .rm-progress-top { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 600; margin-bottom: 8px; }
+    .rm-progress-bar { height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-bottom: 16px; }
+    .rm-progress-fill { width: 90%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--green), var(--yellow)); }
+    .ver-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ver-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 10px; background: rgba(5, 2, 10, 0.6); border: 1px solid var(--border); font-size: 0.76rem; color: var(--muted); }
+    .ver-chip.latest { border-color: rgba(250, 204, 21, 0.45); color: var(--text); }
+    .ver-chip strong { color: var(--yellow); font-family: var(--mono); }
+
+    /* Contact & Donate */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 56px;
+    }
+    @media (max-width: 780px) { .contact-grid { grid-template-columns: 1fr; } }
+    .bottom-card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .bottom-card.donate {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(250, 204, 21, 0.08));
+      border-color: rgba(168, 85, 247, 0.4);
+    }
+    .bottom-card h3 { margin: 0 0 6px; font-size: 1.2rem; letter-spacing: -0.02em; }
+    .bottom-card p { margin: 0; color: var(--muted); font-size: 0.88rem; }
+    .bottom-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
     footer {
-      margin-top: 72px;
-      padding-top: 24px;
+      margin-top: 64px;
+      padding-top: 22px;
       border-top: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
@@ -935,11 +582,10 @@
       </a>
       <div class="nav-links">
         <a href="#about" data-i18n="nav_about">How It Works</a>
-        <a href="#audience" data-i18n="nav_who">For Who</a>
-        <a href="#playground" data-i18n="nav_compiler">Compiler</a>
-        <a href="#calculator" data-i18n="nav_calc">Benchmarks</a>
-        <a href="#quickstart" data-i18n="nav_start">Get Ruta / MCP</a>
+        <a href="#quickstart" data-i18n="nav_start">Start in 1 Min</a>
+        <a href="#tools" data-i18n="nav_tools">Compiler &amp; Calc</a>
         <a href="#contact" data-i18n="nav_contact">Contact</a>
+        <a href="https://github.com/Vadim-ai/ruta-dev" target="_blank" rel="noopener">GitHub</a>
       </div>
       <div class="lang-switch" aria-label="Language">
         <button class="lang-btn active" data-lang="en">EN</button>
@@ -949,75 +595,38 @@
   </div>
 
   <div class="container">
-    <!-- CONCRETE HERO WITH SIDE-BY-SIDE PROOF -->
+    <!-- 1. ULTRA-CLEAN HERO (ZERO CODE WALL) -->
     <section class="hero">
-      <div class="hero-tag" data-i18n="hero_tag">Strict Intermediate Compiler for AI Agents · v0.6</div>
+      <div class="hero-tag" data-i18n="hero_tag">AI Coding Layer for Cursor, Claude Code &amp; Codex · MIT</div>
       <h1 data-i18n="hero_title">You don’t learn Ruta.<br><span class="grad">Your AI writes it.</span></h1>
-      <p data-i18n="hero_sub">A compact middle layer between your LLM and your codebase: cuts ~60% of tokens, blocks SQLi / XSS / SSRF before launch, and compiles to clean TypeScript or Go.</p>
-
-      <!-- Concrete Side-by-Side Proof: 13 Lines Ruta -> 38 Lines Safe TypeScript -->
-      <div class="hero-proof">
-        <div class="hp-box ruta-side">
-          <div class="hp-head">
-            <span><strong>app.ruta</strong> · AI writes this</span>
-            <strong>13 lines · ~145 tokens</strong>
-          </div>
-          <pre>type User = { id: Uuid, name: str }
-
-fn get_user(raw_id: Untrusted&lt;str&gt;) -> Result&lt;User, Err&gt;
-  uses db.read&lt;Users&gt;
-  limit time=500ms
-:
-  id = parse.uuid(raw_id)?
-  row = db.one("SELECT id, name FROM users WHERE id = $1", id)?
-  return row ?? err(NotFound)
-
-route GET "/api/users/:id" -> get_user</pre>
-        </div>
-        <div class="hp-box">
-          <div class="hp-head">
-            <span class="ts-tag">✔ Compiled TypeScript (or Go)</span>
-            <span>38 lines · ~388 tokens</span>
-          </div>
-          <pre>// Auto-generated by Ruta compiler (0 LLM tokens):
-// ✔ Untrusted&lt;str&gt; verified via parse.uuid
-// ✔ Capability db.read&lt;Users&gt; enforced
-// ✔ AbortSignal.timeout(500) injected
-// ✔ Parameterized SQL ($1) — SQLi impossible
-// ✔ Explicit Result&lt;User, Err&gt; &amp; route export
-
-export async function get_user(raw_id, caps) { ... }
-export const routes = [{ method: "GET", ... }];</pre>
-        </div>
-      </div>
-
+      <p data-i18n="hero_sub">The most cost-effective and secure way to build a backend with AI: cuts ~60% of tokens, blocks security holes before launch, and exports clean TypeScript or Go.</p>
       <div class="hero-actions">
-        <a href="#playground" class="btn btn-primary" data-i18n="cta_try">Try Live Compiler</a>
-        <a href="#quickstart" class="btn btn-glass" data-i18n="cta_install">Install via npm</a>
+        <a href="#quickstart" class="btn btn-primary" data-i18n="cta_start">Start in 1 Minute</a>
+        <button class="btn btn-glass" id="openCompilerHeroBtn" data-i18n="cta_try">Open Live Compiler</button>
         <a href="https://github.com/Vadim-ai/ruta-dev" target="_blank" rel="noopener" class="btn btn-glass">GitHub ★</a>
       </div>
       <div class="hero-metrics">
         <div>
           <div class="hm-val"><span>-61%</span></div>
-          <div class="hm-lbl" data-i18n="hm_1">Tokens vs TS (10 tasks)</div>
+          <div class="hm-lbl" data-i18n="hm_1">Tokens vs TS</div>
         </div>
         <div>
           <div class="hm-val"><span>10/10</span></div>
-          <div class="hm-lbl" data-i18n="hm_2">OWASP Attacks Blocked</div>
+          <div class="hm-lbl" data-i18n="hm_2">OWASP Blocked</div>
         </div>
         <div>
           <div class="hm-val"><span>0.75ms</span></div>
-          <div class="hm-lbl" data-i18n="hm_3">Compile + Audit · MIT</div>
+          <div class="hm-lbl" data-i18n="hm_3">Compile + Audit</div>
         </div>
       </div>
     </section>
 
-    <!-- EXPANDED ABOUT RUTA (NO HYPE, ONLY FACTS) -->
+    <!-- 2. ABOUT RUTA (NO HYPE, ONLY FACTS) -->
     <section id="about" class="manifesto">
       <div class="manifesto-kicker" data-i18n="man_kicker">NO MAGIC · ONLY ENGINEERING FACTS</div>
       <h2 data-i18n="man_title">It doesn’t matter what language you write in — what matters is that your code is safe and efficient.</h2>
       <p class="manifesto-intro" data-i18n="man_intro">
-        Start your project with Ruta. Without marketing fluff, there is no magic here — Ruta is a compact intermediate language and a strict compiler that compiles into standard TypeScript or Go (much like TypeScript compiles to JavaScript). Here is where the real savings come from:
+        Start your project with Ruta. Without marketing fluff, there is no magic here — Ruta is a compact intermediate language and a strict compiler that compiles into standard TypeScript or Go (just like TypeScript compiles to JavaScript). Here is where the real savings come from:
       </p>
 
       <div class="facts-grid">
@@ -1048,227 +657,21 @@ export const routes = [{ method: "GET", ... }];</pre>
       </div>
     </section>
 
-    <!-- 3 AUDIENCE CARDS (BUILT FOR HOW YOU SHIP) -->
-    <section id="audience" class="section" style="padding-top: 24px;">
-      <div class="section-head">
-        <div>
-          <h2 data-i18n="aud_title">Built for how you actually ship with AI</h2>
-          <div class="sub" data-i18n="aud_sub">Whether you’re building your first MVP or running a production backend.</div>
-        </div>
-      </div>
-
-      <div class="aud-grid">
-        <div class="aud-card">
-          <div>
-            <span class="aud-tag" data-i18n="a1_tag">Safe MVP in a weekend</span>
-            <h3 data-i18n="a1_t">Vibe-Coders &amp; Indie Founders</h3>
-            <p class="aud-lead" data-i18n="a1_lead">Ship your backend fast — without hidden security holes.</p>
-            <ul>
-              <li data-i18n="a1_1">Build APIs &amp; payment handlers in half the code inside Cursor or Claude Code</li>
-              <li data-i18n="a1_2">Ruta automatically stops AI from leaving data-leak or database bugs behind</li>
-              <li data-i18n="a1_3">Works right out of the box and exports clean TypeScript you own</li>
-            </ul>
-          </div>
-          <a href="#quickstart" class="aud-cta" data-i18n="a1_cta">Get CLI + 1-Line Prompt →</a>
-        </div>
-
-        <div class="aud-card">
-          <div>
-            <span class="aud-tag" data-i18n="a2_tag">Lower LLM spend, faster shipping</span>
-            <h3 data-i18n="a2_t">Startups &amp; Product Teams</h3>
-            <p class="aud-lead" data-i18n="a2_lead">Cut your AI coding bill without slowing down.</p>
-            <ul>
-              <li data-i18n="a2_1">~60% fewer tokens per backend task — your AI context lasts much longer</li>
-              <li data-i18n="a2_2">AI fixes mistakes in 1–2 tries instead of looping 5–6 times</li>
-              <li data-i18n="a2_3">Safely use faster, cheaper AI models for everyday backend features</li>
-            </ul>
-          </div>
-          <a href="#quickstart" class="aud-cta" data-i18n="a2_cta">Download Free MCP Server →</a>
-        </div>
-
-        <div class="aud-card">
-          <div>
-            <span class="aud-tag" data-i18n="a3_tag">Zero vendor lock-in (MIT)</span>
-            <h3 data-i18n="a3_t">Backend Devs &amp; Tech Leads</h3>
-            <p class="aud-lead" data-i18n="a3_lead">Add strict guardrails to high-risk endpoints — zero rewrite.</p>
-            <ul>
-              <li data-i18n="a3_1">Use .ruta only where it matters: auth, webhooks, file exports, external APIs</li>
-              <li data-i18n="a3_2">Compile-time OWASP protection (Untrusted&lt;T&gt;) + explicit uses permissions &amp; timeouts</li>
-              <li data-i18n="a3_3">Outputs readable, strict TypeScript into your existing repo — eject anytime</li>
-            </ul>
-          </div>
-          <a href="#playground" class="aud-cta" data-i18n="a3_cta">Test Compiler &amp; Eject to TS →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6 COMPACT USPs -->
-    <section class="usp-grid" style="margin-top: 28px;">
-      <div class="usp-card">
-        <div class="usp-dot">01 · Cost</div>
-        <h3 data-i18n="u1_t">10× Lower AI Bills</h3>
-        <p data-i18n="u1_d">60% fewer tokens, 1.5 retries instead of 4+, safe fast-LLM downscaling.</p>
-      </div>
-      <div class="usp-card">
-        <div class="usp-dot">02 · Security</div>
-        <h3 data-i18n="u2_t">Zero PHP-Class Bugs</h3>
-        <p data-i18n="u2_d">Untrusted&lt;T&gt; taint &amp; uses capabilities block SQLi, XSS &amp; SSRF at compile time.</p>
-      </div>
-      <div class="usp-card">
-        <div class="usp-dot">03 · Syntax</div>
-        <h3 data-i18n="u3_t">Python LLMs Know</h3>
-        <p data-i18n="u3_d">62% fewer lines. Built-in route, match, test. Zero boilerplate.</p>
-      </div>
-      <div class="usp-card">
-        <div class="usp-dot">04 · Agents</div>
-        <h3 data-i18n="u4_t">1-Step JSON Auto-Fix</h3>
-        <p data-i18n="u4_d">Exact machine-readable fix hints for Cursor, Claude Code &amp; Codex.</p>
-      </div>
-      <div class="usp-card">
-        <div class="usp-dot">05 · Speed</div>
-        <h3 data-i18n="u5_t">Zero Dependencies</h3>
-        <p data-i18n="u5_d">Node.js 20+ CLI and built-in MCP server ready in 2 minutes.</p>
-      </div>
-      <div class="usp-card">
-        <div class="usp-dot">06 · Freedom</div>
-        <h3 data-i18n="u6_t">100% Eject to TypeScript</h3>
-        <p data-i18n="u6_d">Compiles to clean, strict TypeScript. Zero vendor lock-in.</p>
-      </div>
-    </section>
-
-    <!-- LIVE COMPILER -->
-    <section id="playground" class="section">
-      <div class="section-head">
-        <div>
-          <h2 data-i18n="pg_title">Live Compiler</h2>
-          <div class="sub" data-i18n="pg_sub">Runs locally in your browser · Test OWASP blocks in real time</div>
-        </div>
-        <div id="statusPill" class="status-pill status-ok">✔ Compiled safely</div>
-      </div>
-
-      <div class="presets">
-        <button class="preset-btn active" data-preset="safe_api" data-i18n="pre_api">Safe API</button>
-        <button class="preset-btn danger-preset" data-preset="sqli" data-i18n="pre_sqli">SQL Injection</button>
-        <button class="preset-btn danger-preset" data-preset="owasp" data-i18n="pre_owasp">XSS + SSRF + Path</button>
-        <button class="preset-btn danger-preset" data-preset="cap_leak" data-i18n="pre_leak">Secret Leak</button>
-        <button class="preset-btn" data-preset="webhook" data-i18n="pre_hook">Stripe Webhook</button>
-      </div>
-
-      <div class="grid-2">
-        <div class="panel">
-          <div class="panel-header">
-            <span>app.ruta</span>
-            <span id="elTokenBadge" style="color: var(--yellow); font-family: var(--mono);">0 tokens</span>
-          </div>
-          <textarea id="editor" spellcheck="false"></textarea>
-        </div>
-
-        <div class="panel">
-          <div class="panel-header">
-            <div class="tabs">
-              <button class="tab active" data-tab="ts">TypeScript</button>
-              <button class="tab" data-tab="go">Go</button>
-              <button class="tab" data-tab="json">Agent JSON</button>
-              <button class="tab" data-tab="audit">Audit</button>
-            </div>
-            <span id="tsTokenBadge" style="font-family: var(--mono);">0 TS tokens</span>
-          </div>
-          <div id="outputContainer"><pre id="output"></pre></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- BENCHMARKS & 10x CALCULATOR -->
-    <section id="calculator" class="section">
-      <div class="section-head">
-        <div>
-          <h2 data-i18n="calc_title">Sandbox Benchmarks &amp; 10× Calculator</h2>
-          <div class="sub" data-i18n="calc_sub">Measured on real tasks: Ruta vs production TypeScript + Zod</div>
-        </div>
-      </div>
-
-      <div class="glass-card">
-        <div class="controls">
-          <div class="control">
-            <label><span data-i18n="ctrl_src">Dataset</span></label>
-            <select id="benchSelect">
-              <option value="avg" data-i18n="opt_avg">Sandbox Average (-60% tokens)</option>
-              <option value="user_api" data-i18n="opt_api">User Auth &amp; DB API (-63%)</option>
-              <option value="stripe_webhook" data-i18n="opt_hook">Stripe Webhook (-61%)</option>
-              <option value="rbac_notify" data-i18n="opt_rbac">RBAC + Notify (-55%)</option>
-              <option value="live" data-i18n="opt_live">Live Editor Code</option>
-            </select>
-          </div>
-          <div class="control">
-            <label><span data-i18n="ctrl_tasks">Tasks / month</span> <strong id="tasksVal">1,000</strong></label>
-            <input id="tasksSlider" type="range" min="100" max="10000" step="100" value="1000" />
-          </div>
-          <div class="control">
-            <label><span data-i18n="ctrl_price">Flagship LLM ($/1M)</span> <strong id="flagshipVal">$5 / $15</strong></label>
-            <input id="priceSlider" type="range" min="2" max="15" step="1" value="5" />
-          </div>
-          <div class="control" style="display:flex; align-items:center;">
-            <label class="toggle-row" style="margin:0; color:var(--text);">
-              <input id="downscaleToggle" type="checkbox" checked />
-              <span data-i18n="ctrl_ds"><strong>Model Downscaling</strong> (fast LLM + compiler)</span>
-            </label>
-          </div>
-        </div>
-
-        <div class="kpi-grid">
-          <div class="kpi">
-            <div class="label" data-i18n="k1">Tokens</div>
-            <div class="value" id="kpiCompression">-60%</div>
-            <div class="sub" id="kpiTokensSub">167 vs 415</div>
-          </div>
-          <div class="kpi">
-            <div class="label" data-i18n="k2">TS / Py / Go</div>
-            <div class="value" id="kpiTradCost">$0</div>
-            <div class="sub" data-i18n="k2_s">/ month</div>
-          </div>
-          <div class="kpi">
-            <div class="label">Ruta</div>
-            <div class="value" id="kpiElCost" style="color: var(--purple-soft);">$0</div>
-            <div class="sub" data-i18n="k3_s">/ month</div>
-          </div>
-          <div class="kpi highlight">
-            <div class="label" data-i18n="k4">Savings</div>
-            <div class="value" id="kpiFactor">×10+</div>
-            <div class="sub" id="kpiSavedSub">Saves $0 / mo</div>
-          </div>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th data-i18n="th_task">Sandbox Task</th>
-                <th data-i18n="th_lines">Lines (Ruta vs TS)</th>
-                <th data-i18n="th_tokens">Tokens (Ruta vs TS)</th>
-                <th data-i18n="th_red">Saved</th>
-              </tr>
-            </thead>
-            <tbody id="benchBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3 SIMPLE STEPS / HOW TO GET RUTA & MCP -->
+    <!-- 3. START IN 1 MINUTE (3 CLEAN STEPS) -->
     <section id="quickstart" class="section">
       <div class="section-head">
         <div>
-          <h2 data-i18n="qs_title">How to Get Ruta &amp; MCP (3 Steps)</h2>
-          <div class="sub" data-i18n="qs_sub">100% free MIT open-source · Install in 2 minutes · Need team setup? Email vadim.phobia@gmail.com</div>
+          <h2 data-i18n="qs_title">Start in 1 Minute (3 Steps)</h2>
+          <div class="sub" data-i18n="qs_sub">Works on macOS, Windows &amp; Linux · Node.js 20+ · Zero dependencies</div>
         </div>
       </div>
 
       <div class="steps-grid">
         <div class="step-card">
-          <div class="step-top">
-            <div class="step-num" data-i18n="st1_num">STEP 01 · INSTALL &amp; RUN</div>
+          <div>
+            <div class="step-num" data-i18n="st1_num">STEP 01 · INSTALL</div>
             <h3 data-i18n="s1_t">One-Command Start (npm)</h3>
-            <p data-i18n="s1_d">No git clone needed — scaffold &amp; launch a live API in seconds (Node.js 20+):</p>
+            <p data-i18n="s1_d">Create a starter backend and launch a live API in seconds:</p>
             <pre id="installBox">npx ruta-dev init my-app
 npx ruta-dev dev my-app/app.ruta</pre>
           </div>
@@ -1276,11 +679,12 @@ npx ruta-dev dev my-app/app.ruta</pre>
             <button class="copy-btn" id="copyInstallBtn" data-i18n="s1_btn">Copy Command</button>
           </div>
         </div>
+
         <div class="step-card">
-          <div class="step-top">
+          <div>
             <div class="step-num" data-i18n="st2_num">STEP 02 · CONNECT AI</div>
-            <h3 data-i18n="s2_t">Connect MCP to Cursor / Claude</h3>
-            <p data-i18n="s2_d">Paste into your AI editor MCP config — your agent checks &amp; compiles automatically:</p>
+            <h3 data-i18n="s2_t">1-Line MCP for Cursor / Claude</h3>
+            <p data-i18n="s2_d">Paste once into your editor MCP config — your AI handles everything automatically:</p>
             <pre id="mcpBox">{
   "mcpServers": {
     "ruta": { "command": "npx", "args": ["-y", "ruta-dev", "mcp"] }
@@ -1293,178 +697,216 @@ npx ruta-dev dev my-app/app.ruta</pre>
           </div>
           <span id="agentPromptBox" style="display:none;">Write backend handlers in Ruta (.ruta), run `ruta check --json`, apply any `fix`, and compile to TypeScript.</span>
         </div>
+
         <div class="step-card">
-          <div class="step-top">
-            <div class="step-num" data-i18n="st3_num">STEP 03 · WATCH &amp; SHIP</div>
-            <h3 data-i18n="s3_t">Compile to Production TS</h3>
-            <p data-i18n="s3_d">Auto-compile on save (&lt;10ms) and mount into Postgres, Next.js, Hono or Express:</p>
-            <pre id="watchBox">npx ruta-dev watch my-app/app.ruta
-✔ -60% tokens · 0 OWASP bugs
-✔ Postgres &amp; Next.js adapters included</pre>
+          <div>
+            <div class="step-num" data-i18n="st3_num">STEP 03 · SHIP</div>
+            <h3 data-i18n="s3_t">Export Clean TypeScript or Go</h3>
+            <p data-i18n="s3_d">Auto-compile on save and plug into Postgres, Next.js, Hono, or Express:</p>
+            <pre>npx ruta-dev watch my-app/app.ruta
+✔ -61% tokens · 0 OWASP bugs
+✔ Zero vendor lock-in (MIT)</pre>
           </div>
           <div class="step-actions">
             <a class="copy-btn" href="https://github.com/Vadim-ai/ruta-dev/tree/main/docs" target="_blank" rel="noopener" data-i18n="s3_docs">Read Docs →</a>
-            <a class="copy-btn" href="mailto:vadim.phobia@gmail.com?subject=Ruta%20Enterprise%20Setup" data-i18n="s3_contact">Team Help</a>
+            <a class="copy-btn" href="https://www.npmjs.com/package/ruta-dev" target="_blank" rel="noopener">npm →</a>
           </div>
         </div>
       </div>
 
       <div class="docs-strip">
-        <a class="doc-link" href="https://www.npmjs.com/package/ruta-dev" target="_blank" rel="noopener">📦 npm: ruta-dev</a>
+        <a class="doc-link" href="https://www.npmjs.com/package/ruta-dev" target="_blank" rel="noopener">📦 npm: ruta-dev@0.6.0</a>
         <a class="doc-link" href="https://github.com/Vadim-ai/ruta-dev/blob/main/docs/GETTING_STARTED.md" target="_blank" rel="noopener" data-i18n="doc_gs">📘 Getting Started</a>
-        <a class="doc-link" href="https://github.com/Vadim-ai/ruta-dev/blob/main/docs/LANGUAGE_GUIDE.md" target="_blank" rel="noopener" data-i18n="doc_lg">📐 Language Guide v0.4</a>
+        <a class="doc-link" href="https://github.com/Vadim-ai/ruta-dev/blob/main/docs/LANGUAGE_GUIDE.md" target="_blank" rel="noopener" data-i18n="doc_lg">📐 Language Guide v0.6</a>
         <a class="doc-link" href="https://github.com/Vadim-ai/ruta-dev/blob/main/docs/SECURITY_ENTERPRISE.md" target="_blank" rel="noopener" data-i18n="doc_sec">🛡️ OWASP &amp; Enterprise</a>
-        <a class="doc-link" href="https://github.com/Vadim-ai/ruta-dev/blob/main/benchmark/REPORT.md" target="_blank" rel="noopener" data-i18n="doc_bench">📊 AgentCost Bench (10 Tasks)</a>
-        <a class="doc-link" href="https://github.com/Vadim-ai/ruta-dev/blob/main/skills/ruta/SKILL.md" target="_blank" rel="noopener" data-i18n="doc_sk">🤖 Agent SKILL.md</a>
+        <a class="doc-link" href="https://github.com/Vadim-ai/ruta-dev/blob/main/benchmark/REPORT.md" target="_blank" rel="noopener" data-i18n="doc_bench">📊 10-Task Benchmark</a>
       </div>
     </section>
 
-    <!-- COMPARISON -->
-    <section class="section">
+    <!-- 4. EXPANDABLE INTERACTIVE TOOLS (KEPT CLEAN & UNFOLDABLE IN 1 CLICK) -->
+    <section id="tools" class="section">
       <div class="section-head">
         <div>
-          <h2 data-i18n="cmp_title">Ruta vs Python vs Java</h2>
-          <div class="sub" data-i18n="cmp_sub">Designed for AI agents from day one</div>
+          <h2 data-i18n="tools_title">Interactive Tools &amp; Technical Details</h2>
+          <div class="sub" data-i18n="tools_sub">Click any block to open the live compiler, savings calculator, or 10-task benchmarks</div>
         </div>
       </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th data-i18n="cmp_h1">Criterion</th>
-              <th style="color: var(--yellow);">Ruta</th>
-              <th>Python</th>
-              <th>Java</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td data-i18n="c1">Tokens / endpoint</td>
-              <td style="color: var(--green); font-weight: 700;">~145 (1×)</td>
-              <td>~260 (1.8×)</td>
-              <td>~650+ (4.5×)</td>
-            </tr>
-            <tr>
-              <td data-i18n="c2">Type Safety</td>
-              <td style="color: var(--green); font-weight: 700;" data-i18n="c2_r">Strict (no any / null)</td>
-              <td data-i18n="c2_p">Dynamic</td>
-              <td data-i18n="c2_j">Static (NPE)</td>
-            </tr>
-            <tr>
-              <td data-i18n="c3">OWASP Security</td>
-              <td style="color: var(--green); font-weight: 700;" data-i18n="c3_r">Compile-time (Untrusted&lt;T&gt;)</td>
-              <td data-i18n="c3_p">Manual</td>
-              <td data-i18n="c3_j">Manual</td>
-            </tr>
-            <tr>
-              <td data-i18n="c4">Prompt Injection Guard</td>
-              <td style="color: var(--green); font-weight: 700;" data-i18n="c4_r">Capabilities (uses)</td>
-              <td data-i18n="c4_p">None</td>
-              <td data-i18n="c4_j">None</td>
-            </tr>
-            <tr>
-              <td data-i18n="c5">Setup</td>
-              <td style="color: var(--green); font-weight: 700;" data-i18n="c5_r">2 min (zero deps)</td>
-              <td data-i18n="c5_p">venv / pip</td>
-              <td data-i18n="c5_j">JDK + Gradle</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+
+      <!-- Drawer 1: Live Browser Compiler -->
+      <details id="compilerDrawer" class="drawer">
+        <summary>
+          <div>
+            <div class="drawer-title" data-i18n="dr1_t">⚡ Live Browser Compiler (TypeScript &amp; Go + OWASP Guard)</div>
+            <div class="drawer-sub" data-i18n="dr1_s">Test SQL injection blocking, Capability checks, and instant TS / Go output right in your browser</div>
+          </div>
+          <span class="drawer-chevron" data-i18n="dr_open">Open ▾</span>
+        </summary>
+        <div class="drawer-body">
+          <div class="presets">
+            <div class="preset-group">
+              <button class="preset-btn active" data-preset="safe_api" data-i18n="pre_api">Safe API</button>
+              <button class="preset-btn danger-preset" data-preset="sqli" data-i18n="pre_sqli">SQL Injection</button>
+              <button class="preset-btn danger-preset" data-preset="owasp" data-i18n="pre_owasp">XSS + SSRF + Path</button>
+              <button class="preset-btn danger-preset" data-preset="cap_leak" data-i18n="pre_leak">Secret Leak</button>
+              <button class="preset-btn" data-preset="webhook" data-i18n="pre_hook">Stripe Webhook</button>
+            </div>
+            <div id="statusPill" class="status-pill status-ok">✔ Compiled safely</div>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-header">
+                <span>app.ruta</span>
+                <span id="elTokenBadge" style="color: var(--yellow); font-family: var(--mono);">0 tokens</span>
+              </div>
+              <textarea id="editor" spellcheck="false"></textarea>
+            </div>
+            <div class="panel">
+              <div class="panel-header">
+                <div class="tabs">
+                  <button class="tab active" data-tab="ts">TypeScript</button>
+                  <button class="tab" data-tab="go">Go</button>
+                  <button class="tab" data-tab="json">Agent JSON</button>
+                  <button class="tab" data-tab="audit">Audit</button>
+                </div>
+                <span id="tsTokenBadge" style="font-family: var(--mono);">0 TS</span>
+              </div>
+              <div id="outputContainer"><pre id="output"></pre></div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- Drawer 2: 10x Savings Calculator -->
+      <details id="calcDrawer" class="drawer">
+        <summary>
+          <div>
+            <div class="drawer-title" data-i18n="dr2_t">💰 10× AI Savings Calculator (Real 10-Task Benchmark Data)</div>
+            <div class="drawer-sub" data-i18n="dr2_s">Estimate your monthly LLM savings across tasks, model pricing, and Model Downscaling</div>
+          </div>
+          <span class="drawer-chevron" data-i18n="dr_open">Open ▾</span>
+        </summary>
+        <div class="drawer-body">
+          <div class="controls">
+            <div class="control">
+              <label><span data-i18n="ctrl_src">Dataset</span></label>
+              <select id="benchSelect">
+                <option value="avg" data-i18n="opt_avg">10-Task Average (-61% tokens)</option>
+                <option value="01_user_auth_db" data-i18n="opt_api">User Lookup API (-57%)</option>
+                <option value="02_stripe_webhook" data-i18n="opt_hook">Stripe Webhook (-58%)</option>
+                <option value="05_ssrf_proxy" data-i18n="opt_ssrf">SSRF-Safe Proxy (-78%)</option>
+                <option value="live" data-i18n="opt_live">Live Editor Code</option>
+              </select>
+            </div>
+            <div class="control">
+              <label><span data-i18n="ctrl_tasks">Tasks / month</span> <strong id="tasksVal">1,000</strong></label>
+              <input id="tasksSlider" type="range" min="100" max="10000" step="100" value="1000" />
+            </div>
+            <div class="control">
+              <label><span data-i18n="ctrl_price">Flagship LLM ($/1M)</span> <strong id="flagshipVal">$5 / $15</strong></label>
+              <input id="priceSlider" type="range" min="2" max="15" step="1" value="5" />
+            </div>
+            <div class="control" style="display:flex; align-items:center;">
+              <label class="toggle-row" style="margin:0; color:var(--text);">
+                <input id="downscaleToggle" type="checkbox" checked />
+                <span data-i18n="ctrl_ds"><strong>Model Downscaling</strong> (fast LLM + compiler)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="label" data-i18n="k1">Tokens</div>
+              <div class="value" id="kpiCompression">-61%</div>
+              <div class="sub" id="kpiTokensSub">136 vs 343</div>
+            </div>
+            <div class="kpi">
+              <div class="label" data-i18n="k2">TS / Py / Go</div>
+              <div class="value" id="kpiTradCost">$0</div>
+              <div class="sub" data-i18n="k2_s">/ month</div>
+            </div>
+            <div class="kpi">
+              <div class="label">Ruta</div>
+              <div class="value" id="kpiElCost" style="color: var(--purple-soft);">$0</div>
+              <div class="sub" data-i18n="k3_s">/ month</div>
+            </div>
+            <div class="kpi highlight">
+              <div class="label" data-i18n="k4">Savings</div>
+              <div class="value" id="kpiFactor">×10+</div>
+              <div class="sub" id="kpiSavedSub">Saves $0 / mo</div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- Drawer 3: For Tech Leads — Benchmarks, Python/Java Comparison & Roadmap -->
+      <details id="techDrawer" class="drawer">
+        <summary>
+          <div>
+            <div class="drawer-title" data-i18n="dr3_t">📊 For Tech Leads: 10-Task Benchmarks, Roadmap (90%) &amp; Releases</div>
+            <div class="drawer-sub" data-i18n="dr3_s">Reproducible AgentCost Bench results (Ruta vs TypeScript vs Python) + version history</div>
+          </div>
+          <span class="drawer-chevron" data-i18n="dr_open">Open ▾</span>
+        </summary>
+        <div class="drawer-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="th_task">Benchmark Task</th>
+                  <th data-i18n="th_lines">Lines (Ruta / TS / Py)</th>
+                  <th data-i18n="th_tokens">Tokens (Ruta / TS / Py)</th>
+                  <th data-i18n="th_red">vs TS</th>
+                </tr>
+              </thead>
+              <tbody id="benchBody"></tbody>
+            </table>
+          </div>
+
+          <div class="rm-progress-top">
+            <span data-i18n="rm_prog_lbl">Progress to Enterprise v1.0 GA</span>
+            <span style="color: var(--yellow);">90% · v0.6.0 Live</span>
+          </div>
+          <div class="rm-progress-bar"><div class="rm-progress-fill"></div></div>
+
+          <div class="ver-bar">
+            <a class="ver-chip latest" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v0.6.0" target="_blank" rel="noopener"><strong>v0.6.0</strong> <span data-i18n="ver_6">Latest · Multi-file import, require/ensure &amp; LSP</span></a>
+            <a class="ver-chip" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v0.5.0" target="_blank" rel="noopener"><strong>v0.5.0</strong> <span data-i18n="ver_5">Go target, GBNF &amp; 10-task Bench</span></a>
+            <a class="ver-chip" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v0.4.0" target="_blank" rel="noopener"><strong>v0.4.0</strong> <span data-i18n="ver_4">ruta mcp, watch, Postgres &amp; Next.js</span></a>
+            <a class="ver-chip" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v0.3.0" target="_blank" rel="noopener"><strong>v0.3.0</strong> <span data-i18n="ver_3">ruta dev, test runner, stdlib &amp; VS Code</span></a>
+          </div>
+        </div>
+      </details>
     </section>
 
-    <!-- ROADMAP WITH LIVE PROGRESS -->
-    <section id="roadmap" class="section">
-      <div class="section-head">
+    <!-- 5. CONTACT & DONATE -->
+    <section id="contact" class="contact-grid">
+      <div class="bottom-card">
         <div>
-          <h2 data-i18n="rm_title">Roadmap &amp; Progress</h2>
-          <div class="sub" data-i18n="rm_sub">2 of 4 major milestones shipped — actively building toward v1.0</div>
+          <h3 data-i18n="ct_title">Feedback, Team Pilot &amp; Inquiries</h3>
+          <p data-i18n="ct_desc">Questions, bug reports, custom MCP setup, or team pilot requests — write directly to the creator:</p>
+        </div>
+        <div class="bottom-actions">
+          <a class="btn btn-primary" href="mailto:vadim.phobia@gmail.com?subject=Ruta%20Feedback%20%2F%20Inquiry">vadim.phobia@gmail.com</a>
+          <button class="copy-btn" id="copyEmailBtn" data-i18n="ct_copy">Copy Email</button>
         </div>
       </div>
 
-      <div class="rm-progress-wrap">
-        <div class="rm-progress-top">
-          <span data-i18n="rm_prog_lbl">Overall Progress to v1.0 Enterprise GA</span>
-          <span style="color: var(--yellow);">90% · v0.6.0 Live</span>
+      <div id="donate" class="bottom-card donate">
+        <div>
+          <h3 data-i18n="don_title">Support Open-Source Ruta</h3>
+          <p data-i18n="don_desc">100% free, MIT-licensed. Donations fund IDE plugins, OWASP compliance reports, and open AI benchmarks.</p>
         </div>
-        <div class="rm-progress-bar"><div class="rm-progress-fill" style="width:90%;"></div></div>
-      </div>
-
-      <div class="roadmap-grid">
-        <div class="rm-card done">
-          <span class="rm-tag" data-i18n="rm1_tag">✔ v0.2 · COMPLETED</span>
-          <h3 data-i18n="rm1_t">Core &amp; OWASP</h3>
-          <ul>
-            <li data-i18n="rm1_1">✔ Python syntax → TS</li>
-            <li data-i18n="rm1_2">✔ Taint &amp; Capabilities</li>
-            <li data-i18n="rm1_3">✔ CLI, MCP &amp; Playground</li>
-          </ul>
+        <div class="bottom-actions">
+          <a class="btn btn-primary" href="https://donate.webmoney.com/w/MTRCWd1Ngfg2faiJ5RjQxu" target="_blank" rel="noopener" data-i18n="don_btn">Donate via WebMoney</a>
+          <a class="btn btn-glass" href="https://github.com/Vadim-ai/ruta-dev" target="_blank" rel="noopener">GitHub ★</a>
         </div>
-        <div class="rm-card done">
-          <span class="rm-tag" data-i18n="rm2_tag">✔ v0.3–0.4 · COMPLETED</span>
-          <h3 data-i18n="rm2_t">Vibe-Coder &amp; Prod DX</h3>
-          <ul>
-            <li data-i18n="rm2_1">✔ ruta dev, watch &amp; 1-line MCP</li>
-            <li data-i18n="rm2_2">✔ Postgres, Next.js &amp; Express adapters</li>
-            <li data-i18n="rm2_3">✔ VS Code / Cursor + Safe Stdlib</li>
-          </ul>
-        </div>
-        <div class="rm-card live">
-          <span class="rm-tag" data-i18n="rm3_tag">⚡ v0.5 · LIVE NOW</span>
-          <h3 data-i18n="rm3_t">Multi-Target Go &amp; GBNF</h3>
-          <ul>
-            <li data-i18n="rm3_1">✔ Go compiler target (--target go)</li>
-            <li data-i18n="rm3_2">✔ Official GBNF grammar (ruta grammar)</li>
-            <li data-i18n="rm3_3">✔ Live TS + Go Playground tabs</li>
-          </ul>
-        </div>
-        <div class="rm-card live">
-          <span class="rm-tag" data-i18n="rm4_tag">⚡ v0.6 → v1.0 · RC</span>
-          <h3 data-i18n="rm4_t">Multi-File, Contracts &amp; LSP</h3>
-          <ul>
-            <li data-i18n="rm4_1">✔ import &amp; require/ensure contracts</li>
-            <li data-i18n="rm4_2">✔ Zero-dep IDE LSP server (ruta lsp)</li>
-            <li data-i18n="rm4_3">○ OWASP / SOC2 PDF export</li>
-          </ul>
-        </div>
-      </div>
-
-      <div id="versions" class="ver-bar">
-        <a class="ver-chip latest" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v0.6.0" target="_blank" rel="noopener"><strong>v0.6.0</strong> <span data-i18n="ver_6">Latest · Multi-file import, require/ensure &amp; LSP</span></a>
-        <a class="ver-chip" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v0.5.0" target="_blank" rel="noopener"><strong>v0.5.0</strong> <span data-i18n="ver_5">Go target (--target go), GBNF &amp; 10-task Bench</span></a>
-        <a class="ver-chip" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v0.4.0" target="_blank" rel="noopener"><strong>v0.4.0</strong> <span data-i18n="ver_4">ruta mcp, watch, Postgres &amp; Next.js adapters</span></a>
-        <a class="ver-chip" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v0.3.0" target="_blank" rel="noopener"><strong>v0.3.0</strong> <span data-i18n="ver_3">ruta dev, test runner, stdlib &amp; VS Code plugin</span></a>
-        <a class="ver-chip" href="https://github.com/Vadim-ai/ruta-dev/releases" target="_blank" rel="noopener"><strong>v0.2.0</strong> <span data-i18n="ver_2">Initial compiler, OWASP Taint &amp; Capabilities</span></a>
-      </div>
-    </section>
-
-    <!-- CONTACT / FEEDBACK / REQUESTS -->
-    <section id="contact" class="contact-card">
-      <div>
-        <h3 data-i18n="ct_title">Feedback, Team Pilot &amp; Inquiries</h3>
-        <p data-i18n="ct_desc">Questions, bug reports, custom MCP setup, or Enterprise pilot requests — write directly to the creator:</p>
-      </div>
-      <div class="donate-actions">
-        <a class="btn btn-primary" href="mailto:vadim.phobia@gmail.com?subject=Ruta%20Feedback%20%2F%20Inquiry">vadim.phobia@gmail.com</a>
-        <button class="copy-btn" id="copyEmailBtn" data-i18n="ct_copy">Copy Email</button>
-      </div>
-    </section>
-
-    <!-- DONATE -->
-    <section id="donate" class="donate-card">
-      <div>
-        <h2 data-i18n="don_title">Support Open-Source Ruta</h2>
-        <p data-i18n="don_desc">100% free, MIT-licensed. Donations fund Go/WASM targets, IDE plugins, and open AI benchmarks.</p>
-      </div>
-      <div class="donate-actions">
-        <a class="btn btn-primary" href="https://donate.webmoney.com/w/MTRCWd1Ngfg2faiJ5RjQxu" target="_blank" rel="noopener" data-i18n="don_btn">Donate via WebMoney</a>
-        <a class="btn btn-glass" href="https://github.com/Vadim-ai/ruta-dev" target="_blank" rel="noopener">GitHub ★</a>
       </div>
     </section>
 
     <footer>
       <div>
-        <strong>Ruta v0.6</strong> · MIT ·
+        <strong>Ruta v0.6.0</strong> · MIT ·
         <a href="https://github.com/Vadim-ai/ruta-dev" target="_blank" rel="noopener">github.com/Vadim-ai/ruta-dev</a> ·
         <a href="mailto:vadim.phobia@gmail.com">vadim.phobia@gmail.com</a>
       </div>
@@ -1477,9 +919,9 @@ npx ruta-dev dev my-app/app.ruta</pre>
 
     const FALLBACK_BENCH = {
       tasks: [
-        { id: 'user_api', nameEn: 'User Auth & DB API', nameRu: 'API пользователей + БД', elTokens: 145, tsTokens: 388, tokenReductionPct: 63, elLines: 13, tsLines: 38 },
-        { id: 'stripe_webhook', nameEn: 'Stripe Payment Webhook', nameRu: 'Webhook Stripe', elTokens: 179, tsTokens: 464, tokenReductionPct: 61, elLines: 14, tsLines: 40 },
-        { id: 'rbac_notify', nameEn: 'RBAC + Batch Notify', nameRu: 'RBAC + рассылка', elTokens: 177, tsTokens: 393, tokenReductionPct: 55, elLines: 17, tsLines: 37 },
+        { id: '01_user_auth_db', nameEn: 'User Lookup API (UUID + DB)', nameRu: 'API поиска пользователя (UUID + БД)', elTokens: 143, tsTokens: 332, pyTokens: 220, tokenReductionPct: 57, elLines: 13, tsLines: 29, pyLines: 27 },
+        { id: '02_stripe_webhook', nameEn: 'Stripe Webhook + Signature', nameRu: 'Webhook Stripe + подпись', elTokens: 179, tsTokens: 429, pyTokens: 306, tokenReductionPct: 58, elLines: 14, tsLines: 30, pyLines: 30 },
+        { id: '05_ssrf_proxy', nameEn: 'SSRF-Safe Metadata Proxy', nameRu: 'SSRF-безопасный HTTP-прокси', elTokens: 87, tsTokens: 387, pyTokens: 204, tokenReductionPct: 78, elLines: 11, tsLines: 31, pyLines: 19 },
       ],
     };
 
@@ -1491,35 +933,15 @@ npx ruta-dev dev my-app/app.ruta</pre>
 
     const I18N = {
       en: {
-        nav_about: 'How It Works', nav_who: 'For Who', nav_compiler: 'Compiler', nav_calc: 'Benchmarks', nav_start: 'Get Ruta / MCP', nav_contact: 'Contact',
-        aud_title: 'Built for how you actually ship with AI',
-        aud_sub: 'Whether you’re building your first MVP or running a production backend.',
-        a1_tag: 'Safe MVP in a weekend', a1_t: 'Vibe-Coders & Indie Founders',
-        a1_lead: 'Ship your backend fast — without hidden security holes.',
-        a1_1: 'Build APIs & payment handlers in half the code inside Cursor or Claude Code',
-        a1_2: 'Ruta automatically stops AI from leaving data-leak or database bugs behind',
-        a1_3: 'Works right out of the box and exports clean TypeScript you own',
-        a1_cta: 'Get CLI + 1-Line Prompt →',
-        a2_tag: 'Lower LLM spend, faster shipping', a2_t: 'Startups & Product Teams',
-        a2_lead: 'Cut your AI coding bill without slowing down.',
-        a2_1: '~60% fewer tokens per backend task — your AI context lasts much longer',
-        a2_2: 'AI fixes mistakes in 1–2 tries instead of looping 5–6 times',
-        a2_3: 'Safely use faster, cheaper AI models for everyday backend features',
-        a2_cta: 'Download Free MCP Server →',
-        a3_tag: 'Zero vendor lock-in (MIT)', a3_t: 'Backend Devs & Tech Leads',
-        a3_lead: 'Add strict guardrails to high-risk endpoints — zero rewrite.',
-        a3_1: 'Use .ruta only where it matters: auth, webhooks, file exports, external APIs',
-        a3_2: 'Compile-time OWASP protection (Untrusted<T>) + explicit uses permissions & timeouts',
-        a3_3: 'Outputs readable, strict TypeScript into your existing repo — eject anytime',
-        a3_cta: 'Test Compiler & Eject to TS →',
-        hero_tag: 'Strict Intermediate Compiler for AI Agents · v0.6',
+        nav_about: 'How It Works', nav_start: 'Start in 1 Min', nav_tools: 'Compiler & Calc', nav_contact: 'Contact',
+        hero_tag: 'AI Coding Layer for Cursor, Claude Code & Codex · MIT',
         hero_title: 'You don’t learn Ruta.<br><span class="grad">Your AI writes it.</span>',
-        hero_sub: 'A compact middle layer between your LLM and your codebase: cuts ~60% of tokens, blocks SQLi / XSS / SSRF before launch, and compiles to clean TypeScript or Go.',
-        cta_try: 'Try Live Compiler', cta_install: 'Install via npm',
-        hm_1: 'Tokens vs TS (10 tasks)', hm_2: 'OWASP Attacks Blocked', hm_3: 'Compile + Audit · MIT',
+        hero_sub: 'The most cost-effective and secure way to build a backend with AI: cuts ~60% of tokens, blocks security holes before launch, and exports clean TypeScript or Go.',
+        cta_start: 'Start in 1 Minute', cta_try: 'Open Live Compiler',
+        hm_1: 'Tokens vs TS', hm_2: 'OWASP Blocked', hm_3: 'Compile + Audit',
         man_kicker: 'NO MAGIC · ONLY ENGINEERING FACTS',
         man_title: 'It doesn’t matter what language you write in — what matters is that your code is safe and efficient.',
-        man_intro: 'Start your project with Ruta. Without marketing fluff, there is no magic here — Ruta is a compact intermediate language and a strict compiler that compiles into standard TypeScript or Go (much like TypeScript compiles to JavaScript). Here is where the real savings come from:',
+        man_intro: 'Start your project with Ruta. Without marketing fluff, there is no magic here — Ruta is a compact intermediate language and a strict compiler that compiles into standard TypeScript or Go (just like TypeScript compiles to JavaScript). Here is where the real savings come from:',
         f1_t: 'No repetitive boilerplate',
         f1_d: 'In standard TypeScript, the LLM rewrites imports, validation schemas, try/catch, error checks, timeouts, and route registration for every endpoint. In Ruta, the compiler generates all of that for free (zero LLM tokens), so the AI writes only business logic: ~145 tokens vs ~388 (13 lines vs 38).',
         f2_t: 'Zero syntax noise for the tokenizer',
@@ -1529,71 +951,38 @@ npx ruta-dev dev my-app/app.ruta</pre>
         f4_t: 'Security enforced before code runs',
         f4_d: 'The compiler physically refuses to build code with SQL injection, XSS, SSRF, or unauthorized database, network, or secret access — until the AI fixes the vulnerability.',
         man_summary: '<strong>Bottom line:</strong> Ruta is not a “second AI” — it is a strict middle layer between your LLM and your codebase. It cuts ~60% of tokens, eliminates retry loops, blocks OWASP bugs, and outputs clean TypeScript or Go with zero lock-in.',
-        ct_title: 'Feedback, Team Pilot & Inquiries',
-        ct_desc: 'Questions, bug reports, custom MCP setup, or Enterprise pilot requests — write directly to the creator:',
-        ct_copy: 'Copy Email',
-        u1_t: '10× Lower AI Bills', u1_d: '60% fewer tokens, 1.5 retries instead of 4+, safe fast-LLM downscaling.',
-        u2_t: 'Zero PHP-Class Bugs', u2_d: 'Untrusted<T> taint & uses capabilities block SQLi, XSS & SSRF at compile time.',
-        u3_t: 'Python LLMs Know', u3_d: '62% fewer lines. Built-in route, match, test. Zero boilerplate.',
-        u4_t: '1-Step JSON Auto-Fix', u4_d: 'Exact machine-readable fix hints for Cursor, Claude Code & Codex.',
-        u5_t: 'Zero Dependencies', u5_d: 'Node.js 20+ CLI and built-in MCP server ready in 2 minutes.',
-        u6_t: '100% Eject to TypeScript', u6_d: 'Compiles to clean, strict TypeScript. Zero vendor lock-in.',
-        pg_title: 'Live Compiler', pg_sub: 'Runs locally in your browser · Test OWASP blocks in real time',
+        qs_title: 'Start in 1 Minute (3 Steps)', qs_sub: 'Works on macOS, Windows & Linux · Node.js 20+ · Zero dependencies',
+        st1_num: 'STEP 01 · INSTALL', st2_num: 'STEP 02 · CONNECT AI', st3_num: 'STEP 03 · SHIP',
+        s1_t: 'One-Command Start (npm)', s1_d: 'Create a starter backend and launch a live API in seconds:', s1_btn: 'Copy Command',
+        s2_t: '1-Line MCP for Cursor / Claude', s2_d: 'Paste once into your editor MCP config — your AI handles everything automatically:', s2_mcp: 'Copy MCP JSON', s2_btn: 'Copy Prompt',
+        s3_t: 'Export Clean TypeScript or Go', s3_d: 'Auto-compile on save and plug into Postgres, Next.js, Hono, or Express:', s3_docs: 'Read Docs →',
+        doc_gs: '📘 Getting Started', doc_lg: '📐 Language Guide v0.6', doc_sec: '🛡️ OWASP & Enterprise', doc_bench: '📊 10-Task Benchmark',
+        tools_title: 'Interactive Tools & Technical Details', tools_sub: 'Click any block to open the live compiler, savings calculator, or 10-task benchmarks',
+        dr_open: 'Open ▾',
+        dr1_t: '⚡ Live Browser Compiler (TypeScript & Go + OWASP Guard)',
+        dr1_s: 'Test SQL injection blocking, Capability checks, and instant TS / Go output right in your browser',
+        dr2_t: '💰 10× AI Savings Calculator (Real 10-Task Benchmark Data)',
+        dr2_s: 'Estimate your monthly LLM savings across tasks, model pricing, and Model Downscaling',
+        dr3_t: '📊 For Tech Leads: 10-Task Benchmarks, Roadmap (90%) & Releases',
+        dr3_s: 'Reproducible AgentCost Bench results (Ruta vs TypeScript vs Python) + version history',
         pre_api: 'Safe API', pre_sqli: 'SQL Injection', pre_owasp: 'XSS + SSRF + Path', pre_leak: 'Secret Leak', pre_hook: 'Stripe Webhook',
-        calc_title: 'Sandbox Benchmarks & 10× Calculator', calc_sub: 'Measured on real tasks: Ruta vs production TypeScript + Zod',
         ctrl_src: 'Dataset', ctrl_tasks: 'Tasks / month', ctrl_price: 'Flagship LLM ($/1M)',
-        opt_avg: 'Sandbox Average (-60% tokens)', opt_api: 'User Auth & DB API (-63%)', opt_hook: 'Stripe Webhook (-61%)', opt_rbac: 'RBAC + Notify (-55%)', opt_live: 'Live Editor Code',
+        opt_avg: '10-Task Average (-61% tokens)', opt_api: 'User Lookup API (-57%)', opt_hook: 'Stripe Webhook (-58%)', opt_ssrf: 'SSRF-Safe Proxy (-78%)', opt_live: 'Live Editor Code',
         ctrl_ds: '<strong>Model Downscaling</strong> (fast LLM + compiler)',
         k1: 'Tokens', k2: 'TS / Py / Go', k2_s: '/ month', k3_s: '/ month', k4: 'Savings',
-        th_task: 'Sandbox Task', th_lines: 'Lines (Ruta vs TS)', th_tokens: 'Tokens (Ruta vs TS)', th_red: 'Saved',
-        qs_title: 'How to Get Ruta & MCP (3 Steps)', qs_sub: '100% free MIT open-source · Install in 2 minutes · Need team setup? Email vadim.phobia@gmail.com',
-        st1_num: 'STEP 01 · INSTALL & RUN', st2_num: 'STEP 02 · CONNECT AI', st3_num: 'STEP 03 · WATCH & SHIP',
-        s1_t: 'One-Command Start (npm)', s1_d: 'No git clone needed — scaffold & launch a live API in seconds (Node.js 20+):', s1_btn: 'Copy Command',
-        s2_t: 'Connect MCP to Cursor / Claude', s2_d: 'Paste into your AI editor MCP config — your agent checks & compiles automatically:', s2_mcp: 'Copy MCP JSON', s2_btn: 'Copy Prompt',
-        s3_t: 'Compile to Production TS', s3_d: 'Auto-compile on save (<10ms) and mount into Postgres, Next.js, Hono or Express:', s3_docs: 'Read Docs →', s3_contact: 'Team Help',
-        doc_gs: '📘 Getting Started', doc_lg: '📐 Language Guide v0.4', doc_sec: '🛡️ OWASP & Enterprise', doc_bench: '📊 AgentCost Bench (10 Tasks)', doc_sk: '🤖 Agent SKILL.md',
-        ver_6: 'Latest · Multi-file import, require/ensure & LSP', ver_5: 'Go target (--target go), GBNF & 10-task Bench', ver_4: 'ruta mcp, watch, Postgres & Next.js adapters', ver_3: 'ruta dev, test runner, stdlib & VS Code plugin', ver_2: 'Initial compiler, OWASP Taint & Capabilities',
-        cmp_title: 'Ruta vs Python vs Java', cmp_sub: 'Designed for AI agents from day one',
-        cmp_h1: 'Criterion', c1: 'Tokens / endpoint', c2: 'Type Safety', c2_r: 'Strict (no any / null)', c2_p: 'Dynamic', c2_j: 'Static (NPE)',
-        c3: 'OWASP Security', c3_r: 'Compile-time (Untrusted<T>)', c3_p: 'Manual', c3_j: 'Manual',
-        c4: 'Prompt Injection Guard', c4_r: 'Capabilities (uses)', c4_p: 'None', c4_j: 'None',
-        c5: 'Setup', c5_r: '2 min (zero deps)', c5_p: 'venv / pip', c5_j: 'JDK + Gradle',
-        rm_title: 'Roadmap & Progress', rm_sub: '3 of 4 major milestones shipped — actively building toward v1.0',
-        rm_prog_lbl: 'Overall Progress to v1.0 Enterprise GA',
-        rm1_tag: '✔ v0.2 · COMPLETED', rm1_t: 'Core & OWASP', rm1_1: '✔ Python syntax → TS', rm1_2: '✔ Taint & Capabilities', rm1_3: '✔ CLI, MCP & Playground',
-        rm2_tag: '✔ v0.3–0.4 · COMPLETED', rm2_t: 'Vibe-Coder & Prod DX', rm2_1: '✔ ruta dev, watch & 1-line MCP', rm2_2: '✔ Postgres, Next.js & Express adapters', rm2_3: '✔ VS Code / Cursor + Safe Stdlib',
-        rm3_tag: '⚡ v0.5 · LIVE NOW', rm3_t: 'Multi-Target Go & GBNF', rm3_1: '✔ Go compiler target (--target go)', rm3_2: '✔ Official GBNF grammar (ruta grammar)', rm3_3: '✔ Live TS + Go Playground tabs',
-        rm4_tag: '⚡ v0.6 → v1.0 · RC', rm4_t: 'Multi-File, Contracts & LSP', rm4_1: '✔ import & require/ensure contracts', rm4_2: '✔ Zero-dep IDE LSP server (ruta lsp)', rm4_3: '○ OWASP / SOC2 PDF export',
-        don_title: 'Support Open-Source Ruta', don_desc: '100% free, MIT-licensed. Donations fund Go/WASM targets, IDE plugins, and open AI benchmarks.',
-        don_btn: 'Donate via WebMoney',
+        th_task: 'Benchmark Task', th_lines: 'Lines (Ruta / TS / Py)', th_tokens: 'Tokens (Ruta / TS / Py)', th_red: 'vs TS',
+        rm_prog_lbl: 'Progress to Enterprise v1.0 GA',
+        ver_6: 'Latest · Multi-file import, require/ensure & LSP', ver_5: 'Go target, GBNF & 10-task Bench', ver_4: 'ruta mcp, watch, Postgres & Next.js', ver_3: 'ruta dev, test runner, stdlib & VS Code',
+        ct_title: 'Feedback, Team Pilot & Inquiries', ct_desc: 'Questions, bug reports, custom MCP setup, or team pilot requests — write directly to the creator:', ct_copy: 'Copy Email',
+        don_title: 'Support Open-Source Ruta', don_desc: '100% free, MIT-licensed. Donations fund IDE plugins, OWASP compliance reports, and open AI benchmarks.', don_btn: 'Donate via WebMoney',
       },
       ru: {
-        nav_about: 'Как работает', nav_who: 'Для кого', nav_compiler: 'Компилятор', nav_calc: 'Бенчмарки', nav_start: 'Скачать / MCP', nav_contact: 'Контакты',
-        aud_title: 'Создано для того, как вы реально разрабатываете с ИИ',
-        aud_sub: 'Собираете первый MVP или поддерживаете продакшен-бэкенд — Ruta встраивается в ваш процесс.',
-        a1_tag: 'Безопасный MVP за выходные', a1_t: 'Вайбкодеры и инди-фаундеры',
-        a1_lead: 'Запускай бэкенд быстро — без скрытых дыр в безопасности.',
-        a1_1: 'Пиши API и платёжные обработчики в 2 раза короче прямо в Cursor или Claude Code',
-        a1_2: 'Ruta сама не даёт ИИ оставить утечку данных или уязвимость базы данных',
-        a1_3: 'Работает из коробки и выдаёт чистый TypeScript, которым владеешь только ты',
-        a1_cta: 'Скачать CLI + промпт →',
-        a2_tag: 'Ниже счета за LLM, быстрее релизы', a2_t: 'Стартапы и продуктовые команды',
-        a2_lead: 'Сократи расходы на ИИ-разработку без потери скорости.',
-        a2_1: '~60% меньше токенов на бэкенд-задачу — контекста ИИ хватает намного дольше',
-        a2_2: 'Агент чинит ошибки за 1–2 попытки вместо 5–6 кругов отладки',
-        a2_3: 'Безопасно переводи рутинные задачи на быстрые и дешёвые LLM-модели',
-        a2_cta: 'Подключить бесплатный MCP →',
-        a3_tag: 'Нулевой vendor lock-in (MIT)', a3_t: 'Бэкенд-разработчики и техлиды',
-        a3_lead: 'Жёсткие гарантии на критичных эндпоинтах — без переписывания проекта.',
-        a3_1: 'Используй .ruta точечно: авторизация, вебхуки, экспорт файлов, внешние API',
-        a3_2: 'OWASP-защита при сборке (Untrusted<T>) + явные права uses и таймауты',
-        a3_3: 'Компилируется в читаемый строгий TypeScript прямо в твой репо — eject в любой момент',
-        a3_cta: 'Проверить компилятор и TS →',
-        hero_tag: 'Строгий промежуточный компилятор для ИИ · v0.6',
+        nav_about: 'Как работает', nav_start: 'Старт за 1 мин', nav_tools: 'Компилятор и расчёт', nav_contact: 'Контакты',
+        hero_tag: 'Слой экономии и защиты для Cursor, Claude Code и Codex · MIT',
         hero_title: 'Тебе не нужно учить Ruta.<br><span class="grad">На нём пишет твой ИИ.</span>',
-        hero_sub: 'Компактный слой между вашей LLM и проектом: срезает ~60% токенов, блокирует SQLi / XSS / SSRF до запуска и компилирует код в обычный TypeScript или Go.',
-        cta_try: 'Открыть компилятор', cta_install: 'Установить через npm',
-        hm_1: 'Токенов vs TS (10 задач)', hm_2: 'OWASP-атак заблокировано', hm_3: 'Сборка + аудит · MIT',
+        hero_sub: 'Самый экономичный и безопасный способ писать бэкенд с ИИ: срезает ~60% токенов, блокирует уязвимости до запуска и выдаёт чистый TypeScript или Go.',
+        cta_start: 'Старт за 1 минуту', cta_try: 'Открыть компилятор',
+        hm_1: 'Токенов vs TS', hm_2: 'OWASP заблокировано', hm_3: 'Сборка + аудит',
         man_kicker: 'БЕЗ МАРКЕТИНГА · ТОЛЬКО ФАКТЫ',
         man_title: 'Вам не важно, на чём писать код — важно, чтобы он был безопасным и эффективным.',
         man_intro: 'Начните проект с Ruta. Если без маркетинга, никакой магии тут нет — это компактный промежуточный язык и строгий компилятор, который переводит код в обычный TypeScript или Go (примерно как TypeScript переводится в JavaScript). За счёт чего реально идёт экономия:',
@@ -1606,43 +995,30 @@ npx ruta-dev dev my-app/app.ruta</pre>
         f4_t: 'Безопасность проверяется до запуска',
         f4_d: 'Компилятор физически не соберёт код с SQL-инъекцией, XSS, SSRF или несанкционированным доступом к базе, сети и секретам — пока нейросеть не исправит уязвимость.',
         man_summary: '<strong>Итог:</strong> Ruta — это не «вторая нейросеть», а инструмент-посредник между вашим ИИ и проектом. Он срезает ~60% токенов, убирает лишние циклы переписывания и блокирует уязвимости, а в проект кладёт обычный чистый TypeScript или Go — без какой-либо привязки к Ruta.',
-        ct_title: 'Обратная связь, заявки и внедрение',
-        ct_desc: 'Вопросы, идеи, настройка MCP или пилот в вашей команде — пишите напрямую автору проекта:',
-        ct_copy: 'Скопировать почту',
-        u1_t: 'В 10× меньше счета за ИИ', u1_d: 'На 60% меньше токенов, 1.5 итерации вместо 4+, быстрые LLM.',
-        u2_t: 'Ноль дыр «кейса PHP»', u2_d: 'Untrusted<T> и uses блокируют SQLi, XSS и SSRF при компиляции.',
-        u3_t: 'Знакомый синтаксис Python', u3_d: 'На 62% меньше строк. Встроенные route, match, test.',
-        u4_t: 'Авто-фикс за 1 шаг', u4_d: 'Точные JSON-подсказки fix для Cursor, Claude Code и Codex.',
-        u5_t: 'Ноль зависимостей', u5_d: 'CLI на Node.js 20+ и MCP-сервер готовы за 2 минуты.',
-        u6_t: '100% Eject в TypeScript', u6_d: 'Чистый строгий TypeScript на выходе. Никакого lock-in.',
-        pg_title: 'Живой компилятор', pg_sub: 'Работает прямо в браузере · Проверь блокировку OWASP-атак',
+        qs_title: 'Старт за 1 минуту (3 шага)', qs_sub: 'Работает на macOS, Windows и Linux · Node.js 20+ · Ноль зависимостей',
+        st1_num: 'ШАГ 01 · УСТАНОВКА', st2_num: 'ШАГ 02 · ПОДКЛЮЧЕНИЕ ИИ', st3_num: 'ШАГ 03 · ВЫГРУЗКА',
+        s1_t: 'Запуск одной командой (npm)', s1_d: 'Создай стартовый бэкенд и запусти живой API за секунды:', s1_btn: 'Скопировать',
+        s2_t: 'MCP в 1 строку для Cursor / Claude', s2_d: 'Вставь один раз в конфиг MCP редактора — дальше ИИ всё делает сам:', s2_mcp: 'Скопировать MCP', s2_btn: 'Промпт',
+        s3_t: 'Чистый TypeScript или Go', s3_d: 'Авто-сборка при сохранении и адаптеры для Postgres, Next.js, Hono и Express:', s3_docs: 'Документация →',
+        doc_gs: '📘 Быстрый старт (EN)', doc_lg: '📐 Справочник v0.6 (EN)', doc_sec: '🛡️ OWASP и Enterprise (EN)', doc_bench: '📊 Бенчмарк (10 задач)',
+        tools_title: 'Интерактивные инструменты и детали', tools_sub: 'Нажми на любой блок, чтобы открыть компилятор, калькулятор или таблицу бенчмарков',
+        dr_open: 'Открыть ▾',
+        dr1_t: '⚡ Живой компилятор в браузере (TypeScript и Go + защита OWASP)',
+        dr1_s: 'Проверь блокировку SQL-инъекций, прав доступа и мгновенную компиляцию в TS / Go',
+        dr2_t: '💰 Калькулятор экономии ×10 (Реальные данные 10 задач)',
+        dr2_s: 'Посчитай экономию на токенах и долларах в месяц под свою нагрузку',
+        dr3_t: '📊 Для техлидов: Бенчмарк 10 задач, Roadmap (90%) и релизы',
+        dr3_s: 'Воспроизводимые замеры AgentCost Bench (Ruta vs TypeScript vs Python) и история версий',
         pre_api: 'Безопасный API', pre_sqli: 'SQL-инъекция', pre_owasp: 'XSS + SSRF + Path', pre_leak: 'Утечка ключа', pre_hook: 'Stripe Webhook',
-        calc_title: 'Бенчмарки песочницы и калькулятор ×10', calc_sub: 'Реальные замеры: Ruta против продакшен TypeScript + Zod',
         ctrl_src: 'Датасет', ctrl_tasks: 'Задач / мес', ctrl_price: 'Флагман LLM ($/1M)',
-        opt_avg: 'Среднее песочницы (-60% токенов)', opt_api: 'API пользователей + БД (-63%)', opt_hook: 'Webhook Stripe (-61%)', opt_rbac: 'RBAC + рассылка (-55%)', opt_live: 'Код из редактора выше',
+        opt_avg: 'Среднее по 10 задачам (-61%)', opt_api: 'API поиска пользователя (-57%)', opt_hook: 'Webhook Stripe (-58%)', opt_ssrf: 'SSRF-прокси (-78%)', opt_live: 'Код из редактора выше',
         ctrl_ds: '<strong>Model Downscaling</strong> (быстрая LLM + компилятор)',
         k1: 'Токены', k2: 'TS / Py / Go', k2_s: '/ мес', k3_s: '/ мес', k4: 'Экономия',
-        th_task: 'Задача песочницы', th_lines: 'Строк (Ruta vs TS)', th_tokens: 'Токенов (Ruta vs TS)', th_red: 'Экономия',
-        qs_title: 'Как получить Ruta и подключить MCP (3 шага)', qs_sub: 'Бесплатный Open Source (MIT) · Установка за 2 минуты · Нужна помощь команде? vadim.phobia@gmail.com',
-        st1_num: 'ШАГ 01 · УСТАНОВКА И ЗАПУСК', st2_num: 'ШАГ 02 · ПОДКЛЮЧЕНИЕ ИИ', st3_num: 'ШАГ 03 · СБОРКА И ПРОД',
-        s1_t: 'Запуск одной командой (npm)', s1_d: 'Без git clone — создай и запусти живой API за секунды (Node.js 20+):', s1_btn: 'Скопировать',
-        s2_t: 'Подключи MCP к Cursor / Claude', s2_d: 'Вставь в конфиг MCP редактора — агент сам проверяет и компилирует код:', s2_mcp: 'Скопировать MCP', s2_btn: 'Промпт',
-        s3_t: 'Собирай в продакшен TypeScript', s3_d: 'Авто-сборка за <10мс и готовые адаптеры для Postgres, Next.js, Hono и Express:', s3_docs: 'Документация →', s3_contact: 'Помощь командам',
-        doc_gs: '📘 Быстрый старт (EN)', doc_lg: '📐 Справочник v0.4 (EN)', doc_sec: '🛡️ OWASP и Enterprise (EN)', doc_bench: '📊 Бенчмарк (10 задач)', doc_sk: '🤖 Agent SKILL.md',
-        ver_6: 'Актуальная · import, контракты require/ensure и LSP', ver_5: 'Таргет Go, GBNF и бенчмарк на 10 задач', ver_4: 'ruta mcp, watch, адаптеры Postgres и Next.js', ver_3: 'ruta dev, тесты, stdlib и плагин VS Code', ver_2: 'Первое ядро, OWASP Taint и Capabilities',
-        cmp_title: 'Ruta против Python и Java', cmp_sub: 'Создан для ИИ-агентов с первого дня',
-        cmp_h1: 'Критерий', c1: 'Токенов / эндпоинт', c2: 'Типизация', c2_r: 'Строгая (без any / null)', c2_p: 'Динамическая', c2_j: 'Строгая (NPE)',
-        c3: 'Защита OWASP', c3_r: 'На этапе сборки (Untrusted<T>)', c3_p: 'Вручную', c3_j: 'Вручную',
-        c4: 'Защита от Prompt Injection', c4_r: 'Права (uses)', c4_p: 'Нет', c4_j: 'Нет',
-        c5: 'Запуск', c5_r: '2 мин (ноль deps)', c5_p: 'venv / pip', c5_j: 'JDK + Gradle',
-        rm_title: 'Дорожная карта и прогресс', rm_sub: 'Выполнено 3 из 4 крупных этапов — финишная прямая до v1.0',
-        rm_prog_lbl: 'Общий прогресс до Enterprise v1.0',
-        rm1_tag: '✔ v0.2 · ВЫПОЛНЕНО', rm1_t: 'Ядро и OWASP', rm1_1: '✔ Синтаксис Python → TS', rm1_2: '✔ Taint и Capabilities', rm1_3: '✔ CLI, MCP и Playground',
-        rm2_tag: '✔ v0.3–0.4 · ВЫПОЛНЕНО', rm2_t: 'Для вайбкодеров и прода', rm2_1: '✔ ruta dev, watch и MCP в 1 строку', rm2_2: '✔ Адаптеры Postgres, Next.js, Express', rm2_3: '✔ Плагин VS Code / Cursor + Stdlib',
-        rm3_tag: '⚡ v0.5 · УЖЕ В РЕЛИЗЕ', rm3_t: 'Компиляция в Go и GBNF', rm3_1: '✔ Таргет Go (--target go)', rm3_2: '✔ Официальная GBNF-грамматика', rm3_3: '✔ Вкладки TypeScript + Go на сайте',
-        rm4_tag: '⚡ v0.6 → v1.0 · RC', rm4_t: 'Модули, Контракты и LSP', rm4_1: '✔ import и контракты require/ensure', rm4_2: '✔ LSP-сервер для IDE (ruta lsp)', rm4_3: '○ Экспорт OWASP / SOC2',
-        don_title: 'Поддержать Open-Source Ruta', don_desc: 'Полностью бесплатно под MIT. Донаты идут на Go/WASM, плагины IDE и открытые бенчмарки.',
-        don_btn: 'Поддержать (WebMoney)',
+        th_task: 'Задача бенчмарка', th_lines: 'Строк (Ruta / TS / Py)', th_tokens: 'Токенов (Ruta / TS / Py)', th_red: 'vs TS',
+        rm_prog_lbl: 'Прогресс до Enterprise v1.0 GA',
+        ver_6: 'Актуальная · import, контракты require/ensure и LSP', ver_5: 'Таргет Go, GBNF и 10 задач', ver_4: 'ruta mcp, watch, Postgres и Next.js', ver_3: 'ruta dev, тесты, stdlib и VS Code',
+        ct_title: 'Обратная связь, заявки и внедрение', ct_desc: 'Вопросы, идеи, настройка MCP или пилот в команде — пишите напрямую автору проекта:', ct_copy: 'Скопировать почту',
+        don_title: 'Поддержать Open-Source Ruta', don_desc: 'Полностью бесплатно под MIT. Донаты идут на плагины IDE, OWASP-отчёты и открытые бенчмарки.', don_btn: 'Поддержать (WebMoney)',
       },
     };
 
@@ -1659,11 +1035,10 @@ fn get_user(raw_id: Untrusted<str>) -> Result<User, ApiErr>
   row = db.one("SELECT id, name, role FROM users WHERE id = $1", id)?
   return row ?? err(NotFound)
 
-fn check_access(role: Role) -> Result<str, ApiErr>:
-  match role:
-    "admin" => return ok("full_access")
-    "user" => return ok("read_only")
-    _ => return err(Forbidden)
+fn charge(amount: float) -> Result<float, ApiErr>
+  require amount > 0
+:
+  return ok(amount)
 
 route GET "/api/users/:id" -> get_user`,
 
@@ -1739,8 +1114,8 @@ route POST "/api/webhooks/stripe" -> handle_webhook`,
       document.getElementById('benchBody').innerHTML = BENCH.tasks.map((t) => `
         <tr>
           <td><strong>${esc(lang === 'ru' ? t.nameRu : t.nameEn)}</strong></td>
-          <td>${t.elLines} vs ${t.tsLines}</td>
-          <td>${t.elTokens} vs ${t.tsTokens}</td>
+          <td>${t.elLines} / ${t.tsLines} / ${t.pyLines ?? '-'}</td>
+          <td><strong>${t.elTokens}</strong> / ${t.tsTokens} / ${t.pyTokens ?? '-'}</td>
           <td style="color: var(--yellow); font-weight: 700;">-${t.tokenReductionPct}%</td>
         </tr>`).join('');
     }
@@ -1817,7 +1192,7 @@ route POST "/api/webhooks/stripe" -> handle_webhook`,
           const r = lastResult.securityReport;
           const caps = r.capabilitiesDeclared.map((c) => `  • ${c.fn}: ${c.capability}`).join('\n') || '  (pure)';
           outputContainer.innerHTML = `<pre id="output" style="color:var(--green);">${esc(
-            `✔ OWASP AUDIT PASSED\n\nFunctions: ${r.functionsChecked} · Routes: ${r.routesChecked}\nTaint sources: ${r.taintSources} · Sanitizers: ${r.sanitizersUsed}\n\nCapabilities:\n${caps}`
+            `✔ OWASP AUDIT PASSED\n\nFunctions: ${r.functionsChecked} · Routes: ${r.routesChecked} · Contracts: ${r.contractsChecked}\nTaint sources: ${r.taintSources} · Sanitizers: ${r.sanitizersUsed}\n\nCapabilities:\n${caps}`
           )}</pre>`;
         }
         return;
@@ -1849,6 +1224,12 @@ route POST "/api/webhooks/stripe" -> handle_webhook`,
       updateCalculator();
     }
 
+    document.getElementById('openCompilerHeroBtn').addEventListener('click', () => {
+      const d = document.getElementById('compilerDrawer');
+      d.open = true;
+      d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
     document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => { applyLang(b.dataset.lang); runCompile(); }));
     document.querySelectorAll('.preset-btn').forEach((b) => b.addEventListener('click', () => {
       document.querySelectorAll('.preset-btn').forEach((x) => x.classList.remove('active'));
@@ -1862,26 +1243,20 @@ route POST "/api/webhooks/stripe" -> handle_webhook`,
       currentTab = t.dataset.tab;
       renderOutput();
     }));
-    function bindCopy(btnId, sourceId, i18nKey) {
+
+    function bindCopy(btnId, textFn, i18nKey) {
       const btn = document.getElementById(btnId);
       if (!btn) return;
       btn.addEventListener('click', async () => {
-        try { await navigator.clipboard.writeText(document.getElementById(sourceId).textContent); } catch {}
+        try { await navigator.clipboard.writeText(textFn()); } catch {}
         btn.textContent = lang === 'ru' ? 'Скопировано!' : 'Copied!';
         setTimeout(() => { btn.textContent = I18N[lang][i18nKey]; }, 1600);
       });
     }
-    bindCopy('copyInstallBtn', 'installBox', 's1_btn');
-    bindCopy('copyMcpBtn', 'mcpBox', 's2_mcp');
-    bindCopy('copyPromptBtn', 'agentPromptBox', 's2_btn');
-    const copyEmailBtn = document.getElementById('copyEmailBtn');
-    if (copyEmailBtn) {
-      copyEmailBtn.addEventListener('click', async () => {
-        try { await navigator.clipboard.writeText('vadim.phobia@gmail.com'); } catch {}
-        copyEmailBtn.textContent = lang === 'ru' ? 'Скопировано!' : 'Copied!';
-        setTimeout(() => { copyEmailBtn.textContent = I18N[lang].ct_copy; }, 1600);
-      });
-    }
+    bindCopy('copyInstallBtn', () => document.getElementById('installBox').textContent, 's1_btn');
+    bindCopy('copyMcpBtn', () => document.getElementById('mcpBox').textContent, 's2_mcp');
+    bindCopy('copyPromptBtn', () => document.getElementById('agentPromptBox').textContent, 's2_btn');
+    bindCopy('copyEmailBtn', () => 'vadim.phobia@gmail.com', 'ct_copy');
 
     editor.addEventListener('input', runCompile);
     benchSelect.addEventListener('change', updateCalculator);
