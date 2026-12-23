@@ -1557,17 +1557,18 @@
         <div class="shield-dropzone dropzone-stage">
           <div id="shieldDropArea" class="drop-area" role="button" tabindex="0">
             <div class="drop-icon">🛡️</div>
-            <h2 class="drop-title" data-i18n="sh_drop_title">Drop any file, .env, or logs to check for leaks</h2>
-            <p class="drop-sub" data-i18n="sh_drop_sub">Masks API keys, passwords, emails, IPs &amp; client names 100% locally in your browser (0 bytes uploaded)</p>
+            <h2 class="drop-title" data-i18n="sh_drop_title">Drop any file, code, logs, or paste a prompt</h2>
+            <p class="drop-sub" data-i18n="sh_drop_sub">Masks API keys, passwords, emails, phones, names, addresses &amp; docs 100% locally in your browser (0 bytes uploaded)</p>
             <div class="drop-actions">
               <label class="btn btn-primary" for="shieldFileInput" data-i18n="drop_btn">Choose File</label>
-              <button type="button" class="btn btn-ghost" id="shieldPasteBtn" data-i18n="sh_paste_btn">Paste Text</button>
+              <button type="button" class="btn btn-ghost" id="shieldPasteBtn" data-i18n="sh_paste_btn">Paste Prompt / Code</button>
             </div>
-            <input id="shieldFileInput" type="file" accept=".env,.txt,.log,.json,.yaml,.yml,.py,.ts,.js,.php,.java,.go,.sql,.md" hidden />
+            <input id="shieldFileInput" type="file" accept=".env,.txt,.log,.json,.yaml,.yml,.csv,.py,.ts,.js,.php,.java,.go,.sql,.md" hidden />
           </div>
 
           <div class="examples-bar">
             <span class="examples-lbl" data-i18n="ex_lbl">Or try an instant example:</span>
+            <button class="preset-btn shield-preset-btn" data-sh-preset="prompt" data-i18n="sh_pre_prompt">Prompt / Text</button>
             <button class="preset-btn shield-preset-btn" data-sh-preset="env" data-i18n="sh_pre_env">.env &amp; Keys</button>
             <button class="preset-btn shield-preset-btn" data-sh-preset="pii" data-i18n="sh_pre_pii">Code &amp; PII</button>
           </div>
@@ -1578,6 +1579,7 @@
           <div class="shield-bar">
             <div class="shield-controls">
               <button class="copy-btn" id="shieldBackBtn" data-i18n="back_drop">← New File</button>
+              <button class="preset-btn shield-preset-btn" data-sh-preset="prompt" data-i18n="sh_pre_prompt">Prompt / Text</button>
               <button class="preset-btn shield-preset-btn" data-sh-preset="env" data-i18n="sh_pre_env">.env &amp; Keys</button>
               <button class="preset-btn shield-preset-btn" data-sh-preset="pii" data-i18n="sh_pre_pii">Code &amp; PII</button>
               <input id="shieldCustomTerms" class="shield-input" type="text" placeholder="Custom words: AcmeCorp, ProjectX" />
@@ -2418,11 +2420,11 @@ npx ruta-dev init my-app</pre>
       en: {
         nav_try: 'Compressor', nav_cjm: 'How It Works', nav_rm: 'Roadmap', nav_deep: 'Deep Dive',
         tab_code: '2. ⚡ Compress Code', tab_shield: '1. 🛡️ Check Secrets & PII', tab_mcp: '3. 🔌 Use MCP Live',
-        sh_drop_title: 'Drop any file, .env, or logs to check for leaks',
-        sh_drop_sub: 'Masks API keys, passwords, emails, IPs & client names 100% locally in your browser (0 bytes uploaded)',
-        sh_paste_btn: 'Paste Text',
+        sh_drop_title: 'Drop any file, code, logs, or paste a prompt',
+        sh_drop_sub: 'Masks API keys, passwords, emails, phones, names, addresses & docs 100% locally in your browser (0 bytes uploaded)',
+        sh_paste_btn: 'Paste Prompt / Code',
         sh_next_step: 'Step 2: Compress & Save Tokens →',
-        sh_drop_btn: '📎 File', sh_pre_env: '.env & Keys', sh_pre_pii: 'Code & PII',
+        sh_drop_btn: '📎 File', sh_pre_prompt: 'Prompt / Text', sh_pre_env: '.env & Keys', sh_pre_pii: 'Code & PII',
         sh_plus_clean: '+ Compress', sh_copy: 'Copy Safe Text', sh_clear: '🧹 Clear RAM',
         sh_in_lbl: 'Raw Code / .env / Logs (stays in RAM)',
         sh_out_lbl: 'Safe Output for ChatGPT / Claude / Cursor',
@@ -2563,11 +2565,11 @@ npx ruta-dev init my-app</pre>
       ru: {
         nav_try: 'Компрессор', nav_cjm: 'Как работает', nav_rm: 'Roadmap', nav_deep: 'Глубже',
         tab_code: '2. ⚡ Сожми код', tab_shield: '1. 🛡️ Проверь на утечки', tab_mcp: '3. 🔌 Подключи MCP (экономия в работе)',
-        sh_drop_title: 'Перетащи любой файл, .env или логи — проверим на утечки',
-        sh_drop_sub: 'Скрывает API-ключи, пароли, email, IP и имена клиентов на 100% в браузере (0 байт в сеть)',
-        sh_paste_btn: 'Вставить текст',
+        sh_drop_title: 'Перетащи файл, код, логи или вставь промт',
+        sh_drop_sub: 'Скрывает API-ключи, пароли, email, телефоны, ФИО, адреса и документы на 100% в браузере (0 байт в сеть)',
+        sh_paste_btn: 'Вставить промт / код',
         sh_next_step: 'Шаг 2: Сжать и сэкономить токены →',
-        sh_drop_btn: '📎 Файл', sh_pre_env: '.env и ключи', sh_pre_pii: 'Код и ПДн',
+        sh_drop_btn: '📎 Файл', sh_pre_prompt: 'Промт / Текст', sh_pre_env: '.env и ключи', sh_pre_pii: 'Код и ПДн',
         sh_plus_clean: '+ Сжать код', sh_copy: 'Скопировать безопасно', sh_clear: '🧹 Очистить RAM',
         sh_in_lbl: 'Исходный код / .env / логи (только в RAM)',
         sh_out_lbl: 'Безопасный текст для ChatGPT / Claude / Cursor',
@@ -3253,6 +3255,16 @@ func GetUser(ctx context.Context, rawID string, db UsersReader) (*User, error) {
 
     /* Privacy Shield (v0.9 — 100% Local RAM-Only) */
     const SHIELD_PRESETS = {
+      prompt: `Помоги составить вежливый ответ клиенту по заявке:
+Клиент: Иванов Иван Иванович
+Телефон: +7 (999) 123-45-67 (резервный: 8 (999) 000-00-00)
+Email: ivan.ivanov@acme-corp.ru
+Адрес доставки: г. Москва, ул. Ленина, д. 10, кв. 5
+Дата рождения: 12.05.1990
+СНИЛС: 123-456-789 01
+Карта оплаты: 4532 0151 1283 0366
+
+Суть: заказ задержался на 2 дня, предложи скидку 15% и извинись.`,
       env: [
         '# Production .env — try turning off Wi-Fi, 0 bytes leave your browser!',
         'OPENAI_API_KEY="' + 'sk-' + 'proj-9xYzAbCdEfGhIjKlMnOpQrStUvWxYz0123456789"',
