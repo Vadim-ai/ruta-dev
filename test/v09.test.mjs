@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mask, unmask, analyze } from '../src/shield/index.mjs';
+import { writeZip, readZip, maskZipArchive, unmaskZipArchive } from '../src/shield/zip.mjs';
 
 test('v0.9 Privacy Shield detects API keys, JWT, DB URI, .env secrets, emails, IPs & cards', () => {
   const fakeStripe = 'sk_' + 'live_51NxYzAbCdEfGhIjKlMnOpQrStUvWx';
@@ -116,4 +117,39 @@ test('v0.9.2 Privacy Shield catches UK/RU phones, IPv6, ФИО, address, DOB, SN
 
   const back = unmask(res.maskedText, res.vault);
   assert.equal(back.restoredText, sample);
+});
+
+test('v0.9.3 Privacy Shield masks & restores multi-file .zip and .xlsx spreadsheets with shared vault', async () => {
+  const fakeKey = 'sk_' + 'live_51NxYzAbCdEfGhIjKlMnOpQrStUvWx';
+  const rawZip = await writeZip([
+    { name: '.env', data: `STRIPE_KEY="${fakeKey}"\nADMIN=ceo@acme-corp.ru` },
+    { name: 'clients.csv', data: 'name,email,phone\nИванов Иван Иванович,ceo@acme-corp.ru,+7 (999) 123-45-67' },
+  ]);
+
+  const maskedZip = await maskZipArchive(rawZip, 'project.zip');
+  assert.equal(maskedZip.stats.filesProcessed, 2);
+  assert.equal(maskedZip.stats.filesMasked, 2);
+  // ceo@acme-corp.ru must get the SAME deterministic placeholder in both .env and clients.csv!
+  const maskedEntries = await readZip(maskedZip.bytes);
+  const envText = new TextDecoder().decode(maskedEntries.find((e) => e.name === '.env').data);
+  const csvText = new TextDecoder().decode(maskedEntries.find((e) => e.name === 'clients.csv').data);
+  assert.ok(!envText.includes(fakeKey));
+  assert.ok(!csvText.includes('Иванов Иван Иванович'));
+  assert.ok(envText.includes('{{EMAIL_1}}') && csvText.includes('{{EMAIL_1}}'));
+
+  // Round-trip restore
+  const restored = await unmaskZipArchive(maskedZip.bytes, maskedZip.vault, maskedZip.filename);
+  assert.ok(restored.restoredCount >= 4);
+  const restEntries = await readZip(restored.bytes);
+  const restCsv = new TextDecoder().decode(restEntries.find((e) => e.name === 'clients.csv').data);
+  assert.ok(restCsv.includes('Иванов Иван Иванович') && restCsv.includes('ceo@acme-corp.ru'));
+
+  // Excel .xlsx test (preserves XML tags while masking text inside <t>...</t>)
+  const xml = '<?xml version="1.0"?><sst><si><t>Иванов Иван Иванович</t></si><si><t>ceo@acme-corp.ru</t></si></sst>';
+  const rawXlsx = await writeZip([{ name: 'xl/sharedStrings.xml', data: xml }]);
+  const maskedXlsx = await maskZipArchive(rawXlsx, 'clients.xlsx');
+  const xlsxEntries = await readZip(maskedXlsx.bytes);
+  const outXml = new TextDecoder().decode(xlsxEntries[0].data);
+  assert.ok(outXml.includes('<si><t>{{PERSON_1}}</t></si>'));
+  assert.ok(outXml.includes('<si><t>{{EMAIL_1}}</t></si>'));
 });

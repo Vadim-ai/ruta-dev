@@ -31,7 +31,7 @@
         "name": "Ruta (ruta-dev)",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "macOS, Windows, Linux, Web",
-        "softwareVersion": "0.9.2",
+        "softwareVersion": "0.9.3",
         "license": "https://opensource.org/licenses/MIT",
         "url": "https://ruta-dev.space/",
         "downloadUrl": "https://www.npmjs.com/package/ruta-dev",
@@ -1508,7 +1508,7 @@
           <path d="M20 48V16H35.5C41.8 16 46 19.8 46 25.5C46 30.2 43.1 33.6 38.4 34.7L47 48H39.2L31.6 35.6H26.4V48H20ZM26.4 30.2H34.8C37.9 30.2 39.6 28.5 39.6 25.7C39.6 22.9 37.9 21.4 34.8 21.4H26.4V30.2Z" fill="url(#rutaGrad)"/>
           <circle cx="48" cy="16" r="3.5" fill="#facc15"/>
         </svg>
-        RUTA <span class="ver-pill">v0.9.2</span>
+        RUTA <span class="ver-pill">v0.9.3</span>
       </a>
       <div class="nav-links">
         <a href="#compressor" data-i18n="nav_try">Compressor</a>
@@ -1557,13 +1557,13 @@
         <div class="shield-dropzone dropzone-stage">
           <div id="shieldDropArea" class="drop-area" role="button" tabindex="0">
             <div class="drop-icon">🛡️</div>
-            <h2 class="drop-title" data-i18n="sh_drop_title">Drop any file, code, logs, or paste a prompt</h2>
+            <h2 class="drop-title" data-i18n="sh_drop_title">Drop any file, .zip, Excel (.xlsx), Word, code, or paste a prompt</h2>
             <p class="drop-sub" data-i18n="sh_drop_sub">Masks API keys, passwords, emails, phones, names, addresses &amp; docs 100% locally in your browser (0 bytes uploaded)</p>
             <div class="drop-actions">
               <label class="btn btn-primary" for="shieldFileInput" data-i18n="drop_btn">Choose File</label>
               <button type="button" class="btn btn-ghost" id="shieldPasteBtn" data-i18n="sh_paste_btn">Paste Prompt / Code</button>
             </div>
-            <input id="shieldFileInput" type="file" accept=".env,.txt,.log,.json,.yaml,.yml,.csv,.py,.ts,.js,.php,.java,.go,.sql,.md" hidden />
+            <input id="shieldFileInput" type="file" accept=".zip,.xlsx,.docx,.csv,.tsv,.env,.txt,.log,.json,.yaml,.yml,.py,.ts,.js,.php,.java,.go,.sql,.md" hidden />
           </div>
 
           <div class="examples-bar">
@@ -1590,6 +1590,7 @@
             </div>
             <div class="hero-savings-strip">
               <span id="shieldStatPill" class="saving-pill emerald">🛡️ 0 masked</span>
+              <button class="btn btn-primary btn-sm" id="downloadShieldArchiveBtn" style="display:none;" data-i18n="sh_dl_arch">⬇️ Download Safe File</button>
               <button class="copy-btn" id="copyShieldBtn" data-i18n="sh_copy">Copy Safe Text</button>
               <button class="copy-btn" id="clearShieldBtn" data-i18n="sh_clear">🧹 Clear RAM</button>
             </div>
@@ -2392,9 +2393,10 @@ npx ruta-dev init my-app</pre>
   </div>
 
   <script type="module">
-    import { compile } from './compiler/index.mjs?v=092';
-    import { mapSource } from './compiler/mapper-core.mjs?v=092';
-    import { mask, unmask } from './shield/index.mjs?v=092';
+    import { compile } from './compiler/index.mjs?v=093';
+    import { mapSource } from './compiler/mapper-core.mjs?v=093';
+    import { mask, unmask } from './shield/index.mjs?v=093';
+    import { maskZipArchive } from './shield/zip.mjs?v=093';
 
     const FALLBACK_BENCH = {
       tasks: [
@@ -2420,9 +2422,10 @@ npx ruta-dev init my-app</pre>
       en: {
         nav_try: 'Compressor', nav_cjm: 'How It Works', nav_rm: 'Roadmap', nav_deep: 'Deep Dive',
         tab_code: '2. ⚡ Compress Code', tab_shield: '1. 🛡️ Check Secrets & PII', tab_mcp: '3. 🔌 Use MCP Live',
-        sh_drop_title: 'Drop any file, code, logs, or paste a prompt',
+        sh_drop_title: 'Drop any file, .zip, Excel (.xlsx), Word, code, or paste a prompt',
         sh_drop_sub: 'Masks API keys, passwords, emails, phones, names, addresses & docs 100% locally in your browser (0 bytes uploaded)',
         sh_paste_btn: 'Paste Prompt / Code',
+        sh_dl_arch: '⬇️ Download Safe File',
         sh_next_step: 'Step 2: Compress & Save Tokens →',
         sh_drop_btn: '📎 File', sh_pre_prompt: 'Prompt / Text', sh_pre_env: '.env & Keys', sh_pre_pii: 'Code & PII',
         sh_plus_clean: '+ Compress', sh_copy: 'Copy Safe Text', sh_clear: '🧹 Clear RAM',
@@ -2565,9 +2568,10 @@ npx ruta-dev init my-app</pre>
       ru: {
         nav_try: 'Компрессор', nav_cjm: 'Как работает', nav_rm: 'Roadmap', nav_deep: 'Глубже',
         tab_code: '2. ⚡ Сожми код', tab_shield: '1. 🛡️ Проверь на утечки', tab_mcp: '3. 🔌 Подключи MCP (экономия в работе)',
-        sh_drop_title: 'Перетащи файл, код, логи или вставь промт',
+        sh_drop_title: 'Перетащи .zip, Excel (.xlsx), Word, CSV, код или вставь промт',
         sh_drop_sub: 'Скрывает API-ключи, пароли, email, телефоны, ФИО, адреса и документы на 100% в браузере (0 байт в сеть)',
         sh_paste_btn: 'Вставить промт / код',
+        sh_dl_arch: '⬇️ Скачать безопасный файл',
         sh_next_step: 'Шаг 2: Сжать и сэкономить токены →',
         sh_drop_btn: '📎 Файл', sh_pre_prompt: 'Промт / Текст', sh_pre_env: '.env и ключи', sh_pre_pii: 'Код и ПДн',
         sh_plus_clean: '+ Сжать код', sh_copy: 'Скопировать безопасно', sh_clear: '🧹 Очистить RAM',
@@ -3296,8 +3300,11 @@ export async function refundCustomer(req) {
     const shieldRestoreIn = document.getElementById('shieldRestoreIn');
     const shieldRestoreOut = document.getElementById('shieldRestoreOut');
     const shieldReviewList = document.getElementById('shieldReviewList');
+    const downloadShieldArchiveBtn = document.getElementById('downloadShieldArchiveBtn');
     let shieldVault = { version: 1, entries: {} };
     let shieldAllowedValues = new Set();
+    let shieldArchiveSource = null; // { name, bytes } when user drops .zip / .xlsx / .docx
+    let shieldArchiveResult = null; // { filename, bytes }
 
     const RULE_LABELS = {
       en: {
@@ -3365,7 +3372,41 @@ export async function refundCustomer(req) {
       shieldTool.classList.add('has-code');
     }
 
+    async function runShieldArchive() {
+      if (!shieldArchiveSource) return;
+      const terms = (shieldCustomTerms.value || '').split(',').map((s) => s.trim()).filter(Boolean);
+      const style = shieldStyleSelect.value || 'brackets';
+      try {
+        const res = await maskZipArchive(shieldArchiveSource.bytes, shieldArchiveSource.name, {
+          style,
+          customTerms: terms,
+          allowValues: [...shieldAllowedValues],
+        });
+        shieldVault = res.vault;
+        shieldArchiveResult = { filename: res.filename, bytes: res.bytes };
+        shieldEditor.value = `[Archive loaded locally in RAM: ${shieldArchiveSource.name} (${(shieldArchiveSource.bytes.length / 1024).toFixed(1)} KB)]\n\nClick "Download Safe File" to save ${res.filename}.`;
+        shieldOutput.textContent = res.preview;
+        renderShieldReview(res.items || []);
+        if (downloadShieldArchiveBtn) {
+          downloadShieldArchiveBtn.style.display = 'inline-flex';
+          downloadShieldArchiveBtn.textContent = lang === 'ru' ? `⬇️ Скачать ${res.filename}` : `⬇️ Download ${res.filename}`;
+        }
+        const c = res.stats.totalMasked;
+        const cats = Object.entries(res.stats.byCategory || {}).map(([k, v]) => `${k}: ${v}`).join(' · ');
+        shieldStatPill.textContent = lang === 'ru' ? `🛡️ Скрыто: ${c} (${res.stats.filesMasked}/${res.stats.filesProcessed} ф.)` : `🛡️ Masked: ${c} (${res.stats.filesMasked}/${res.stats.filesProcessed} files)`;
+        shieldDetailBadge.textContent = cats || (lang === 'ru' ? '0 утечек' : '0 leaks');
+        if (c > 0) {
+          const ext = (shieldArchiveSource.name.split('.').pop() || 'zip').toLowerCase();
+          track('shield_mask', { count: c, mode: `archive:${ext}` });
+        }
+      } catch (err) {
+        shieldOutput.textContent = String(err.message || err);
+      }
+    }
+
     function runShieldDemo() {
+      if (shieldArchiveSource) { runShieldArchive(); return; }
+      if (downloadShieldArchiveBtn) downloadShieldArchiveBtn.style.display = 'none';
       const raw = shieldEditor.value || '';
       const terms = (shieldCustomTerms.value || '').split(',').map((s) => s.trim()).filter(Boolean);
       const style = shieldStyleSelect.value || 'brackets';
@@ -3423,6 +3464,8 @@ export async function refundCustomer(req) {
     });
 
     document.querySelectorAll('.shield-preset-btn').forEach((b) => b.addEventListener('click', () => {
+      shieldArchiveSource = null;
+      shieldArchiveResult = null;
       document.querySelectorAll('.shield-preset-btn').forEach((x) => x.classList.remove('active'));
       const key = b.dataset.shPreset;
       document.querySelectorAll(`.shield-preset-btn[data-sh-preset="${key}"]`).forEach((x) => x.classList.add('active'));
@@ -3433,6 +3476,8 @@ export async function refundCustomer(req) {
     }));
 
     document.getElementById('shieldPasteBtn').addEventListener('click', () => {
+      shieldArchiveSource = null;
+      shieldArchiveResult = null;
       shieldEditor.value = '';
       shieldOutput.textContent = '';
       openShieldWorkbench();
@@ -3441,18 +3486,47 @@ export async function refundCustomer(req) {
     });
 
     document.getElementById('shieldBackBtn').addEventListener('click', () => {
+      shieldArchiveSource = null;
+      shieldArchiveResult = null;
       shieldTool.classList.remove('has-code');
     });
 
     function loadShieldFile(f) {
       if (!f) return;
+      const isArch = /\.(?:zip|xlsx|docx)$/i.test(f.name || '');
       const reader = new FileReader();
-      reader.onload = () => {
-        shieldEditor.value = String(reader.result || '');
-        openShieldWorkbench();
-        runShieldDemo();
-      };
-      reader.readAsText(f);
+      if (isArch) {
+        reader.onload = () => {
+          shieldArchiveSource = { name: f.name, bytes: new Uint8Array(reader.result) };
+          shieldAllowedValues = new Set();
+          openShieldWorkbench();
+          runShieldArchive();
+        };
+        reader.readAsArrayBuffer(f);
+      } else {
+        shieldArchiveSource = null;
+        shieldArchiveResult = null;
+        reader.onload = () => {
+          shieldEditor.value = String(reader.result || '');
+          openShieldWorkbench();
+          runShieldDemo();
+        };
+        reader.readAsText(f);
+      }
+    }
+
+    if (downloadShieldArchiveBtn) {
+      downloadShieldArchiveBtn.addEventListener('click', () => {
+        if (!shieldArchiveResult) return;
+        const blob = new Blob([shieldArchiveResult.bytes], { type: 'application/octet-stream' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = shieldArchiveResult.filename;
+        a.click();
+        track('copy_result', { source: 'archive_download' });
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      });
     }
 
     document.getElementById('shieldFileInput').addEventListener('change', (e) => loadShieldFile(e.target.files?.[0]));
@@ -3481,6 +3555,8 @@ export async function refundCustomer(req) {
       shieldCustomTerms.value = '';
       shieldVault = { version: 1, entries: {} };
       shieldAllowedValues = new Set();
+      shieldArchiveSource = null;
+      shieldArchiveResult = null;
       runShieldDemo();
       shieldTool.classList.remove('has-code');
     });
