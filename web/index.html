@@ -1486,12 +1486,203 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
+
+    /* Top-left Theme Switcher (Relax vs For Expert) */
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .theme-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+    }
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .theme-btn.active {
+      background: var(--yellow);
+      color: #140b26;
+    }
+
+    /* =====================================================================
+       THEME 2: "FOR EXPERT" — Strict Dark Neon Futuristic (Purple + Yellow)
+       ===================================================================== */
+    html[data-theme="expert"] {
+      --bg: #070312;
+      --paper: #0d061f;
+      --surface: #120928;
+      --surface-soft: #1a0f36;
+      --code-bg: #080414;
+      --code-border: rgba(168, 85, 247, 0.38);
+      --ink: #c084fc;
+      --border: rgba(168, 85, 247, 0.42);
+      --border-soft: rgba(168, 85, 247, 0.24);
+      --border-strong: rgba(250, 204, 21, 0.55);
+      --text: #f8fafc;
+      --muted: #a79ec4;
+      --purple: #c084fc;
+      --purple-mid: #a855f7;
+      --purple-soft: rgba(168, 85, 247, 0.2);
+      --yellow: #facc15;
+      --yellow-hover: #fde047;
+      --yellow-soft: rgba(250, 204, 21, 0.14);
+      --coral: #fb7185;
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.16);
+      --red: #fb7185;
+      --red-soft: rgba(251, 113, 133, 0.16);
+      --shadow-sm: 0 4px 16px rgba(168, 85, 247, 0.16);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(168, 85, 247, 0.25);
+      --shadow-lg: 0 18px 50px rgba(0, 0, 0, 0.65), 0 0 32px rgba(168, 85, 247, 0.22);
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+      --radius-lg: 20px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      color-scheme: dark;
+    }
+    html[data-theme="expert"] body {
+      background-color: #070312;
+      background-image:
+        radial-gradient(60% 420px at 85% 4%, rgba(250, 204, 21, 0.11), transparent 65%),
+        radial-gradient(55% 460px at 12% 10%, rgba(168, 85, 247, 0.24), transparent 70%),
+        linear-gradient(rgba(168, 85, 247, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168, 85, 247, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+    html[data-theme="expert"] .nav-wrap {
+      background: rgba(7, 3, 18, 0.86);
+      border-bottom: 1px solid rgba(168, 85, 247, 0.28);
+    }
+    html[data-theme="expert"] .doodle-row { display: none; }
+    html[data-theme="expert"] .hero h1 { letter-spacing: -0.035em; }
+    html[data-theme="expert"] .hero h1 .accent {
+      background: linear-gradient(90deg, #facc15, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+    html[data-theme="expert"] .btn-primary {
+      background: #facc15;
+      color: #070312;
+      border: 1px solid #fde047;
+      box-shadow: 0 0 20px rgba(250, 204, 21, 0.28);
+    }
+    html[data-theme="expert"] .btn-purple {
+      background: linear-gradient(135deg, #9333ea, #6d28d9);
+      color: #ffffff;
+      border: 1px solid rgba(192, 132, 252, 0.6);
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.35);
+    }
+    html[data-theme="expert"] .btn-ghost,
+    html[data-theme="expert"] .copy-btn,
+    html[data-theme="expert"] .preset-btn {
+      background: rgba(168, 85, 247, 0.1);
+      color: #e9d5ff;
+      border: 1px solid rgba(168, 85, 247, 0.32);
+      box-shadow: none;
+    }
+    html[data-theme="expert"] .preset-btn.active {
+      background: #facc15;
+      color: #070312;
+      border-color: #facc15;
+    }
+    html[data-theme="expert"] .product-switch {
+      background: rgba(18, 9, 40, 0.9);
+      border: 1px solid rgba(168, 85, 247, 0.4);
+    }
+    html[data-theme="expert"] .prod-tab.active {
+      background: #facc15;
+      color: #070312;
+      border-color: #facc15;
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.35);
+    }
+    html[data-theme="expert"] .prod-tab.shield-tab.active {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      border-color: #34d399;
+      box-shadow: 0 0 18px rgba(52, 211, 153, 0.35);
+    }
+    html[data-theme="expert"] .hero-tool,
+    html[data-theme="expert"] .eco-strip,
+    html[data-theme="expert"] .conveyor-wrap,
+    html[data-theme="expert"] .step-card,
+    html[data-theme="expert"] .rm-card,
+    html[data-theme="expert"] .drawer,
+    html[data-theme="expert"] .bottom-card,
+    html[data-theme="expert"] .modal-box {
+      border-style: solid;
+      border-width: 1px;
+      border-color: rgba(168, 85, 247, 0.34);
+    }
+    html[data-theme="expert"] .drop-area {
+      border: 1.5px dashed rgba(168, 85, 247, 0.5);
+      background: rgba(168, 85, 247, 0.06);
+    }
+    html[data-theme="expert"] .bar-track { background: rgba(255, 255, 255, 0.08); }
+    html[data-theme="expert"] .station-btn.active .station-node {
+      background: #facc15;
+      color: #070312;
+      border-color: #facc15;
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.45);
+    }
+    html[data-theme="expert"] .control select {
+      background: #1a0f36;
+      color: #f8fafc;
+      color-scheme: dark;
+      border-color: rgba(168, 85, 247, 0.4);
+    }
+    html[data-theme="expert"] .control select option {
+      background: #120928;
+      color: #f8fafc;
+    }
+    html[data-theme="expert"] .shield-rule-tag.warn {
+      background: rgba(250, 204, 21, 0.16);
+      color: #fde047;
+    }
+    html[data-theme="expert"] .shield-review-row.is-allowed {
+      background: rgba(250, 204, 21, 0.12);
+      border-color: rgba(250, 204, 21, 0.5);
+    }
+    html[data-theme="expert"] .theme-btn.active {
+      background: #facc15;
+      color: #070312;
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.4);
+    }
+    html[data-theme="expert"] .ver-pill {
+      background: rgba(250, 204, 21, 0.15);
+      color: #facc15;
+      border-color: rgba(250, 204, 21, 0.45);
+    }
+    html[data-theme="expert"] .eco-card h4,
+    html[data-theme="expert"] .shield-restore-box summary { color: #f8fafc !important; }
   </style>
 </head>
 <body>
   <div class="nav-wrap">
     <nav>
-      <a href="#" class="logo" aria-label="RUTA">
+      <div class="nav-left">
+        <div class="theme-switch" role="group" aria-label="Theme">
+          <button class="theme-btn active" data-theme-val="relax" title="Light Relax Theme">☀️ Relax</button>
+          <button class="theme-btn" data-theme-val="expert" title="Dark Neon Futuristic Theme">⚡ For Expert</button>
+        </div>
+        <a href="#" class="logo" aria-label="RUTA">
         <svg class="logo-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="rutaBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
@@ -1510,6 +1701,7 @@
         </svg>
         RUTA <span class="ver-pill">v0.9.3</span>
       </a>
+      </div>
       <div class="nav-links">
         <a href="#compressor" data-i18n="nav_try">Compressor</a>
         <a href="#journey" data-i18n="nav_cjm">How It Works</a>
@@ -3569,6 +3761,25 @@ export async function refundCustomer(req) {
 
     bindCopy('copyShieldBtn', () => shieldOutput.textContent, 'sh_copy', { name: 'copy_result', data: { source: 'shield' } });
     bindCopy('copyRestoredBtn', () => shieldRestoreOut.textContent, 'sh_rcopy', { name: 'copy_result', data: { source: 'restore' } });
+
+    /* Theme Switcher (Relax vs For Expert) */
+    function applyTheme(t, persist = true) {
+      const val = t === 'expert' ? 'expert' : 'relax';
+      document.documentElement.setAttribute('data-theme', val);
+      document.querySelectorAll('.theme-btn').forEach((b) => b.classList.toggle('active', b.dataset.themeVal === val));
+      if (persist) {
+        try { localStorage.setItem('ruta_theme', val); } catch {}
+      }
+    }
+    document.querySelectorAll('.theme-btn').forEach((b) => b.addEventListener('click', () => {
+      const val = b.dataset.themeVal;
+      applyTheme(val, true);
+      track('theme_switch', { theme: val });
+    }));
+    try {
+      const savedTheme = localStorage.getItem('ruta_theme');
+      if (savedTheme === 'expert' || savedTheme === 'relax') applyTheme(savedTheme, false);
+    } catch {}
 
     /* Init — Start clean on Step 1 (Privacy Shield Dropzone, zero code wall!) */
     editor.value = COMPILER_PRESETS.safe_api;
