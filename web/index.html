@@ -2386,10 +2386,16 @@ npx ruta-dev init my-app</pre>
     };
 
     let BENCH = FALLBACK_BENCH;
-    try {
-      const resp = await fetch('./benchmark-results.json');
-      if (resp.ok) BENCH = await resp.json();
-    } catch {}
+    fetch('./benchmark-results.json')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data && Array.isArray(data.tasks)) {
+          BENCH = data;
+          renderBenchTable();
+          updateCalculator();
+        }
+      })
+      .catch(() => {});
 
     const I18N = {
       en: {
@@ -3141,8 +3147,8 @@ func GetUser(ctx context.Context, rawID string, db UsersReader) (*User, error) {
       editor.value = COMPILER_PRESETS[b.dataset.preset];
       runCompile();
     }));
-    document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => {
-      document.querySelectorAll('.tab').forEach((x) => x.classList.remove('active'));
+    document.querySelectorAll('#compilerDrawer .tab').forEach((t) => t.addEventListener('click', () => {
+      document.querySelectorAll('#compilerDrawer .tab').forEach((x) => x.classList.remove('active'));
       t.classList.add('active');
       currentTab = t.dataset.tab;
       renderOutput();
