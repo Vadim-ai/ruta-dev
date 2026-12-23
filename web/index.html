@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.counterapi.dev; font-src 'self'; object-src 'none'; base-uri 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.counterapi.dev https://cloud.umami.is https://api-gateway.umami.dev; font-src 'self'; object-src 'none'; base-uri 'self';" />
+  <!-- Umami Privacy-Friendly Analytics (cookieless, zero user code/PII) — replace data-website-id with your Umami ID -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="eaf6fe47-37eb-4e9b-a6d9-a8dbbc499266"></script>
   <title>RUTA — Local Privacy Shield, AI Code Compressor (-94%) &amp; AI Programming Language</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="apple-touch-icon" href="./favicon.svg" />
@@ -2816,6 +2818,14 @@ func GetUser(ctx context.Context, rawID string, db UsersReader) (*User, error) {
     const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     const fmtUsd = (v) => (v >= 100 ? '$' + Math.round(v).toLocaleString('en-US') : '$' + v.toFixed(2));
 
+    /* Privacy-friendly Umami funnel tracking (strictly anonymous counts/modes — zero user code or PII) */
+    const track = (name, data) => { try { window.umami?.track?.(name, data); } catch {} };
+    const _trackTimers = {};
+    const trackDebounced = (key, name, data, ms = 900) => {
+      clearTimeout(_trackTimers[key]);
+      _trackTimers[key] = setTimeout(() => track(name, data), ms);
+    };
+
     /* Visitor Counter (Starts at 26, syncs with CounterAPI if online, clean local fallback) */
     async function initVisitorCounter() {
       const BASE = 26;
@@ -2919,6 +2929,13 @@ func GetUser(ctx context.Context, rawID string, db UsersReader) (*User, error) {
         const mult = res.mapTokens > 0 ? Math.max(1, res.fullTokens / res.mapTokens).toFixed(1) : '1.0';
         mapStatusPill.textContent = lang === 'ru' ? `⚡ -${res.savedPct}% токенов` : `⚡ -${res.savedPct}% tokens`;
         mapCostPill.textContent = lang === 'ru' ? `~${mult}× дешевле` : `~${mult}× cheaper`;
+        if (src.trim().length > 10) {
+          trackDebounced('code_compress', 'code_compress', {
+            lang: file.split('.').pop() || 'ts',
+            mode: mapMode,
+            savedPct: res.savedPct,
+          });
+        }
       } catch (e) {
         mapOutput.textContent = String(e.message || e);
         mapStatusPill.textContent = lang === 'ru' ? '✖ Ошибка разбора' : '✖ Parse error';
@@ -3161,22 +3178,31 @@ func GetUser(ctx context.Context, rawID string, db UsersReader) (*User, error) {
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') mcpGuideModal.classList.remove('open'); });
     document.querySelectorAll('.ide-tab').forEach((b) => b.addEventListener('click', () => { currentIde = b.dataset.ide; renderIdeGuide(); }));
 
-    function bindCopy(btnId, textFn, i18nKey) {
+    function bindCopy(btnId, textFn, i18nKey, trackEvent) {
       const btn = document.getElementById(btnId);
       if (!btn) return;
       btn.addEventListener('click', async () => {
         try { await navigator.clipboard.writeText(textFn()); } catch {}
+        if (trackEvent) track(trackEvent.name, trackEvent.data);
         btn.textContent = lang === 'ru' ? 'Скопировано!' : 'Copied!';
         setTimeout(() => { btn.textContent = I18N[lang][i18nKey]; }, 1500);
       });
     }
-    bindCopy('copyMapBtn', () => mapOutput.textContent, 'mp_copy');
-    bindCopy('copyInstallBtn', () => document.getElementById('installBox').textContent, 's1_btn');
-    bindCopy('copyMcpBtn', () => document.getElementById('mcpBox').textContent, 's2_mcp');
+    bindCopy('copyMapBtn', () => mapOutput.textContent, 'mp_copy', { name: 'copy_result', data: { source: 'compress' } });
+    bindCopy('copyInstallBtn', () => document.getElementById('installBox').textContent, 's1_btn', { name: 'copy_install', data: { target: 'cli' } });
+    bindCopy('copyMcpBtn', () => document.getElementById('mcpBox').textContent, 's2_mcp', { name: 'copy_install', data: { target: 'mcp' } });
     bindCopy('copyEmailBtn', () => 'vadim.phobia@gmail.com', 'ct_copy');
-    bindCopy('gmCopy1', () => document.getElementById('gmCode1').textContent, 'gm_copy');
-    bindCopy('gmCopy2', () => document.getElementById('gmCode2').textContent, 'gm_copy');
-    bindCopy('gmCopy3', () => document.getElementById('gmCode3').textContent, 'gm_copy');
+    bindCopy('gmCopy1', () => document.getElementById('gmCode1').textContent, 'gm_copy', { name: 'copy_install', data: { target: 'guide_cli' } });
+    bindCopy('gmCopy2', () => document.getElementById('gmCode2').textContent, 'gm_copy', { name: 'copy_install', data: { target: 'guide_mcp' } });
+    bindCopy('gmCopy3', () => document.getElementById('gmCode3').textContent, 'gm_copy', { name: 'copy_install', data: { target: 'guide_rule' } });
+
+    document.querySelectorAll('a[href*="github.com/Vadim-ai/ruta-dev"]').forEach((a) => {
+      a.addEventListener('click', () => {
+        const href = a.getAttribute('href') || '';
+        const target = href.includes('/releases/') ? 'release' : href.includes('/docs') ? 'docs' : href.includes('benchmark') ? 'benchmark' : 'repo';
+        track('click_github', { target });
+      });
+    });
 
     document.getElementById('downloadGuideBtn').addEventListener('click', () => {
       const g = IDE_GUIDES[currentIde] || IDE_GUIDES.cursor;
@@ -3327,6 +3353,13 @@ export async function refundCustomer(req) {
       shieldStatPill.textContent = lang === 'ru' ? `🛡️ Скрыто: ${c}` : `🛡️ Masked: ${c}`;
       shieldDetailBadge.textContent = cats || (lang === 'ru' ? '0 утечек' : '0 leaks');
 
+      if (raw.trim().length > 5 && c > 0) {
+        trackDebounced('shield_mask', 'shield_mask', {
+          count: c,
+          mode: shieldCompressToggle.checked ? `${style}+compress` : style,
+        });
+      }
+
       runShieldRestore();
     }
 
@@ -3338,6 +3371,9 @@ export async function refundCustomer(req) {
       }
       const restored = unmask(aiText, shieldVault);
       shieldRestoreOut.textContent = restored.restoredText;
+      if (restored.restoredCount > 0) {
+        trackDebounced('shield_restore', 'shield_restore', { restoredCount: restored.restoredCount });
+      }
     }
 
     document.getElementById('tabCodeBtn').addEventListener('click', () => switchProduct('code'));
@@ -3424,8 +3460,8 @@ export async function refundCustomer(req) {
     shieldStyleSelect.addEventListener('change', runShieldDemo);
     shieldRestoreIn.addEventListener('input', runShieldRestore);
 
-    bindCopy('copyShieldBtn', () => shieldOutput.textContent, 'sh_copy');
-    bindCopy('copyRestoredBtn', () => shieldRestoreOut.textContent, 'sh_rcopy');
+    bindCopy('copyShieldBtn', () => shieldOutput.textContent, 'sh_copy', { name: 'copy_result', data: { source: 'shield' } });
+    bindCopy('copyRestoredBtn', () => shieldRestoreOut.textContent, 'sh_rcopy', { name: 'copy_result', data: { source: 'restore' } });
 
     /* Init — Start clean on Step 1 (Privacy Shield Dropzone, zero code wall!) */
     editor.value = COMPILER_PRESETS.safe_api;
