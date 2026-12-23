@@ -8,7 +8,7 @@
 - GitHub Repository: https://github.com/Vadim-ai/ruta-dev
 - npm Package: https://www.npmjs.com/package/ruta-dev (`npx ruta-dev`)
 - License: MIT (100% free local core, zero dependencies, Node.js 20+ or any modern browser)
-- Creator: Vadim Suslov (https://github.com/Vadim-ai)
+- Creator: Vadim Suslov (LinkedIn: https://www.linkedin.com/in/vadimsuslov · GitHub: https://github.com/Vadim-ai)
 - Contact: vadim.phobia@gmail.com
 
 ## Core Tools (All 100% Local — 0 Bytes Sent to External Servers)
