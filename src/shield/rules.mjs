@@ -35,6 +35,31 @@ export function shannonEntropy(str) {
   return ent;
 }
 
+export function isReadableBase64(str) {
+  if (!str || str.length < 16 || str.length % 4 !== 0) return false;
+  if (!/^[A-Za-z0-9+/]+={0,2}$/.test(str)) return false;
+  try {
+    let decoded = '';
+    if (typeof atob === 'function') {
+      const bin = atob(str);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      decoded = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+    } else if (typeof Buffer !== 'undefined') {
+      decoded = Buffer.from(str, 'base64').toString('utf8');
+    } else {
+      return false;
+    }
+    if (!decoded || decoded.length < 10) return false;
+    // Must be printable text containing spaces/words (typical encoded log phrase, not random binary key)
+    const printable = /^[\p{L}\p{N}\s.,:;!?'"()\[\]{}\-_/@#+=*%&]+$/u.test(decoded);
+    const hasSpace = /\s/.test(decoded.trim());
+    return printable && hasSpace;
+  } catch {
+    return false;
+  }
+}
+
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const SAFE_EMAIL_DOMAINS = new Set(['example.com', 'example.org', 'example.net', 'redacted.local', 'test.local']);
 const SAFE_IPS = new Set(['127.0.0.1', '0.0.0.0', '255.255.255.255']);

@@ -1,7 +1,7 @@
 // Ruta Privacy Shield v0.9 — Local Zero-Dependency Masking & Reversible Restoration Core
 // Runs 100% locally in Browser (RAM-only) and Node.js (CLI / MCP) — 0 bytes sent to servers.
 
-import { BUILTIN_RULES } from './rules.mjs';
+import { BUILTIN_RULES, isReadableBase64 } from './rules.mjs';
 
 function escapeRegex(str) {
   return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -45,6 +45,8 @@ export function mask(input, options = {}) {
     .map((t) => String(t).trim())
     .filter((t) => t.length >= 2)
     .slice(0, maxCustom);
+
+  const allowSet = new Set(Array.isArray(options.allowValues) ? options.allowValues.map(String) : []);
 
   // Build reverse lookup from any incoming vault for deterministic cross-file masking
   const vaultEntries = options.vault && options.vault.entries ? { ...options.vault.entries } : {};
@@ -103,24 +105,46 @@ export function mask(input, options = {}) {
       const end = start + value.length;
       if (!value || overlaps(spans, start, end)) continue;
       if (rule.validate && !rule.validate(value, m)) continue;
-      spans.push({ start, end, value, category: rule.category, ruleId: rule.id });
+      const effectiveRuleId = rule.id === 'high_entropy' && isReadableBase64(value) ? 'base64_text' : rule.id;
+      spans.push({ start, end, value, category: rule.category, ruleId: effectiveRuleId });
     }
   }
 
   // Apply replacements from right to left so indices stay exact
   spans.sort((a, b) => a.start - b.start);
-  const resolved = spans.map((s) => {
-    const placeholder = getOrCreatePlaceholder(s.category, s.value);
-    byCategory[s.category] = (byCategory[s.category] || 0) + 1;
-    byRule[s.ruleId] = (byRule[s.ruleId] || 0) + 1;
-    return { ...s, placeholder };
-  });
+  const itemsByValue = new Map();
+  const resolved = [];
+
+  for (const s of spans) {
+    const isAllowed = allowSet.has(s.value);
+    const placeholder = isAllowed ? null : getOrCreatePlaceholder(s.category, s.value);
+
+    if (!itemsByValue.has(s.value)) {
+      itemsByValue.set(s.value, {
+        placeholder: placeholder || `(${s.category})`,
+        original: s.value,
+        category: s.category,
+        ruleId: s.ruleId,
+        count: 0,
+        allowed: isAllowed,
+      });
+    }
+    itemsByValue.get(s.value).count += 1;
+
+    if (!isAllowed) {
+      byCategory[s.category] = (byCategory[s.category] || 0) + 1;
+      byRule[s.ruleId] = (byRule[s.ruleId] || 0) + 1;
+      resolved.push({ ...s, placeholder });
+    }
+  }
 
   let maskedText = text;
   for (let i = resolved.length - 1; i >= 0; i--) {
     const r = resolved[i];
     maskedText = maskedText.slice(0, r.start) + r.placeholder + maskedText.slice(r.end);
   }
+
+  const items = [...itemsByValue.values()];
 
   return {
     maskedText,
@@ -130,9 +154,11 @@ export function mask(input, options = {}) {
       createdAt: new Date().toISOString(),
       entries: vaultEntries,
     },
+    items,
     stats: {
       totalMasked: resolved.length,
       uniqueEntities: Object.keys(vaultEntries).length,
+      allowedCount: items.filter((it) => it.allowed).length,
       byCategory,
       byRule,
     },

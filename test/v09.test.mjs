@@ -61,3 +61,25 @@ const host = "10.0.0.5";
   const statsOnly = analyze(input, { customTerms: ['ProjectPhoenix'] });
   assert.equal(statsOnly.totalMasked, 4);
 });
+
+test('v0.9.1 Privacy Shield tags readable base64_text reason and supports per-item allowValues', () => {
+  const b64Phrase = Buffer.from('Connection timeout retrying payment worker 3', 'utf8').toString('base64');
+  const fakeKey = 'sk_' + 'live_51NxYzAbCdEfGhIjKlMnOpQrStUvWx';
+  const logLine = `msg="${b64Phrase}" api="${fakeKey}"`;
+
+  // By default (fail-closed), BOTH are masked, and base64 phrase carries clear ruleId = base64_text
+  const res1 = mask(logLine);
+  assert.ok(!res1.maskedText.includes(b64Phrase));
+  assert.ok(!res1.maskedText.includes(fakeKey));
+  const b64Item = res1.items.find((i) => i.original === b64Phrase);
+  assert.ok(b64Item, 'b64 item must appear in items list');
+  assert.equal(b64Item.ruleId, 'base64_text');
+  assert.equal(b64Item.allowed, false);
+
+  // User reviews locally and allows the safe base64 log phrase while keeping API key strictly masked
+  const res2 = mask(logLine, { allowValues: [b64Phrase] });
+  assert.ok(res2.maskedText.includes(b64Phrase), 'allowed value must stay visible');
+  assert.ok(!res2.maskedText.includes(fakeKey), 'real API key must stay masked');
+  assert.equal(res2.stats.allowedCount, 1);
+  assert.equal(res2.stats.totalMasked, 1);
+});

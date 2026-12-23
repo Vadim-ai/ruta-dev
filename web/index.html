@@ -671,6 +671,56 @@
       padding: 12px 16px;
       text-align: left;
     }
+    .shield-review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 10px;
+      max-height: 220px;
+      overflow: auto;
+    }
+    .shield-review-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.77rem;
+    }
+    .shield-review-row.is-allowed {
+      background: var(--yellow-soft);
+      border-color: var(--ink);
+    }
+    .shield-review-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+    }
+    .shield-rule-tag {
+      background: var(--purple-soft);
+      color: var(--purple);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 0.71rem;
+      font-weight: 700;
+    }
+    .shield-rule-tag.warn {
+      background: var(--yellow-soft);
+      color: #854d0e;
+    }
+    .shield-orig-preview {
+      color: var(--muted);
+      max-width: 240px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
     .shield-restore-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1446,7 +1496,7 @@
           <path d="M20 48V16H35.5C41.8 16 46 19.8 46 25.5C46 30.2 43.1 33.6 38.4 34.7L47 48H39.2L31.6 35.6H26.4V48H20ZM26.4 30.2H34.8C37.9 30.2 39.6 28.5 39.6 25.7C39.6 22.9 37.9 21.4 34.8 21.4H26.4V30.2Z" fill="url(#rutaGrad)"/>
           <circle cx="48" cy="16" r="3.5" fill="#facc15"/>
         </svg>
-        RUTA <span class="ver-pill">v0.9.0</span>
+        RUTA <span class="ver-pill">v0.9.1</span>
       </a>
       <div class="nav-links">
         <a href="#compressor" data-i18n="nav_try">Compressor</a>
@@ -1550,6 +1600,11 @@
               <pre id="shieldOutput"></pre>
             </div>
           </div>
+
+          <details id="shieldReviewDetails" class="shield-restore-box">
+            <summary style="cursor:pointer; font-weight:700; font-size:0.86rem; color:var(--ink);" id="shieldReviewSummary" data-i18n="sh_rev_sum">🔍 Review Masked Items (reasons &amp; 1-click exceptions) ▾</summary>
+            <div id="shieldReviewList" class="shield-review-list"></div>
+          </details>
 
           <details id="shieldRestoreDetails" class="shield-restore-box">
             <summary style="cursor:pointer; font-weight:700; font-size:0.86rem; color:var(--ink);" data-i18n="sh_restore_sum">🔓 Restore AI Reply (Unmask placeholders locally from RAM vault) ▾</summary>
@@ -2317,9 +2372,9 @@ npx ruta-dev init my-app</pre>
   </div>
 
   <script type="module">
-    import { compile } from './compiler/index.mjs?v=090';
-    import { mapSource } from './compiler/mapper-core.mjs?v=090';
-    import { mask, unmask } from './shield/index.mjs?v=090';
+    import { compile } from './compiler/index.mjs?v=091';
+    import { mapSource } from './compiler/mapper-core.mjs?v=091';
+    import { mask, unmask } from './shield/index.mjs?v=091';
 
     const FALLBACK_BENCH = {
       tasks: [
@@ -2348,6 +2403,7 @@ npx ruta-dev init my-app</pre>
         sh_in_lbl: 'Raw Code / .env / Logs (stays in RAM)',
         sh_out_lbl: 'Safe Output for ChatGPT / Claude / Cursor',
         sh_restore_sum: '🔓 Restore AI Reply (Unmask placeholders locally from RAM vault) ▾',
+        sh_rev_sum: '🔍 Review Masked Items (reasons & 1-click exceptions) ▾',
         sh_rin_lbl: 'Paste ChatGPT / Claude reply here',
         sh_rout_lbl: 'Restored Original Code (100% local)', sh_rcopy: 'Copy Restored',
         sh_verify_tip: '🔒 <strong>Zero-trust check:</strong> open DevTools → Network (or turn off Wi-Fi) — <strong>0 outbound requests</strong> · CLI: <code>npx ruta-dev shield .env</code>',
@@ -2490,6 +2546,7 @@ npx ruta-dev init my-app</pre>
         sh_in_lbl: 'Исходный код / .env / логи (только в RAM)',
         sh_out_lbl: 'Безопасный текст для ChatGPT / Claude / Cursor',
         sh_restore_sum: '🔓 Восстановить ответ ИИ (вернуть оригиналы локально из RAM) ▾',
+        sh_rev_sum: '🔍 Проверить скрытое (причины и исключения в 1 клик) ▾',
         sh_rin_lbl: 'Вставьте ответ ChatGPT / Claude сюда',
         sh_rout_lbl: 'Восстановленный код (100% локально)', sh_rcopy: 'Скопировать',
         sh_verify_tip: '🔒 <strong>Проверка ИБ:</strong> откройте DevTools → Network (или выключите Wi-Fi) — <strong>0 исходящих запросов</strong> · CLI: <code>npx ruta-dev shield .env</code>',
@@ -3174,7 +3231,59 @@ export async function refundCustomer(req) {
     const shieldDetailBadge = document.getElementById('shieldDetailBadge');
     const shieldRestoreIn = document.getElementById('shieldRestoreIn');
     const shieldRestoreOut = document.getElementById('shieldRestoreOut');
+    const shieldReviewList = document.getElementById('shieldReviewList');
     let shieldVault = { version: 1, entries: {} };
+    let shieldAllowedValues = new Set();
+
+    const RULE_LABELS = {
+      en: {
+        pem_key: 'private_key', db_uri: 'db_url', api_key: 'api_key', jwt: 'jwt',
+        bearer: 'bearer_token', env_secret: 'env_secret', email: 'email', card: 'card (Luhn)',
+        phone: 'phone', ipv4: 'ip_address', internal_domain: 'internal_domain',
+        high_entropy: 'high_entropy', base64_text: 'base64_text (check)', custom_term: 'custom_word',
+      },
+      ru: {
+        pem_key: 'приватный ключ', db_uri: 'URL базы', api_key: 'API-ключ', jwt: 'JWT-токен',
+        bearer: 'Bearer-токен', env_secret: '.env секрет', email: 'email', card: 'карта (Луна)',
+        phone: 'телефон', ipv4: 'IP-адрес', internal_domain: 'внутр. домен',
+        high_entropy: 'выс. энтропия', base64_text: 'base64-текст (проверь)', custom_term: 'своё слово',
+      },
+    };
+
+    function renderShieldReview(items) {
+      if (!shieldReviewList) return;
+      if (!items || !items.length) {
+        shieldReviewList.innerHTML = `<div style="font-size:0.78rem; color:var(--muted);">${lang === 'ru' ? 'Подозрительных данных не найдено.' : 'No sensitive items detected.'}</div>`;
+        return;
+      }
+      const labels = RULE_LABELS[lang] || RULE_LABELS.en;
+      shieldReviewList.innerHTML = items.map((it, idx) => {
+        const reason = labels[it.ruleId] || it.ruleId;
+        const warnCls = (it.ruleId === 'high_entropy' || it.ruleId === 'base64_text') ? ' warn' : '';
+        const preview = it.original.length > 34 ? it.original.slice(0, 18) + '…' + it.original.slice(-10) : it.original;
+        const btnLabel = it.allowed
+          ? (lang === 'ru' ? '🛡️ Скрыть снова' : '🛡️ Mask again')
+          : (lang === 'ru' ? '👁 Оставить открытым' : '👁 Keep visible');
+        return `<div class="shield-review-row${it.allowed ? ' is-allowed' : ''}">
+          <div class="shield-review-meta">
+            <strong>${esc(it.placeholder)}</strong>
+            <span class="shield-rule-tag${warnCls}">${esc(reason)}</span>
+            <span class="shield-orig-preview" title="${esc(it.original)}">${esc(preview)}</span>
+          </div>
+          <button type="button" class="copy-btn shield-toggle-item-btn" data-item-idx="${idx}" style="padding:3px 10px; font-size:0.72rem;">${btnLabel}</button>
+        </div>`;
+      }).join('');
+
+      shieldReviewList.querySelectorAll('.shield-toggle-item-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = items[Number(btn.dataset.itemIdx)];
+          if (!item) return;
+          if (shieldAllowedValues.has(item.original)) shieldAllowedValues.delete(item.original);
+          else shieldAllowedValues.add(item.original);
+          runShieldDemo();
+        });
+      });
+    }
 
     function switchProduct(prod) {
       const isShield = prod === 'shield';
@@ -3192,8 +3301,9 @@ export async function refundCustomer(req) {
       const raw = shieldEditor.value || '';
       const terms = (shieldCustomTerms.value || '').split(',').map((s) => s.trim()).filter(Boolean);
       const style = shieldStyleSelect.value || 'brackets';
-      const res = mask(raw, { style, customTerms: terms });
+      const res = mask(raw, { style, customTerms: terms, allowValues: [...shieldAllowedValues] });
       shieldVault = res.vault;
+      renderShieldReview(res.items || []);
 
       let finalOut = res.maskedText;
       if (shieldCompressToggle.checked && finalOut.trim()) {
@@ -3292,6 +3402,7 @@ export async function refundCustomer(req) {
       shieldRestoreOut.textContent = '';
       shieldCustomTerms.value = '';
       shieldVault = { version: 1, entries: {} };
+      shieldAllowedValues = new Set();
       runShieldDemo();
       shieldTool.classList.remove('has-code');
     });
