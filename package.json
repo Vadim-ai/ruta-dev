@@ -1,6 +1,6 @@
 {
   "name": "ruta-dev",
-  "version": "0.9.3",
+  "version": "0.9.4",
   "description": "Ruta — The first AI-native, secure-by-construction backend programming language that compiles to TypeScript.",
   "type": "module",
   "author": "Vadim <vadim.phobia@gmail.com>",

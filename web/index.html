@@ -3507,7 +3507,8 @@ export async function refundCustomer(req) {
         bearer: 'bearer_token', env_secret: 'env_secret', email: 'email', card: 'card (Luhn)',
         phone: 'phone', ipv4: 'ipv4', ipv6: 'ipv6', doc_id: 'document_id', dob: 'date_of_birth',
         medical: 'medical_phi', person: 'full_name', address: 'address',
-        internal_domain: 'internal_domain', high_entropy: 'high_entropy',
+        internal_domain: 'internal_domain', url: 'website / url', work_env: 'work_env (dev/stage/jira)',
+        company: 'company', bank_acc: 'requisites (OGRN/BIK)', high_entropy: 'high_entropy',
         base64_text: 'base64_text (check)', custom_term: 'custom_word',
       },
       ru: {
@@ -3515,7 +3516,8 @@ export async function refundCustomer(req) {
         bearer: 'Bearer-токен', env_secret: '.env секрет', email: 'email', card: 'карта (Луна)',
         phone: 'телефон', ipv4: 'IPv4', ipv6: 'IPv6', doc_id: 'документ (СНИЛС/паспорт/ИНН)',
         dob: 'дата рождения', medical: 'мед. данные', person: 'ФИО', address: 'адрес',
-        internal_domain: 'внутр. домен', high_entropy: 'выс. энтропия',
+        internal_domain: 'внутр. домен', url: 'сайт / URL', work_env: 'рабочая среда (dev/stage/jira)',
+        company: 'компания (ООО/АО/ИП)', bank_acc: 'реквизиты (ОГРН/БИК/р/с)', high_entropy: 'выс. энтропия',
         base64_text: 'base64-текст (проверь)', custom_term: 'своё слово',
       },
     };

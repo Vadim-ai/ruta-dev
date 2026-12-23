@@ -153,3 +153,39 @@ test('v0.9.3 Privacy Shield masks & restores multi-file .zip and .xlsx spreadshe
   assert.ok(outXml.includes('<si><t>{{PERSON_1}}</t></si>'));
   assert.ok(outXml.includes('<si><t>{{EMAIL_1}}</t></si>'));
 });
+
+test('v0.9.4 Privacy Shield masks split-run Word .docx URLs, staging envs, companies & hyperlinks without breaking XML namespaces', async () => {
+  const docXml = `<?xml version="1.0" encoding="UTF-8"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:body>
+    <w:p><w:r><w:t>Стенд: https://</w:t></w:r><w:proofErr w:type="spellStart"/><w:r><w:t>stage.crm.mybank.ru/orders</w:t></w:r></w:p>
+    <w:p><w:r><w:t>Задача в jira.acme-corp.ru для ООО «Альфа-Тех», ОГРН 1027700132195</w:t></w:r></w:p>
+    <w:p><w:r><w:t>Контакт: Петрова </w:t></w:r><w:r><w:t>Анна Сергеевна</w:t></w:r></w:p>
+  </w:body>
+</w:document>`;
+  const relsXml = `<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Target="https://confluence.mybank.ru/display/SPEC" TargetMode="External"/></Relationships>`;
+
+  const rawDocx = await writeZip([
+    { name: 'word/document.xml', data: docXml },
+    { name: 'word/_rels/document.xml.rels', data: relsXml },
+  ]);
+
+  const res = await maskZipArchive(rawDocx, 'spec.docx');
+  assert.ok(res.stats.totalMasked >= 5, `Expected >=5 masked items, got ${res.stats.totalMasked}`);
+
+  const entries = await readZip(res.bytes);
+  const outDoc = new TextDecoder().decode(entries.find((e) => e.name === 'word/document.xml').data);
+  const outRels = new TextDecoder().decode(entries.find((e) => e.name === 'word/_rels/document.xml.rels').data);
+
+  // Real business analyst data is masked even across split Word runs!
+  assert.ok(!outDoc.includes('stage.crm.mybank.ru'));
+  assert.ok(!outDoc.includes('jira.acme-corp.ru'));
+  assert.ok(!outDoc.includes('ООО «Альфа-Тех»'));
+  assert.ok(!outDoc.includes('1027700132195'));
+  assert.ok(!outDoc.includes('Анна Сергеевна'));
+  assert.ok(!outRels.includes('confluence.mybank.ru'));
+
+  // Word's own XML namespaces stay 100% intact!
+  assert.ok(outDoc.includes('http://schemas.openxmlformats.org/wordprocessingml/2006/main'));
+  assert.ok(outRels.includes('http://schemas.openxmlformats.org/package/2006/relationships'));
+});

@@ -165,13 +165,81 @@ export async function writeZip(entries) {
 }
 
 const TEXT_EXT_RE = /\.(?:txt|md|csv|tsv|json|yaml|yml|xml|env|log|ini|cfg|conf|sql|py|ts|tsx|js|jsx|mjs|cjs|php|java|go|rs|rb|cs|cpp|c|h|html|css|sh|ruta)$/i;
-const OFFICE_XML_RE = /^(?:xl\/sharedStrings\.xml|xl\/worksheets\/sheet\d+\.xml|word\/document\.xml|word\/header\d*\.xml|word\/footer\d*\.xml|docProps\/core\.xml)$/i;
+const OFFICE_XML_RE = /^(?:xl\/sharedStrings\.xml|xl\/worksheets\/sheet\d+\.xml|word\/document\.xml|word\/header\d*\.xml|word\/footer\d*\.xml|word\/_rels\/document\.xml\.rels|docProps\/core\.xml)$/i;
 
 function isOfficeArchive(filename) {
   return /\.(?:xlsx|docx)$/i.test(filename || '');
 }
 
-function maskXmlTextNodes(xml, opts, state) {
+function escapeXml(str) {
+  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function unescapeXml(str) {
+  return String(str).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+}
+
+function maskDocxParagraphs(xml, opts, state) {
+  // Word splits single URLs / names across multiple <w:t> runs (proofErr, formatting).
+  // Join all <w:t> text inside each <w:p> paragraph, mask the full text, and write back cleanly!
+  return xml.replace(/<w:p\b[\s\S]*?<\/w:p>/g, (para) => {
+    const tRegex = /(<w:t\b[^>]*>)([\s\S]*?)(<\/w:t>)/g;
+    const runs = [];
+    let m;
+    while ((m = tRegex.exec(para)) !== null) {
+      runs.push({ full: m[0], open: m[1], text: unescapeXml(m[2]), close: m[3], index: m.index });
+    }
+    if (!runs.length) return para;
+
+    const joined = runs.map((r) => r.text).join('');
+    if (!joined.trim()) return para;
+
+    const res = mask(joined, { ...opts, vault: state.vault });
+    state.vault = res.vault;
+    if (res.stats.totalMasked === 0) return para;
+
+    state.totalMasked += res.stats.totalMasked;
+    for (const [k, v] of Object.entries(res.stats.byCategory || {})) {
+      state.byCategory[k] = (state.byCategory[k] || 0) + v;
+    }
+    for (const it of res.items || []) state.itemsMap.set(it.original, it);
+
+    // Put masked paragraph text into the first <w:t> (with xml:space="preserve") and empty subsequent runs
+    let out = para;
+    for (let i = runs.length - 1; i >= 0; i--) {
+      const r = runs[i];
+      let openTag = r.open;
+      if (i === 0 && !openTag.includes('xml:space')) {
+        openTag = openTag.replace('<w:t', '<w:t xml:space="preserve"');
+      }
+      const newBody = i === 0 ? escapeXml(res.maskedText) : '';
+      out = out.slice(0, r.index) + openTag + newBody + r.close + out.slice(r.index + r.full.length);
+    }
+    return out;
+  });
+}
+
+function maskRelsTargets(xml, opts, state) {
+  return xml.replace(/(Target=")(https?:\/\/[^"]+)(")/gi, (all, pre, url, post) => {
+    const res = mask(url, { ...opts, vault: state.vault });
+    state.vault = res.vault;
+    if (res.stats.totalMasked === 0) return all;
+    state.totalMasked += res.stats.totalMasked;
+    for (const [k, v] of Object.entries(res.stats.byCategory || {})) {
+      state.byCategory[k] = (state.byCategory[k] || 0) + v;
+    }
+    for (const it of res.items || []) state.itemsMap.set(it.original, it);
+    return pre + escapeXml(res.maskedText) + post;
+  });
+}
+
+function maskXmlTextNodes(xml, opts, state, entryName = '') {
+  if (/^word\/_rels\//i.test(entryName)) {
+    return maskRelsTargets(xml, opts, state);
+  }
+  if (/^word\/(?:document|header\d*|footer\d*)\.xml$/i.test(entryName)) {
+    return maskDocxParagraphs(xml, opts, state);
+  }
   // Split strictly into XML tags vs text nodes so XML tags/attributes are NEVER corrupted
   const parts = xml.split(/(<[^>]+>)/g);
   for (let i = 0; i < parts.length; i++) {
@@ -230,7 +298,7 @@ export async function maskZipArchive(buffer, filename = 'archive.zip', options =
     const before = state.totalMasked;
 
     if (office) {
-      maskedText = maskXmlTextNodes(text, options, state);
+      maskedText = maskXmlTextNodes(text, options, state, entry.name);
     } else {
       const res = mask(text, { ...options, vault: state.vault });
       state.vault = res.vault;

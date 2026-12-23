@@ -63,6 +63,11 @@ export function isReadableBase64(str) {
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const SAFE_EMAIL_DOMAINS = new Set(['example.com', 'example.org', 'example.net', 'redacted.local', 'test.local']);
 const SAFE_IPS = new Set(['127.0.0.1', '0.0.0.0', '255.255.255.255']);
+const SAFE_URL_HOSTS = new Set([
+  'example.com', 'example.org', 'example.net', 'localhost', '127.0.0.1',
+  'www.w3.org', 'w3.org', 'schemas.openxmlformats.org', 'schemas.microsoft.com',
+  'purl.org', 'ns.adobe.com', 'dublincore.org',
+]);
 
 export const BUILTIN_RULES = [
   // 1. PEM Private Keys
@@ -186,12 +191,42 @@ export const BUILTIN_RULES = [
     regex: /(?:адрес|проживает|address)\s*[:=]\s*([^\n;]{6,140})|(?<![А-ЯЁа-яёA-Za-z0-9_])(?:г\.\s*[А-ЯЁ][а-яё-]+,\s*)?(?:ул\.|улица|пр-?т|проспект|пер\.|переулок|ш\.|шоссе|б-р|бульвар)\s+[А-ЯЁа-яё0-9.-]+(?:,\s*(?:д\.|дом|корп\.|стр\.|кв\.|оф\.)\s*[0-9А-Яа-я/-]+)+/gi,
     group: 1,
   },
-  // 11. Internal Corporate Domains
+  // 11. Internal Corporate Domains & Work Environments (dev/stage/test/qa/jira/confluence/crm/gitlab/admin/portal...)
   {
     id: 'internal_domain',
     category: 'DOMAIN',
     regex: /\b[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*\.(?:corp|internal|local|lan|intranet)\b/gi,
     validate: (val) => !val.toLowerCase().endsWith('redacted.local'),
+  },
+  {
+    id: 'url',
+    category: 'URL',
+    regex: /\bhttps?:\/\/([a-z0-9.-]+(?::\d+)?)([^\s'"`<>)\]]*)/gi,
+    validate: (full, match) => {
+      const host = (match[1] || '').split(':')[0].toLowerCase();
+      if (!host || SAFE_URL_HOSTS.has(host)) return false;
+      if (host.endsWith('.openxmlformats.org') || host.endsWith('.w3.org') || host.endsWith('.redacted.local')) return false;
+      return true;
+    },
+  },
+  {
+    id: 'work_env',
+    category: 'DOMAIN',
+    regex: /\b(?:dev|stage|staging|test|qa|uat|preprod|prod|stand|sandbox|jira|confluence|wiki|gitlab|bitbucket|jenkins|grafana|kibana|sentry|crm|erp|admin|portal|vpn|lk|backoffice|api|auth|sso)[a-z0-9-]*\.[a-z0-9.-]+\.[a-z]{2,12}\b/gi,
+    validate: (val) => !val.toLowerCase().endsWith('.redacted.local') && !SAFE_URL_HOSTS.has(val.toLowerCase()),
+  },
+  // 11b. Legal Entities & Company Names (RU: ООО/АО/ПАО/ЗАО/ИП; EN: LLC/Ltd/Inc/GmbH)
+  {
+    id: 'company',
+    category: 'COMPANY',
+    regex: /(?<![А-ЯЁа-яёA-Za-z0-9_])(?:ООО|ОАО|ЗАО|ПАО|АО)\s*[«"„][^»"“\n]{2,60}[»"“]|(?<![А-ЯЁа-яёA-Za-z0-9_])ИП\s+[А-ЯЁ][а-яё-]{1,24}(?:\s+[А-ЯЁ][а-яё.-]{1,24}){1,2}|\b[A-Z][A-Za-z0-9&-]{1,30}(?:\s+[A-Z][A-Za-z0-9&-]{1,30}){0,2}\s+(?:LLC|Ltd\.?|Inc\.?|Corp\.?|GmbH)\b/g,
+  },
+  // 11c. Russian Business Requisites (ОГРН, КПП, БИК, р/с, к/с, Договор №)
+  {
+    id: 'bank_acc',
+    category: 'DOC',
+    regex: /(?:огрн|кпп|бик|р\/с|к\/с|расч[её]тный\s+сч[её]т|договор)\s*[:№#-]?\s*([0-9A-ZА-Я/-]{6,25})/gi,
+    group: 1,
   },
   // 12. Controlled High-Entropy Strings (inside quotes or after =/:, excluding UUIDs, URLs & code identifiers)
   {
