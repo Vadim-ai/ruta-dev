@@ -122,11 +122,15 @@ export const BUILTIN_RULES = [
       return digits.length >= 13 && digits.length <= 19 && luhnValid(digits);
     },
   },
-  // 9. Phone Numbers (international formats like +7 (999) 123-45-67 or +1-555-234-5678)
+  // 9. Phone Numbers (international +44 7700 900123, +7 (999) 123-45-67, RU 8 (999) 000-00-00, compact 79990000000 / 89990000000)
   {
     id: 'phone',
     category: 'PHONE',
-    regex: /(?<!\w)\+\d{1,3}[\s.-]?(?:\(\d{2,4}\)|\d{2,4})[\s.-]?\d{3}[\s.-]?\d{2}[\s.-]?\d{2}\b/g,
+    regex: /(?<!\w)(?:\+\d{1,3}[\s.-]?(?:\(\d{2,5}\)|\d{2,5})(?:[\s.-]?\d{2,4}){1,3}|8[\s.-]?\(\d{3}\)[\s.-]?\d{3}[\s.-]?\d{2}[\s.-]?\d{2}|(?:7|8)9\d{9})(?!\w)/g,
+    validate: (val) => {
+      const digits = val.replace(/\D/g, '');
+      return digits.length >= 10 && digits.length <= 15;
+    },
   },
   // 10. IPv4 Addresses (excluding localhost / 0.0.0.0)
   {
@@ -134,6 +138,53 @@ export const BUILTIN_RULES = [
     category: 'IP',
     regex: /\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b/g,
     validate: (val) => !SAFE_IPS.has(val) && !val.startsWith('192.0.2.'),
+  },
+  // 10b. IPv6 Addresses (full & compressed, excluding ::1 localhost)
+  {
+    id: 'ipv6',
+    category: 'IP',
+    regex: /(?<![A-Fa-f0-9:])(?:(?:[0-9A-Fa-f]{1,4}:){7}[0-9A-Fa-f]{1,4}|(?:[0-9A-Fa-f]{1,4}:){1,7}:(?:[0-9A-Fa-f]{1,4}:){0,6}[0-9A-Fa-f]{1,4}|(?:[0-9A-Fa-f]{1,4}:){1,7}:|::(?:[0-9A-Fa-f]{1,4}:){0,6}[0-9A-Fa-f]{1,4})(?![A-Fa-f0-9:])/g,
+    validate: (val) => val !== '::1' && !val.toLowerCase().startsWith('2001:db8::'),
+  },
+  // 10c. Russian & Generic ID Documents (SNILS, SSN, Passport, INN, OMS policy)
+  {
+    id: 'doc_id',
+    category: 'DOC',
+    regex: /\b\d{3}-\d{3}-\d{3}[\s-]\d{2}\b|\b\d{3}-\d{2}-\d{4}\b/g,
+  },
+  {
+    id: 'doc_id',
+    category: 'DOC',
+    regex: /(?:паспорт|серия|инн|сни?лс|омс|полис|passport|ssn|tin|inn)\s*[:№#-]?\s*([A-ZА-Я0-9]{2,4}[\s-]?\d{2,6}(?:[\s-]\d{4,6})?)/gi,
+    group: 1,
+  },
+  // 10d. Dates of Birth (labeled RU/EN)
+  {
+    id: 'dob',
+    category: 'DOB',
+    regex: /(?:дата\s+рождения|д\.?\s*р\.?|род\.|birth[_\s-]?date|dob|date\s+of\s+birth)\s*[:=]?\s*['"]?(\d{1,2}[./-]\d{1,2}[./-]\d{2,4}|\d{4}-\d{2}-\d{2})['"]?/gi,
+    group: 1,
+  },
+  // 10e. Medical Context / PHI (labeled diagnosis, complaints, ICD-10, treatment)
+  {
+    id: 'medical',
+    category: 'MEDICAL',
+    regex: /(?:диагноз|жалобы|анамнез|лечение|назначение|мкб-?10|пациент|diagnosis|icd-?10|symptoms|prescription)\s*[:=]\s*([^\n;]{3,140})/gi,
+    group: 1,
+  },
+  // 10f. Full Names (ФИО — 3-word Cyrillic with patronymic OR labeled ФИО/Name)
+  {
+    id: 'person',
+    category: 'PERSON',
+    regex: /(?:фио|клиент|получатель|full[_\s-]?name)\s*[:=]\s*([А-ЯЁA-Z][а-яёa-z-]+(?:\s+[А-ЯЁA-Z][а-яёa-z.-]+){1,2})|\b[А-ЯЁ][а-яё-]{1,24}\s+[А-ЯЁ][а-яё-]{1,24}\s+[А-ЯЁ][а-яё-]{2,24}(?:ович|евич|ич|овна|евна|ична)\b/g,
+    group: 1,
+  },
+  // 10g. Postal / Street Addresses (RU & EN)
+  {
+    id: 'address',
+    category: 'ADDRESS',
+    regex: /(?:адрес|проживает|address)\s*[:=]\s*([^\n;]{6,140})|\b(?:г\.\s*[А-ЯЁ][а-яё-]+,\s*)?(?:ул\.|улица|пр-?т|проспект|пер\.|переулок|ш\.|шоссе|б-р|бульвар)\s+[А-ЯЁа-яё0-9.-]+(?:,\s*(?:д\.|дом|корп\.|стр\.|кв\.|оф\.)\s*[0-9А-Яа-я/-]+)+/gi,
+    group: 1,
   },
   // 11. Internal Corporate Domains
   {

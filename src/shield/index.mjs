@@ -96,7 +96,7 @@ export function mask(input, options = {}) {
     while ((m = re.exec(text)) !== null) {
       let value = m[0];
       let start = m.index;
-      if (rule.group && m[rule.group] !== undefined) {
+      if (rule.group && m[rule.group] !== undefined && m[rule.group] !== '') {
         value = m[rule.group];
         const rel = m[0].indexOf(value);
         if (rel < 0) continue;

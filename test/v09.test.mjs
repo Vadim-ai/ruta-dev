@@ -83,3 +83,37 @@ test('v0.9.1 Privacy Shield tags readable base64_text reason and supports per-it
   assert.equal(res2.stats.allowedCount, 1);
   assert.equal(res2.stats.totalMasked, 1);
 });
+
+test('v0.9.2 Privacy Shield catches UK/RU phones, IPv6, ФИО, address, DOB, SNILS/passport & medical context', () => {
+  const sample = [
+    'UK: +44 7700 900123',
+    'RU1: 8 (999) 000-00-00',
+    'RU2: 79990000000',
+    'IPv6: 2001:0db8:85a3:0000:0000:8a2e:0370:7334 and fe80::1ff:fe23:4567:890a',
+    'Пациент: Иванов Иван Иванович',
+    'Дата рождения: 12.05.1990',
+    'СНИЛС: 123-456-789 01, паспорт 4512 123456',
+    'Адрес: г. Москва, ул. Ленина, д. 10, кв. 5',
+    'Диагноз: J06.9 Острая респираторная инфекция',
+  ].join('\n');
+
+  const res = mask(sample);
+  for (const leak of [
+    '+44 7700 900123',
+    '8 (999) 000-00-00',
+    '79990000000',
+    '2001:0db8:85a3:0000:0000:8a2e:0370:7334',
+    'fe80::1ff:fe23:4567:890a',
+    'Иванов Иван Иванович',
+    '12.05.1990',
+    '123-456-789 01',
+    '4512 123456',
+    'ул. Ленина, д. 10, кв. 5',
+    'Острая респираторная инфекция',
+  ]) {
+    assert.ok(!res.maskedText.includes(leak), `Must mask: ${leak}\nGot:\n${res.maskedText}`);
+  }
+
+  const back = unmask(res.maskedText, res.vault);
+  assert.equal(back.restoredText, sample);
+});
