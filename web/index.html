@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.counterapi.dev https://cloud.umami.is https://gateway.umami.is https://api-gateway.umami.dev; font-src 'self'; object-src 'none'; base-uri 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cloud.umami.is https://gateway.umami.is https://api-gateway.umami.dev; font-src 'self'; object-src 'none'; base-uri 'self';" />
   <!-- Umami Privacy-Friendly Analytics (cookieless, zero user code/PII) — replace data-website-id with your Umami ID -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="eaf6fe47-37eb-4e9b-a6d9-a8dbbc499266"></script>
   <title>RUTA — Local Privacy Shield, AI Code Compressor (-94%) &amp; AI Programming Language</title>
@@ -31,7 +31,7 @@
         "name": "Ruta (ruta-dev)",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "macOS, Windows, Linux, Web",
-        "softwareVersion": "0.9.3",
+        "softwareVersion": "1.0.0",
         "license": "https://opensource.org/licenses/MIT",
         "url": "https://ruta-dev.space/",
         "downloadUrl": "https://www.npmjs.com/package/ruta-dev",
@@ -95,37 +95,38 @@
   </script>
   <style>
     :root {
-      --bg: #fffdf6;
-      --paper: #fffef9;
-      --surface: #ffffff;
-      --surface-soft: #fdf8eb;
-      --code-bg: #1f172e;
-      --code-border: #3a2b56;
-      --ink: #241b35;
-      --border: #2c223d;
-      --border-soft: #d9cfb8;
-      --border-strong: #2c223d;
-      --text: #20172f;
-      --muted: #5f566e;
-      --purple: #6d28d9;
-      --purple-mid: #7c3aed;
-      --purple-soft: #f3e8ff;
-      --yellow: #fde047;
-      --yellow-hover: #facc15;
-      --yellow-soft: #fef9c3;
-      --coral: #fb7185;
-      --green: #059669;
-      --green-soft: #d1fae5;
-      --red: #e11d48;
-      --red-soft: #ffe4e6;
-      --shadow-sm: 3px 3px 0 rgba(36, 27, 53, 0.14);
-      --shadow-md: 5px 5px 0 rgba(36, 27, 53, 0.16);
-      --shadow-lg: 6px 6px 0 #241b35;
-      --sans: "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Marker Felt", cursive, sans-serif;
+      --bg: #0A0A0A;
+      --paper: #0E0E10;
+      --surface: #111113;
+      --surface-soft: #141416;
+      --code-bg: #0C0C0E;
+      --code-border: rgba(255, 255, 255, 0.08);
+      --ink: rgba(255, 255, 255, 0.14);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #F5F5F7;
+      --muted: #86868B;
+      --purple: #F5F5F7;
+      --purple-mid: #A1A1AA;
+      --purple-soft: rgba(255, 255, 255, 0.06);
+      --yellow: #FACC15;
+      --yellow-hover: #FDE047;
+      --yellow-soft: rgba(250, 204, 21, 0.09);
+      --coral: #FB7185;
+      --green: #34D399;
+      --green-soft: rgba(52, 211, 153, 0.12);
+      --red: #FB7185;
+      --red-soft: rgba(251, 113, 133, 0.12);
+      --shadow-sm: none;
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.45);
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
       --mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --radius-lg: 24px 19px 26px 20px / 19px 25px 20px 23px;
-      --radius-md: 18px 14px 19px 15px / 15px 18px 14px 17px;
-      --radius-sm: 13px 10px 14px 11px / 11px 13px 10px 12px;
+      --radius-lg: 20px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      color-scheme: dark;
     }
 
     * { box-sizing: border-box; }
@@ -137,28 +138,24 @@
     body {
       margin: 0;
       font-family: var(--sans);
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(#cfc5b1 1.35px, transparent 1.35px),
-        radial-gradient(50% 340px at 86% 6%, rgba(253, 224, 71, 0.28), transparent 68%),
-        radial-gradient(42% 300px at 10% 14%, rgba(168, 85, 247, 0.08), transparent 70%);
-      background-size: 22px 22px, 100% 100%, 100% 100%;
+      background-color: #0A0A0A;
+      background-image: none;
       color: var(--text);
-      line-height: 1.58;
+      line-height: 1.6;
       overflow-x: hidden;
     }
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; }
 
-    /* Sticky Notebook Top Bar */
+    /* Quiet Minimalist Top Bar */
     .nav-wrap {
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(255, 253, 246, 0.94);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 2px dashed var(--border-soft);
+      background: rgba(10, 10, 10, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
     nav {
       max-width: 1080px;
@@ -1487,254 +1484,372 @@
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
 
-    /* Top-left Theme Switcher (Relax vs For Expert) */
-    .nav-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .theme-switch {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      padding: 3px;
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 999px;
-      box-shadow: var(--shadow-sm);
-    }
-    .theme-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s ease;
-    }
-    .theme-btn.active {
-      background: var(--yellow);
-      color: #140b26;
-    }
-
     /* =====================================================================
-       THEME 2: "FOR EXPERT" — Strict Dark Neon Futuristic (Purple + Yellow)
+       QUIETCUBES + APPLE "LIGHT & SILENCE" — UNIFIED MATTE DARK SYSTEM
        ===================================================================== */
-    html[data-theme="expert"] {
-      --bg: #070312;
-      --paper: #0d061f;
-      --surface: #120928;
-      --surface-soft: #1a0f36;
-      --code-bg: #080414;
-      --code-border: rgba(168, 85, 247, 0.38);
-      --ink: #c084fc;
-      --border: rgba(168, 85, 247, 0.42);
-      --border-soft: rgba(168, 85, 247, 0.24);
-      --border-strong: rgba(250, 204, 21, 0.55);
-      --text: #f8fafc;
-      --muted: #a79ec4;
-      --purple: #c084fc;
-      --purple-mid: #a855f7;
-      --purple-soft: rgba(168, 85, 247, 0.2);
-      --yellow: #facc15;
-      --yellow-hover: #fde047;
-      --yellow-soft: rgba(250, 204, 21, 0.14);
-      --coral: #fb7185;
-      --green: #34d399;
-      --green-soft: rgba(52, 211, 153, 0.16);
-      --red: #fb7185;
-      --red-soft: rgba(251, 113, 133, 0.16);
-      --shadow-sm: 0 4px 16px rgba(168, 85, 247, 0.16);
-      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(168, 85, 247, 0.25);
-      --shadow-lg: 0 18px 50px rgba(0, 0, 0, 0.65), 0 0 32px rgba(168, 85, 247, 0.22);
-      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
-      --radius-lg: 20px;
-      --radius-md: 16px;
-      --radius-sm: 12px;
-      color-scheme: dark;
+    .doodle-row { display: none !important; }
+    .hero { padding: 72px 0 40px; }
+    .hero h1 {
+      font-size: clamp(2.15rem, 4.6vw, 3.35rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+      color: #F5F5F7;
+      margin: 18px 0 18px;
     }
-    html[data-theme="expert"] body {
-      background-color: #070312;
-      background-image:
-        radial-gradient(60% 420px at 85% 4%, rgba(250, 204, 21, 0.11), transparent 65%),
-        radial-gradient(55% 460px at 12% 10%, rgba(168, 85, 247, 0.24), transparent 70%),
-        linear-gradient(rgba(168, 85, 247, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(168, 85, 247, 0.04) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
-    }
-    html[data-theme="expert"] .nav-wrap {
-      background: rgba(7, 3, 18, 0.86);
-      border-bottom: 1px solid rgba(168, 85, 247, 0.28);
-    }
-    html[data-theme="expert"] .doodle-row { display: none; }
-    html[data-theme="expert"] .hero h1 { letter-spacing: -0.035em; }
-    html[data-theme="expert"] .hero h1 .accent {
-      background: linear-gradient(90deg, #facc15, #c084fc);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .hero h1 .accent {
+      color: #86868B;
+      background: none;
       text-decoration: none;
     }
-    html[data-theme="expert"] .btn-primary {
-      background: #facc15;
-      color: #070312;
-      border: 1px solid #fde047;
-      box-shadow: 0 0 20px rgba(250, 204, 21, 0.28);
+    .hero-sub {
+      max-width: 620px;
+      margin: 0 auto 36px;
+      font-size: 1.06rem;
+      line-height: 1.6;
+      color: #86868B;
     }
-    html[data-theme="expert"] .btn-purple {
-      background: linear-gradient(135deg, #9333ea, #6d28d9);
-      color: #ffffff;
-      border: 1px solid rgba(192, 132, 252, 0.6);
-      box-shadow: 0 0 20px rgba(168, 85, 247, 0.35);
+    .hero-tag {
+      background: #141416;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #A1A1AA;
+      box-shadow: none;
+      font-weight: 500;
+      letter-spacing: 0.01em;
     }
-    html[data-theme="expert"] .btn-ghost,
-    html[data-theme="expert"] .copy-btn,
-    html[data-theme="expert"] .preset-btn {
-      background: rgba(168, 85, 247, 0.1);
-      color: #e9d5ff;
-      border: 1px solid rgba(168, 85, 247, 0.32);
+    .hero-dot { background: #34D399; box-shadow: none; }
+    .section { padding-top: 108px; }
+    .section-head h2 {
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #F5F5F7;
+    }
+    .ver-pill {
+      background: #141416;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #86868B;
+      font-weight: 600;
+    }
+    .lang-switch {
+      background: #111113;
+      border: 1px solid rgba(255, 255, 255, 0.1);
       box-shadow: none;
     }
-    html[data-theme="expert"] .preset-btn.active {
-      background: #facc15;
-      color: #070312;
-      border-color: #facc15;
+    .lang-btn { color: #86868B; }
+    .lang-btn.active { background: #FFFFFF; color: #0A0A0A; }
+
+    /* Calm Monochrome Buttons (Pure White Primary like Apple / Linear) */
+    .btn {
+      border-radius: 999px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      box-shadow: none !important;
+      transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
     }
-    html[data-theme="expert"] .product-switch {
-      background: rgba(18, 9, 40, 0.9);
-      border: 1px solid rgba(168, 85, 247, 0.4);
+    .btn-primary {
+      background: #FFFFFF;
+      color: #0A0A0A;
+      border: 1px solid #FFFFFF;
     }
-    html[data-theme="expert"] .prod-tab.active {
-      background: #facc15;
-      color: #070312;
-      border-color: #facc15;
-      box-shadow: 0 0 18px rgba(250, 204, 21, 0.35);
+    .btn-primary:hover { background: #E5E5EA; border-color: #E5E5EA; }
+    .btn-purple {
+      background: #FFFFFF;
+      color: #0A0A0A;
+      border: 1px solid #FFFFFF;
     }
-    html[data-theme="expert"] .prod-tab.shield-tab.active {
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #ffffff;
-      border-color: #34d399;
-      box-shadow: 0 0 18px rgba(52, 211, 153, 0.35);
+    .btn-purple:hover { background: #E5E5EA; border-color: #E5E5EA; }
+    .btn-ghost, .copy-btn, .preset-btn {
+      background: #141416;
+      color: #F5F5F7;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      box-shadow: none;
     }
-    html[data-theme="expert"] .hero-tool,
-    html[data-theme="expert"] .eco-strip,
-    html[data-theme="expert"] .conveyor-wrap,
-    html[data-theme="expert"] .step-card,
-    html[data-theme="expert"] .rm-card,
-    html[data-theme="expert"] .drawer,
-    html[data-theme="expert"] .bottom-card,
-    html[data-theme="expert"] .modal-box {
-      border-style: solid;
-      border-width: 1px;
-      border-color: rgba(168, 85, 247, 0.34);
+    .btn-ghost:hover, .copy-btn:hover, .preset-btn:hover {
+      background: #1C1C20;
+      border-color: rgba(255, 255, 255, 0.24);
     }
-    html[data-theme="expert"] .drop-area {
-      border: 1.5px dashed rgba(168, 85, 247, 0.5);
-      background: rgba(168, 85, 247, 0.06);
+    .preset-btn.active {
+      background: #FFFFFF;
+      color: #0A0A0A;
+      border-color: #FFFFFF;
     }
-    html[data-theme="expert"] .bar-track { background: rgba(255, 255, 255, 0.08); }
-    html[data-theme="expert"] .station-btn.active .station-node {
-      background: #facc15;
-      color: #070312;
-      border-color: #facc15;
-      box-shadow: 0 0 18px rgba(250, 204, 21, 0.45);
+
+    /* Product Switcher & Clean Surfaces */
+    .product-switch {
+      background: #111113;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: none;
+      margin-bottom: 20px;
     }
-    html[data-theme="expert"] .control select {
-      background: #1a0f36;
-      color: #f8fafc;
+    .prod-tab {
+      color: #86868B;
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    .prod-tab:hover { color: #F5F5F7; }
+    .prod-tab.active, .prod-tab.shield-tab.active {
+      background: #FFFFFF;
+      color: #0A0A0A;
+      border-color: #FFFFFF;
+      box-shadow: none;
+    }
+    .prod-arrow { color: #52525B; font-weight: 500; }
+
+    .hero-tool, .eco-strip, .conveyor-wrap, .step-card, .rm-card, .drawer, .bottom-card, .modal-box {
+      background: #111113;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      border-radius: 18px;
+      box-shadow: none;
+    }
+    .drop-area {
+      background: #141416;
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+    }
+    .drop-area.dragover {
+      border-color: #FFFFFF;
+      background: #18181B;
+    }
+    .drop-icon {
+      background: #1C1C20;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: none;
+    }
+    .shield-bar, .shield-restore-box, .tool-footer, .examples-bar {
+      background: #141416;
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+    .shield-bar, .shield-restore-box { border-style: solid; border-width: 1px 0; }
+    .shield-input {
+      background: #0C0C0E;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #F5F5F7;
+    }
+    .shield-check {
+      background: #0C0C0E;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #F5F5F7;
+    }
+    .pane {
+      background: #0C0C0E;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .pane-head {
+      background: #111113;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #86868B;
+    }
+    .pane-head select, .control select {
+      background: #141416;
+      color: #F5F5F7;
+      border: 1px solid rgba(255, 255, 255, 0.14);
       color-scheme: dark;
-      border-color: rgba(168, 85, 247, 0.4);
     }
-    html[data-theme="expert"] .control select option {
-      background: #120928;
-      color: #f8fafc;
+    .pane-head select option, .control select option {
+      background: #111113;
+      color: #F5F5F7;
     }
-    html[data-theme="expert"] .shield-rule-tag.warn {
-      background: rgba(250, 204, 21, 0.16);
-      color: #fde047;
-    }
-    html[data-theme="expert"] .shield-review-row.is-allowed {
-      background: rgba(250, 204, 21, 0.12);
-      border-color: rgba(250, 204, 21, 0.5);
-    }
-    html[data-theme="expert"] .theme-btn.active {
-      background: #facc15;
-      color: #070312;
-      box-shadow: 0 0 12px rgba(250, 204, 21, 0.4);
-    }
-    html[data-theme="expert"] .ver-pill {
-      background: rgba(250, 204, 21, 0.15);
-      color: #facc15;
-      border-color: rgba(250, 204, 21, 0.45);
-    }
-    html[data-theme="expert"] .eco-card h4,
-    html[data-theme="expert"] .shield-restore-box summary { color: #f8fafc !important; }
-    html[data-theme="expert"] .bottom-card.donate {
-      background: linear-gradient(145deg, rgba(168, 85, 247, 0.2), rgba(250, 204, 21, 0.1));
-      border-color: rgba(250, 204, 21, 0.48);
-    }
-    html[data-theme="expert"] .drawer-body { background: #0d061f; }
-    html[data-theme="expert"] .info-tile.good,
-    html[data-theme="expert"] .rm-card.live {
-      background: rgba(52, 211, 153, 0.1);
-      border-color: rgba(52, 211, 153, 0.35);
-    }
-    html[data-theme="expert"] .info-tile.warn {
-      background: rgba(251, 113, 133, 0.1);
-      border-color: rgba(251, 113, 133, 0.35);
-    }
-    html[data-theme="expert"] .info-tile.accent {
-      background: rgba(168, 85, 247, 0.14);
-      border-color: rgba(168, 85, 247, 0.4);
-    }
-    html[data-theme="expert"] .bar-card.win,
-    html[data-theme="expert"] .rm-card.next,
-    html[data-theme="expert"] .kpi.highlight {
+    .saving-pill {
       background: rgba(250, 204, 21, 0.1);
-      border-color: rgba(250, 204, 21, 0.48);
+      color: #FACC15;
+      border: 1px solid rgba(250, 204, 21, 0.25);
     }
-    html[data-theme="expert"] .hero-tag {
-      background: rgba(168, 85, 247, 0.16);
-      border-color: rgba(168, 85, 247, 0.45);
-      color: #e9d5ff;
+    .saving-pill.emerald {
+      background: rgba(52, 211, 153, 0.1);
+      color: #34D399;
+      border: 1px solid rgba(52, 211, 153, 0.28);
+    }
+    .eco-core-pill {
+      background: #141416;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #A1A1AA;
+      font-weight: 600;
+    }
+    .eco-card {
+      background: #141416;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .eco-card:hover { border-color: rgba(255, 255, 255, 0.2); }
+    .eco-card h4, .shield-restore-box summary { color: #F5F5F7 !important; }
+    .drawer-body { background: #0E0E10; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+    .info-tile, .info-tile.good, .info-tile.warn, .info-tile.accent,
+    .rm-card.live, .rm-card.next, .bar-card, .bar-card.win, .kpi, .kpi.highlight, .faq-item {
+      background: #141416 !important;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .info-tile.good { border-color: rgba(52, 211, 153, 0.28); }
+    .info-tile.warn { border-color: rgba(251, 113, 133, 0.28); }
+    .info-tile.accent { border-color: rgba(255, 255, 255, 0.16); }
+    .kpi.highlight { border-color: rgba(250, 204, 21, 0.28); }
+    .kpi.highlight .value { color: #FACC15; }
+    .bar-track { background: rgba(255, 255, 255, 0.08); }
+    .station-node {
+      background: #141416;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #86868B;
+      box-shadow: none;
+    }
+    .station-btn.active .station-node {
+      background: #FFFFFF;
+      color: #0A0A0A;
+      border-color: #FFFFFF;
+      box-shadow: none;
+    }
+    .station-btn.passed .station-node {
+      background: #1C1C20;
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #F5F5F7;
+    }
+    .persona-tab.active, .target-pill.active, .ide-tab.active, .arena-scale-btn.active {
+      background: #FFFFFF;
+      color: #0A0A0A;
+      border-color: #FFFFFF;
+    }
+    .shield-review-row {
+      background: #0C0C0E;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .shield-review-row.is-allowed {
+      background: rgba(250, 204, 21, 0.08);
+      border-color: rgba(250, 204, 21, 0.28);
+    }
+    .shield-rule-tag {
+      background: rgba(255, 255, 255, 0.08);
+      color: #D4D4D8;
+    }
+    .shield-rule-tag.warn {
+      background: rgba(250, 204, 21, 0.12);
+      color: #FACC15;
+    }
+    .visitor-badge {
+      background: #111113;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .visitor-dot { background: #34D399; }
+
+    /* Mission · Green AI Section (Light & Silence) */
+    .mission-box {
+      background: #111113;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 44px 40px;
+    }
+    @media (max-width: 680px) { .mission-box { padding: 30px 22px; } }
+    .mission-eyebrow {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #34D399;
+      margin-bottom: 12px;
+    }
+    .mission-title {
+      margin: 0 0 14px;
+      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+      color: #F5F5F7;
+    }
+    .mission-text {
+      margin: 0 0 32px;
+      max-width: 680px;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: #86868B;
+    }
+    .mission-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 720px) { .mission-metrics { grid-template-columns: 1fr; } }
+    .mission-metric {
+      background: #141416;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 20px 22px;
+    }
+    .mission-val {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #F5F5F7;
+      margin-bottom: 6px;
+    }
+    .mission-val.green { color: #34D399; }
+    .mission-val.gold { color: #FACC15; }
+    .mission-lbl {
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: #86868B;
+    }
+
+    /* Clean Author Block */
+    .author-section {
+      margin-top: 40px;
+      background: #111113;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 36px 40px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    @media (max-width: 680px) { .author-section { padding: 28px 22px; } }
+    .author-info h3 {
+      margin: 0 0 8px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #F5F5F7;
+    }
+    .author-info p {
+      margin: 0;
+      max-width: 540px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: #86868B;
+    }
+    .author-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
     }
   </style>
 </head>
 <body>
   <div class="nav-wrap">
     <nav>
-      <div class="nav-left">
-        <div class="theme-switch" role="group" aria-label="Theme">
-          <button class="theme-btn active" data-theme-val="relax" title="Light Relax Theme">☀️ Relax</button>
-          <button class="theme-btn" data-theme-val="expert" title="Dark Neon Futuristic Theme">⚡ For Expert</button>
-        </div>
-        <a href="#" class="logo" aria-label="RUTA">
+      <a href="#" class="logo" aria-label="RUTA">
         <svg class="logo-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="rutaBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#3b0764"/>
-              <stop offset="100%" stop-color="#140b26"/>
+              <stop offset="0%" stop-color="#18181B"/>
+              <stop offset="100%" stop-color="#0A0A0A"/>
             </linearGradient>
             <linearGradient id="rutaGrad" x1="14" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#fde047"/>
-              <stop offset="60%" stop-color="#facc15"/>
-              <stop offset="100%" stop-color="#c084fc"/>
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="70%" stop-color="#E4E4E7"/>
+              <stop offset="100%" stop-color="#A1A1AA"/>
             </linearGradient>
           </defs>
-          <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#rutaBg)"/>
+          <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#rutaBg)" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
           <path d="M20 48V16H35.5C41.8 16 46 19.8 46 25.5C46 30.2 43.1 33.6 38.4 34.7L47 48H39.2L31.6 35.6H26.4V48H20ZM26.4 30.2H34.8C37.9 30.2 39.6 28.5 39.6 25.7C39.6 22.9 37.9 21.4 34.8 21.4H26.4V30.2Z" fill="url(#rutaGrad)"/>
-          <circle cx="48" cy="16" r="3.5" fill="#facc15"/>
+          <circle cx="48" cy="16" r="3.5" fill="#34D399"/>
         </svg>
-        RUTA <span class="ver-pill">v0.9.3</span>
+        RUTA <span class="ver-pill">v1.0</span>
       </a>
-      </div>
       <div class="nav-links">
-        <a href="#compressor" data-i18n="nav_try">Compressor</a>
+        <a href="#compressor" data-i18n="nav_try">Tools</a>
         <a href="#journey" data-i18n="nav_cjm">How It Works</a>
-        <a href="#roadmap" data-i18n="nav_rm">Roadmap</a>
+        <a href="#mission" data-i18n="nav_mission">Mission</a>
         <a href="#deep-dive" data-i18n="nav_deep">Deep Dive</a>
         <a href="https://github.com/Vadim-ai/ruta-dev" target="_blank" rel="noopener">GitHub</a>
       </div>
@@ -2218,13 +2333,13 @@ npx ruta-dev init my-app</pre>
       <div class="roadmap-box">
         <div class="rm-progress-top">
           <span data-i18n="rm_prog_lbl">Progress to v1.0 GA</span>
-          <span style="color: var(--purple);">98% · v0.9.3 Live</span>
+          <span style="color: var(--green);">100% · v1.0 Live</span>
         </div>
         <div class="rm-progress-bar"><div class="rm-progress-fill"></div></div>
 
         <div class="rm-grid">
           <div class="rm-card live">
-            <span class="rm-badge" data-i18n="rm_b1">SHIPPED · v0.3–v0.9.3</span>
+            <span class="rm-badge" data-i18n="rm_b1">SHIPPED · v0.3–v1.0</span>
             <h3 data-i18n="rm_c1_t">Core, Compression &amp; MCP</h3>
             <ul data-i18n="rm_c1_l">
               <li>Universal <code>ruta map</code> for Py/TS/JS/PHP/Java/Go (up to -94%)</li>
@@ -2258,7 +2373,7 @@ npx ruta-dev init my-app</pre>
         </div>
 
         <div class="ver-bar">
-          <a class="ver-chip latest" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v0.9.3" target="_blank" rel="noopener"><strong>v0.9.3</strong> <span data-i18n="ver_9">Privacy Shield (.zip / Excel / Word / PII)</span></a>
+          <a class="ver-chip latest" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v1.0.0" target="_blank" rel="noopener"><strong>v1.0</strong> <span data-i18n="ver_9">Privacy Shield (.zip / Excel / Word / PII) &amp; Green AI</span></a>
           <a class="ver-chip" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v0.8.0" target="_blank" rel="noopener"><strong>v0.8.0</strong> <span data-i18n="ver_8">Universal ruta map (-94%)</span></a>
           <a class="ver-chip" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v0.7.0" target="_blank" rel="noopener"><strong>v0.7.0</strong> <span data-i18n="ver_7">Compact MCP &amp; crud (-90%)</span></a>
           <a class="ver-chip" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v0.6.0" target="_blank" rel="noopener"><strong>v0.6.0</strong> <span data-i18n="ver_6">import, contracts &amp; LSP</span></a>
@@ -2328,7 +2443,7 @@ npx ruta-dev init my-app</pre>
       <details id="calcDrawer" class="drawer">
         <summary>
           <div>
-            <div class="drawer-title" data-i18n="dr2_t">💰 AI Savings Calculator (v0.9.3)</div>
+            <div class="drawer-title" data-i18n="dr2_t">💰 AI Savings Calculator (v1.0)</div>
             <div class="drawer-sub" data-i18n="dr2_s">Estimate your monthly LLM savings across tasks, token prices, and fast-model downscaling</div>
           </div>
           <span class="drawer-chevron" data-i18n="dr_open">Open ▾</span>
@@ -2521,44 +2636,52 @@ npx ruta-dev init my-app</pre>
       </details>
     </section>
 
-    <!-- 6. SELF-SERVE GUIDE & DONATE -->
-    <section id="contact" class="contact-grid">
-      <div class="bottom-card">
-        <div>
-          <h3 data-i18n="ct_title">100% Self-Serve · Docs &amp; Bug Reports</h3>
-          <p data-i18n="ct_desc">Everything runs out of the box with zero calls or manual setup. Found a bug? Open an issue on GitHub or send a note:</p>
-        </div>
-        <div class="bottom-actions">
-          <button class="btn btn-purple open-guide-btn" data-i18n="guide_open_btn">Open Setup Guide →</button>
-          <a class="btn btn-ghost" href="mailto:vadim.phobia@gmail.com?subject=Ruta%20Feedback%20%2F%20Bug">vadim.phobia@gmail.com</a>
-          <button class="copy-btn" id="copyEmailBtn" data-i18n="ct_copy">Copy Email</button>
+    <!-- 6. MISSION · GREEN AI (ECOLOGY & ECONOMY) -->
+    <section id="mission" class="section">
+      <div class="mission-box">
+        <div class="mission-eyebrow" data-i18n="mis_eye">MISSION · GREEN AI</div>
+        <h2 class="mission-title" data-i18n="mis_title">Less noise. Less compute. Less CO₂.</h2>
+        <p class="mission-text" data-i18n="mis_text">We created the Ruta programming language and its local toolkit for both Ecology and Economy. Every redundant token AI agents read or generate burns real GPU power and data-center electricity. By cutting coding tokens by 60–80% and running privacy masking 100% locally in your browser, Ruta makes AI development lighter for both teams and the planet.</p>
+        <div class="mission-metrics">
+          <div class="mission-metric">
+            <div class="mission-val gold">-60–80%</div>
+            <div class="mission-lbl" data-i18n="mis_m1">Tokens &amp; GPU inference load</div>
+          </div>
+          <div class="mission-metric">
+            <div class="mission-val green">0 bytes</div>
+            <div class="mission-lbl" data-i18n="mis_m2">Sent to external servers for masking</div>
+          </div>
+          <div class="mission-metric">
+            <div class="mission-val">~1 TWh / yr</div>
+            <div class="mission-lbl" data-i18n="mis_m3">Potential energy saved across 100k AI teams (a mid-sized city)</div>
+          </div>
         </div>
       </div>
 
-      <div id="donate" class="bottom-card donate">
-        <div>
-          <h3 data-i18n="don_title">Support Open-Source Ruta</h3>
-          <p data-i18n="don_desc">100% free, MIT-licensed. Donations fund new export targets (Python, Rust, Java, WASI), IDE plugins, and open AI benchmarks.</p>
+      <!-- Clean Author Block -->
+      <div id="contact" class="author-section">
+        <div class="author-info">
+          <h3 data-i18n="au_title">Built by Vadim Suslov</h3>
+          <p data-i18n="au_sub">100% free &amp; open-source (MIT). Open to partnerships, collaborations &amp; acquisition inquiries.</p>
         </div>
-        <div class="bottom-actions">
-          <a class="btn btn-primary" href="https://donate.webmoney.com/w/MTRCWd1Ngfg2faiJ5RjQxu" target="_blank" rel="noopener" data-i18n="don_btn">Donate via WebMoney</a>
-          <a class="btn btn-ghost" href="https://github.com/Vadim-ai/ruta-dev" target="_blank" rel="noopener">GitHub ★</a>
+        <div class="author-links">
+          <a class="btn btn-primary btn-sm" href="https://www.linkedin.com/in/vadimsuslov" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/Vadim-ai/ruta-dev" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-ghost btn-sm" href="mailto:vadim.phobia@gmail.com?subject=Ruta%20Inquiry">vadim.phobia@gmail.com</a>
+          <button class="copy-btn" id="copyEmailBtn" data-i18n="ct_copy">Copy Email</button>
+          <a class="btn btn-ghost btn-sm" href="https://donate.webmoney.com/w/MTRCWd1Ngfg2faiJ5RjQxu" target="_blank" rel="noopener" data-i18n="don_btn">Support (MIT)</a>
         </div>
       </div>
     </section>
 
     <footer>
       <div>
-        <strong>Ruta v0.9.3</strong> · MIT ·
-        <a href="https://github.com/Vadim-ai/ruta-dev" target="_blank" rel="noopener">github.com/Vadim-ai/ruta-dev</a> ·
+        <strong>Ruta v1.0</strong> · MIT ·
+        <a href="https://github.com/Vadim-ai/ruta-dev" target="_blank" rel="noopener">GitHub</a> ·
         <a href="https://www.linkedin.com/in/vadimsuslov" target="_blank" rel="noopener">LinkedIn</a> ·
         <a href="mailto:vadim.phobia@gmail.com">vadim.phobia@gmail.com</a>
       </div>
-      <div class="visitor-badge" aria-label="Visitor counter">
-        <span class="visitor-dot"></span>
-        <span data-i18n="vis_lbl">Visitors:</span>
-        <strong id="visitorCount">26</strong>
-      </div>
+      <div style="color:var(--muted);" data-i18n="foot_note">100% Local · Ecology &amp; Economy for AI</div>
     </footer>
   </div>
 
@@ -2642,7 +2765,7 @@ npx ruta-dev init my-app</pre>
 
     const I18N = {
       en: {
-        nav_try: 'Compressor', nav_cjm: 'How It Works', nav_rm: 'Roadmap', nav_deep: 'Deep Dive',
+        nav_try: 'Tools', nav_cjm: 'How It Works', nav_mission: 'Mission', nav_rm: 'Roadmap', nav_deep: 'Deep Dive',
         tab_code: '2. ⚡ Compress Code', tab_shield: '1. 🛡️ Mask File or Prompt', tab_mcp: '3. 🔌 Use MCP Live',
         sh_drop_title: 'Drop any file, .zip, Excel (.xlsx), Word, code, or paste a prompt',
         sh_drop_sub: 'Masks API keys, passwords, emails, phones, names, addresses & docs 100% locally in your browser (0 bytes uploaded)',
@@ -2719,7 +2842,7 @@ npx ruta-dev init my-app</pre>
         rm_kicker: 'PUBLIC ROADMAP & RELEASES', rm_title: 'Where Ruta is today and what ships next',
         rm_sub: 'Open-source development tracked publicly on GitHub under MIT license.',
         rm_prog_lbl: 'Progress to v1.0 GA',
-        rm_b1: 'SHIPPED · v0.3–v0.9.3', rm_c1_t: 'Core, Privacy Shield & MCP',
+        rm_b1: 'SHIPPED · v0.3–v1.0', rm_c1_t: 'Core, Privacy Shield & MCP',
         rm_c1_l: '<li>Universal <code>ruta map</code> for Py/TS/JS/PHP/Java/Go (up to -94%)</li><li>Compact MCP server for Cursor & Claude</li><li>TypeScript & Go compilers + OWASP checks (10/10)</li><li>Safe <code>crud</code> macro (-90%), GBNF grammar & LSP</li>',
         rm_b2: 'NEXT · v1.0 GA', rm_c2_t: 'Production & Verification',
         rm_c2_l: '<li>Formal <code>require</code> / <code>ensure</code> contract verifier</li><li>Full IDE LSP diagnostics across editors</li><li>Automated OWASP / SOC2 audit report export</li><li>Multi-repo dependency graph mapping</li>',
@@ -2732,7 +2855,7 @@ npx ruta-dev init my-app</pre>
         dr_open: 'Open ▾',
         dr1_t: '⚡ Live .ruta Browser Compiler (TypeScript & Go + OWASP Guard)',
         dr1_s: 'Test SQL injection blocking, capability isolation, and instant TS / Go output',
-        dr2_t: '💰 AI Savings Calculator (v0.9.3)',
+        dr2_t: '💰 AI Savings Calculator (v1.0)',
         dr2_s: 'Estimate your monthly LLM savings across tasks, token prices, and fast-model downscaling',
         dr5_t: '🎮 Case Study: Tetris Arena (Java vs PHP 8 vs Ruta)',
         dr5_s: '3 AI agents built the same Tetris engine + API: 2 files & -68% tokens vs Java (16) and PHP (20)',
@@ -2774,9 +2897,17 @@ npx ruta-dev init my-app</pre>
         opt_avg: '10-Task Average (-61% tokens)', opt_map94: 'Java / PHP Repo via ruta map (-94%)', opt_crud: 'Safe CRUD Macro (-91% tokens)', opt_api: 'User Lookup API (-57%)', opt_hook: 'Stripe Webhook (-58%)', opt_ssrf: 'SSRF-Safe Proxy (-78%)', opt_live: 'Live Compiler Code',
         ctrl_ds: '<strong>Model Downscaling</strong> (fast LLM + compiler)',
         k1: 'Tokens', k2: 'TS / Py / Go', k2_s: '/ month', k3_s: '/ month', k4: 'Savings',
-        ct_title: '100% Self-Serve · Docs & Bug Reports', ct_desc: 'Everything runs out of the box with zero calls or manual setup. Found a bug? Open an issue on GitHub or send a note:', ct_copy: 'Copy Email',
-        don_title: 'Support Open-Source Ruta', don_desc: '100% free, MIT-licensed. Donations fund new export targets (Python, Rust, Java, WASI), IDE plugins, and open AI benchmarks.', don_btn: 'Donate via WebMoney',
-        vis_lbl: 'Visitors:',
+        mis_eye: 'MISSION · GREEN AI',
+        mis_title: 'Less noise. Less compute. Less CO₂.',
+        mis_text: 'We created the Ruta programming language and its local toolkit for both Ecology and Economy. Every redundant token AI agents read or generate burns real GPU power and data-center electricity. By cutting coding tokens by 60–80% and running privacy masking 100% locally in your browser, Ruta makes AI development lighter for both teams and the planet.',
+        mis_m1: 'Tokens & GPU inference load',
+        mis_m2: 'Sent to external servers for masking',
+        mis_m3: 'Potential energy saved across 100k AI teams (a mid-sized city)',
+        au_title: 'Built by Vadim Suslov',
+        au_sub: '100% free & open-source (MIT). Open to partnerships, collaborations & acquisition inquiries.',
+        foot_note: '100% Local · Ecology & Economy for AI',
+        ct_copy: 'Copy Email',
+        don_btn: 'Support (MIT)',
         guide_open_btn: 'Open Setup Guide →',
         gm_kicker: 'SELF-SERVE SETUP · 60 SECONDS', gm_title: 'Connect Ruta MCP to your AI editor',
         gm_sub: '3 copy-paste steps. Runs 100% locally on Node.js 20+ — zero accounts, zero calls.',
@@ -2788,7 +2919,7 @@ npx ruta-dev init my-app</pre>
         gm_dl: '↓ Download RUTA_MCP_GUIDE.md',
       },
       ru: {
-        nav_try: 'Компрессор', nav_cjm: 'Как работает', nav_rm: 'Roadmap', nav_deep: 'Глубже',
+        nav_try: 'Инструменты', nav_cjm: 'Как работает', nav_mission: 'Миссия', nav_rm: 'Roadmap', nav_deep: 'Глубже',
         tab_code: '2. ⚡ Сожми код', tab_shield: '1. 🛡️ Обезличить файл или промт', tab_mcp: '3. 🔌 Подключи MCP (экономия в работе)',
         sh_drop_title: 'Перетащи .zip, Excel (.xlsx), Word, CSV, код или вставь промт',
         sh_drop_sub: 'Скрывает API-ключи, пароли, email, телефоны, ФИО, адреса и документы на 100% в браузере (0 байт в сеть)',
@@ -2865,7 +2996,7 @@ npx ruta-dev init my-app</pre>
         rm_kicker: 'ДОРОЖНАЯ КАРТА И РЕЛИЗЫ', rm_title: 'Где Ruta сегодня и что выйдет дальше',
         rm_sub: 'Открытая разработка на GitHub под лицензией MIT.',
         rm_prog_lbl: 'Прогресс до v1.0 GA',
-        rm_b1: 'ГОТОВО · v0.3–v0.9.3', rm_c1_t: 'Ядро, Privacy Shield и MCP',
+        rm_b1: 'ГОТОВО · v0.3–v1.0', rm_c1_t: 'Ядро, Privacy Shield и MCP',
         rm_c1_l: '<li>Универсальный <code>ruta map</code> для Py/TS/JS/PHP/Java/Go (до -94%)</li><li>Компактный MCP-сервер для Cursor и Claude</li><li>Компиляторы в TypeScript и Go + защита OWASP (10/10)</li><li>Безопасный <code>crud</code> (-90%), GBNF-грамматика и LSP</li>',
         rm_b2: 'ДАЛЬШЕ · v1.0 GA', rm_c2_t: 'Продакшен и верификация',
         rm_c2_l: '<li>Формальный верификатор контрактов <code>require</code> / <code>ensure</code></li><li>Полная диагностика LSP во всех редакторах</li><li>Автогенерация отчётов соответствия OWASP / SOC2</li><li>Граф зависимостей между файлами и модулями</li>',
@@ -2878,7 +3009,7 @@ npx ruta-dev init my-app</pre>
         dr_open: 'Открыть ▾',
         dr1_t: '⚡ Живой компилятор .ruta в браузере (TypeScript и Go + защита OWASP)',
         dr1_s: 'Проверьте блокировку SQL-инъекций, прав доступа и мгновенную компиляцию в TS / Go',
-        dr2_t: '💰 Калькулятор экономии на ИИ (v0.9.3)',
+        dr2_t: '💰 Калькулятор экономии на ИИ (v1.0)',
         dr2_s: 'Посчитайте месячную экономию по числу задач, цене токенов и даунскейлингу моделей',
         dr5_t: '🎮 Кейс: Тетрис-арена (Java vs PHP 8 vs Ruta)',
         dr5_s: '3 ИИ-агента написали один Тетрис + API: 2 файла и -68% токенов против Java (16) и PHP (20)',
@@ -2920,9 +3051,17 @@ npx ruta-dev init my-app</pre>
         opt_avg: 'Среднее по 10 задачам (-61%)', opt_map94: 'Репо Java / PHP через ruta map (-94%)', opt_crud: 'Безопасный CRUD (-91% токенов)', opt_api: 'API поиска пользователя (-57%)', opt_hook: 'Webhook Stripe (-58%)', opt_ssrf: 'SSRF-прокси (-78%)', opt_live: 'Код из компилятора выше',
         ctrl_ds: '<strong>Model Downscaling</strong> (быстрая LLM + компилятор)',
         k1: 'Токены', k2: 'TS / Py / Go', k2_s: '/ мес', k3_s: '/ мес', k4: 'Экономия',
-        ct_title: '100% Self-Serve · Документация и баг-репорты', ct_desc: 'Всё запускается самостоятельно за 1 минуту — без созвонов и ручной настройки. Нашли баг? Откройте Issue на GitHub или напишите:', ct_copy: 'Скопировать почту',
-        don_title: 'Поддержать Open-Source Ruta', don_desc: 'Полностью бесплатно под MIT. Донаты ускоряют новые таргеты (Python, Rust, Java, WASI), плагины IDE и открытые бенчмарки.', don_btn: 'Поддержать (WebMoney)',
-        vis_lbl: 'Посетителей:',
+        mis_eye: 'МИССИЯ · GREEN AI',
+        mis_title: 'Меньше шума. Меньше вычислений. Меньше CO₂.',
+        mis_text: 'Мы создали язык программирования Ruta и локальные инструменты из соображений Экологии и Экономии. Каждый лишний токен в коде сжигает реальные мощности GPU и электроэнергию дата-центров. Срезая объём токенов на 60–80% и очищая данные на 100% локально в браузере, Ruta делает работу с ИИ бережнее и для команд, и для планеты.',
+        mis_m1: 'Нагрузки на GPU и токены',
+        mis_m2: 'Уходит на сервер при обезличивании',
+        mis_m3: 'Потенциальная экономия на 100 тыс. команд (целый город)',
+        au_title: 'Создал Вадим Суслов',
+        au_sub: 'Полностью бесплатно под MIT. Открыт к партнёрствам, коллаборациям и предложениям по проекту.',
+        foot_note: '100% локально · Экология и Экономия для ИИ',
+        ct_copy: 'Скопировать почту',
+        don_btn: 'Поддержать (MIT)',
         guide_open_btn: 'Открыть инструкцию →',
         gm_kicker: 'САМОСТОЯТЕЛЬНЫЙ СТАРТ · 60 СЕКУНД', gm_title: 'Подключение Ruta MCP к вашему ИИ-редактору',
         gm_sub: '3 шага копипастом. Работает на 100% локально (Node.js 20+) — без регистрации и переписок.',
@@ -2981,13 +3120,13 @@ npx ruta-dev init my-app</pre>
     };
 
     const EXPORT_SNIPPETS = {
-      ts: `// Generated by Ruta v0.9.3 (MIT · Standard TypeScript)
+      ts: `// Generated by Ruta v1.0 (MIT · Standard TypeScript)
 export async function getUser(rawId: string, caps: { db: DbRead<"Users"> }) {
   const id = parseUuid(rawId);
   if (!id.ok) return err("InvalidUuid");
   return caps.db.one("SELECT id, name, role FROM users WHERE id = $1", [id.value]);
 }`,
-      go: `// Generated by Ruta v0.9.3 (MIT · Idiomatic Go)
+      go: `// Generated by Ruta v1.0 (MIT · Idiomatic Go)
 func GetUser(ctx context.Context, rawID string, db UsersReader) (*User, error) {
   ctx, cancel := context.WithTimeout(ctx, 500*time.Millisecond)
   defer cancel()
@@ -3072,36 +3211,6 @@ func GetUser(ctx context.Context, rawID string, db UsersReader) (*User, error) {
       clearTimeout(_trackTimers[key]);
       _trackTimers[key] = setTimeout(() => track(name, data), ms);
     };
-
-    /* Visitor Counter (Starts at 26, syncs with CounterAPI if online, clean local fallback) */
-    async function initVisitorCounter() {
-      const BASE = 26;
-      const el = document.getElementById('visitorCount');
-      const KEY = 'ruta_visitor_count_v1';
-      let localVal = BASE;
-      try {
-        const stored = Number(localStorage.getItem(KEY) || '0');
-        localVal = stored >= BASE ? stored : BASE;
-        if (!sessionStorage.getItem('ruta_counted_session')) {
-          localVal = stored >= BASE ? stored + 1 : BASE;
-          localStorage.setItem(KEY, String(localVal));
-          sessionStorage.setItem('ruta_counted_session', '1');
-        }
-      } catch {}
-      el.textContent = localVal.toLocaleString('en-US');
-
-      try {
-        const res = await fetch('https://api.counterapi.dev/v1/ruta-dev-space/visits/up');
-        if (res.ok) {
-          const data = await res.json();
-          const total = BASE + Math.max(0, Number(data.count || 0) - 1);
-          if (total >= BASE) {
-            el.textContent = total.toLocaleString('en-US');
-            try { localStorage.setItem(KEY, String(total)); } catch {}
-          }
-        }
-      } catch {}
-    }
 
     /* Conveyor CJM */
     function setStep(step) {
@@ -3456,8 +3565,8 @@ func GetUser(ctx context.Context, rawID string, db UsersReader) (*User, error) {
     document.getElementById('downloadGuideBtn').addEventListener('click', () => {
       const g = IDE_GUIDES[currentIde] || IDE_GUIDES.cursor;
       const md = lang === 'ru'
-        ? `# Ruta v0.9.3 — Инструкция MCP (${currentIde})\n\n## Шаг 1. Проверьте на утечки и сожмите проект\n\`\`\`bash\nnpx ruta-dev shield .env\nnpx ruta-dev map .\n\`\`\`\n\n## Шаг 2. Подключите MCP (${currentIde})\n\`\`\`\n${g.code}\n\`\`\`\n\n## Шаг 3. Правило для ИИ\n\`\`\`text\n${AI_RULE.ru}\n\`\`\`\n`
-        : `# Ruta v0.9.3 — MCP Setup Guide (${currentIde})\n\n## Step 1. Check secrets & compress your repo\n\`\`\`bash\nnpx ruta-dev shield .env\nnpx ruta-dev map .\n\`\`\`\n\n## Step 2. Add MCP (${currentIde})\n\`\`\`\n${g.code}\n\`\`\`\n\n## Step 3. AI Rule\n\`\`\`text\n${AI_RULE.en}\n\`\`\`\n`;
+        ? `# Ruta v1.0 — Инструкция MCP (${currentIde})\n\n## Шаг 1. Проверьте на утечки и сожмите проект\n\`\`\`bash\nnpx ruta-dev shield .env\nnpx ruta-dev map .\n\`\`\`\n\n## Шаг 2. Подключите MCP (${currentIde})\n\`\`\`\n${g.code}\n\`\`\`\n\n## Шаг 3. Правило для ИИ\n\`\`\`text\n${AI_RULE.ru}\n\`\`\`\n`
+        : `# Ruta v1.0 — MCP Setup Guide (${currentIde})\n\n## Step 1. Check secrets & compress your repo\n\`\`\`bash\nnpx ruta-dev shield .env\nnpx ruta-dev map .\n\`\`\`\n\n## Step 2. Add MCP (${currentIde})\n\`\`\`\n${g.code}\n\`\`\`\n\n## Step 3. AI Rule\n\`\`\`text\n${AI_RULE.en}\n\`\`\`\n`;
       const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -3796,31 +3905,11 @@ export async function refundCustomer(req) {
     bindCopy('copyShieldBtn', () => shieldOutput.textContent, 'sh_copy', { name: 'copy_result', data: { source: 'shield' } });
     bindCopy('copyRestoredBtn', () => shieldRestoreOut.textContent, 'sh_rcopy', { name: 'copy_result', data: { source: 'restore' } });
 
-    /* Theme Switcher (Relax vs For Expert) */
-    function applyTheme(t, persist = true) {
-      const val = t === 'expert' ? 'expert' : 'relax';
-      document.documentElement.setAttribute('data-theme', val);
-      document.querySelectorAll('.theme-btn').forEach((b) => b.classList.toggle('active', b.dataset.themeVal === val));
-      if (persist) {
-        try { localStorage.setItem('ruta_theme', val); } catch {}
-      }
-    }
-    document.querySelectorAll('.theme-btn').forEach((b) => b.addEventListener('click', () => {
-      const val = b.dataset.themeVal;
-      applyTheme(val, true);
-      track('theme_switch', { theme: val });
-    }));
-    try {
-      const savedTheme = localStorage.getItem('ruta_theme');
-      if (savedTheme === 'expert' || savedTheme === 'relax') applyTheme(savedTheme, false);
-    } catch {}
-
     /* Init — Start clean on Step 1 (Privacy Shield Dropzone, zero code wall!) */
     editor.value = COMPILER_PRESETS.safe_api;
     renderExportPreview();
     setStep(1);
     applyLang('en');
-    initVisitorCounter();
     if (window.location.hash === '#compress' || window.location.hash === '#code') switchProduct('code');
     else switchProduct('shield');
   </script>
