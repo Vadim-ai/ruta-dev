@@ -1875,9 +1875,54 @@
     }
     .author-links {
       display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+    .author-row {
+      display: flex;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: flex-end;
       gap: 10px;
+    }
+    .author-links .btn, .author-links .copy-btn {
+      height: 38px;
+      padding: 0 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+    }
+    @media (max-width: 780px) {
+      .author-links, .author-row { align-items: flex-start; justify-content: flex-start; width: 100%; }
+    }
+    @media (max-width: 640px) {
+      nav { padding: 12px 16px; }
+      .nav-links { display: none; }
+      .container { padding: 0 16px 64px; }
+      .hero { padding: 48px 0 32px; }
+      .hero h1 { font-size: 1.92rem; line-height: 1.12; margin-bottom: 16px; }
+      .hero-sub { font-size: 0.96rem; margin-bottom: 32px; }
+      .section { padding-top: 76px; }
+      .product-switch {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        border-radius: 16px;
+        padding: 6px;
+        gap: 6px;
+      }
+      .prod-arrow { display: none; }
+      .prod-tab { width: 100%; text-align: center; padding: 10px 14px; }
+      .dropzone-stage { padding: 18px 16px 14px; }
+      .drop-area { padding: 28px 16px; }
+      .drop-actions { flex-direction: column; width: 100%; }
+      .drop-actions .btn { width: 100%; justify-content: center; }
+      .shield-bar, .tool-topbar { padding: 12px 14px; }
+      .author-section { padding: 24px 18px; }
+      .author-links .btn, .author-links .copy-btn { flex: 1 1 auto; }
+      footer { flex-direction: column; align-items: flex-start; gap: 8px; }
     }
  </style>
 </head>
@@ -1924,8 +1969,8 @@
  <span class="hero-dot"></span>
  <span data-i18n="hero_tag">◈ AI Programming Language · Free MIT · Start in 1 Click </span>
  </div>
- <h1 data-i18n="hero_title">Work with AI 3–10× cheaper and smarter.<br><span class="accent">Code in a language built for AI agents.</span></h1>
- <p class="hero-sub" data-i18n="hero_sub">Like an antivirus and zip-compressor for your ChatGPT, Claude &amp; Cursor chats — just drop a file. Built on the Ruta AI programming language.</p>
+ <h1 data-i18n="hero_title">Work with AI 3–10× cheaper.<br><span class="accent">Built for AI agents.</span></h1>
+ <p class="hero-sub" data-i18n="hero_sub">Two free tools powered by the Ruta AI programming language — like an antivirus and zip-compressor for your ChatGPT, Claude &amp; Cursor chats. Just drop a file.</p>
 
  <div class="doodle-row" aria-hidden="true">
  <span class="hero-doodle-badge" data-i18n="doodle_try">· Try right here! 01</span>
@@ -2166,7 +2211,7 @@
  <button class="station-btn" data-step="4" role="tab" aria-selected="false">
  <span class="station-node">◈</span>
  <span class="station-label" data-i18n="st_4_l">AI Savings</span>
- <span class="station-tag">3–10×</span>
+ <span class="station-tag">-60–80%</span>
  </button>
 
  <button class="station-btn" data-step="5" role="tab" aria-selected="false">
@@ -2259,7 +2304,7 @@
  <!-- Station 4 -->
  <div class="stage-scene" data-scene="4">
  <div class="stage-top">
- <h3 class="stage-title" data-i18n="sc4_t">04. Work with AI 3–10× cheaper — no duplicates or fix loops</h3>
+ <h3 class="stage-title" data-i18n="sc4_t">04. Leaner AI sessions — no duplicates or fix loops</h3>
  </div>
  <div class="bar-card">
  <div class="bar-top">
@@ -2703,11 +2748,15 @@ npx ruta-dev init my-app</pre>
  <p data-i18n="au_sub">100% free &amp; open-source (MIT). Open to partnerships, collaborations &amp; acquisition inquiries.</p>
  </div>
  <div class="author-links">
+ <div class="author-row">
  <a class="btn btn-primary btn-sm" href="https://donate.webmoney.com/w/MTRCWd1Ngfg2faiJ5RjQxu" target="_blank" rel="noopener" data-i18n="don_btn">Buy me a coffee (WebMoney)</a>
- <a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/in/vadimsuslov" target="_blank" rel="noopener">LinkedIn</a>
- <a class="btn btn-ghost btn-sm" href="https://github.com/Vadim-ai/ruta-dev" target="_blank" rel="noopener">GitHub</a>
  <a class="btn btn-ghost btn-sm" href="mailto:vadim.phobia@gmail.com?subject=Ruta%20Inquiry">vadim.phobia@gmail.com</a>
  <button class="copy-btn" id="copyEmailBtn" data-i18n="ct_copy">Copy Email</button>
+ </div>
+ <div class="author-row">
+ <a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/in/vadimsuslov" target="_blank" rel="noopener">LinkedIn ↗</a>
+ <a class="btn btn-ghost btn-sm" href="https://github.com/Vadim-ai/ruta-dev" target="_blank" rel="noopener">GitHub ↗</a>
+ </div>
  </div>
  </div>
  </section>
@@ -2833,8 +2882,8 @@ npx ruta-dev init my-app</pre>
         eco_3_p: 'Let your AI write new backend logic in <code>.ruta</code> (3× shorter, compile-time OWASP security) and export clean TS or Go.',
         hero_tag: '◈ AI Programming Language · Free MIT · Start in 1 Click ',
         doodle_try: '· Try right here! 01',
-        hero_title: 'Work with AI 3–10× cheaper and smarter.<br><span class="accent">Code in a language built for AI agents.</span>',
-        hero_sub: 'Like an antivirus and zip-compressor for your ChatGPT, Claude & Cursor chats — just drop a file. Built on the Ruta AI programming language.',
+        hero_title: 'Work with AI 3–10× cheaper.<br><span class="accent">Built for AI agents.</span>',
+        hero_sub: 'Two free tools powered by the Ruta AI programming language — like an antivirus and zip-compressor for your ChatGPT, Claude & Cursor chats. Just drop a file.',
         drop_title: 'Drop any code file here to compress it',
         drop_sub: 'Python, TypeScript, JS, PHP, Java, Go, or .ruta · Runs 100% locally in your browser (0 bytes uploaded)',
         drop_btn: 'Choose File', paste_btn: 'Paste Code', ex_lbl: 'Or try an instant example:', back_drop: '← New File',
@@ -2870,7 +2919,7 @@ npx ruta-dev init my-app</pre>
         sc3_map_s: 'Clean signatures only',
         sc3_mcp_k: 'Free Local MCP (MIT)', sc3_mcp_v: 'Cursor, Claude Code & Claude Desktop read the map automatically.',
 
-        sc4_t: '04. Work with AI 3–10× cheaper — no duplicates or fix loops',
+        sc4_t: '04. Leaner AI sessions — no duplicates or fix loops',
         sc4_without: 'Without Ruta (raw TS / Java / PHP · 100 features/mo)',
         sc4_with: 'With Ruta + MCP (100 features/mo)',
         sc5_t: '05. Export standard TypeScript or Go — zero lock-in (MIT)',
@@ -2991,8 +3040,8 @@ npx ruta-dev init my-app</pre>
         eco_3_p: 'ИИ пишет новые фичи на <code>.ruta</code> (в 3× короче, с защитой OWASP на компиляции) и экспортирует в чистый TS или Go.',
         hero_tag: '◈ Язык программирования для ИИ · Бесплатно MIT · Старт в 1 клик ',
         doodle_try: '· Попробуй прямо здесь! 01',
-        hero_title: 'Работай с ИИ в 3–10 раз дешевле и эффективнее.<br><span class="accent">Пиши на языке, который удобен ИИ-агентам.</span>',
-        hero_sub: 'Как антивирус и архиватор для ваших чатов с ChatGPT, Claude и Cursor — просто перетащите файл. На базе языка программирования для ИИ Ruta.',
+        hero_title: 'Работай с ИИ в 3–10× дешевле.<br><span class="accent">Язык для ИИ-агентов.</span>',
+        hero_sub: 'Два полезных сервиса на языке программирования для ИИ Ruta — как антивирус и архиватор для ваших чатов с ChatGPT, Claude и Cursor. Просто перетащите файл.',
         drop_title: 'Перетащи любой файл с кодом, чтобы сжать его',
         drop_sub: 'Python, TypeScript, JS, PHP, Java, Go или .ruta · Работает на 100% в браузере (0 байт на серверы)',
         drop_btn: 'Выбрать файл', paste_btn: 'Вставить код', ex_lbl: 'Или попробуй готовый пример:', back_drop: '← Другой файл',
@@ -3028,7 +3077,7 @@ npx ruta-dev init my-app</pre>
         sc3_map_s: 'Только чистые сигнатуры',
         sc3_mcp_k: 'Локальный MCP (MIT)', sc3_mcp_v: 'Cursor, Claude Code и Claude Desktop читают сжатую карту автоматически.',
 
-        sc4_t: '04. Работа с ИИ в 3–10× дешевле — без дублей и циклов правок',
+        sc4_t: '04. Чистые сессии с ИИ — без дублей и циклов правок',
         sc4_without: 'Без Ruta (сырой TS / Java / PHP · 100 фич/мес)',
         sc4_with: 'С Ruta + MCP (100 фич/мес)',
         sc5_t: '05. Экспорт в стандартный TypeScript или Go — без привязки (MIT)',
@@ -3124,15 +3173,15 @@ npx ruta-dev init my-app</pre>
       vibe: {
         en: {
           pain: 'Cursor/Claude burns limits re-reading huge files and duplicates working logic.',
-          gain: 'Compact map keeps AI focused, stops bloat, and cuts spend 3–10×.',
+          gain: 'Compact map keeps AI focused, stops bloat, and trims wasted tokens.',
           cmd: 'npx ruta-dev map .',
-          save: '3–10× cheaper AI',
+          save: 'Up to -80% tokens',
         },
         ru: {
           pain: 'Cursor/Claude сжигает лимит на чтении больших файлов и плодит дубли.',
-          gain: 'Сжатая карта держит ИИ в фокусе, убирает мусор и экономит в 3–10×.',
+          gain: 'Сжатая карта держит ИИ в фокусе, убирает мусор и экономит токены.',
           cmd: 'npx ruta-dev map .',
-          save: 'В 3–10× дешевле ИИ',
+          save: 'До -80% токенов',
         },
       },
       dev: {
