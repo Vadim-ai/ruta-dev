@@ -1783,7 +1783,19 @@
       padding: 44px 40px;
     }
     @media (max-width: 680px) { .mission-box { padding: 30px 22px; } }
+    #shieldTool:not(.has-code) .tool-footer { display: none !important; }
+    #heroTool:not(.has-code) .tool-footer { display: none !important; }
+    footer strong {
+      font-family: var(--sans);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #F5F5F7;
+    }
     .mission-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       font-size: 0.74rem;
       font-weight: 700;
       letter-spacing: 0.12em;
@@ -1948,10 +1960,9 @@
  </div>
 
  <div class="examples-bar">
- <span class="examples-lbl" data-i18n="ex_lbl">Or try an instant example:</span>
+ <span class="examples-lbl" data-i18n="ex_lbl">Try an example:</span>
  <button class="preset-btn shield-preset-btn" data-sh-preset="prompt" data-i18n="sh_pre_prompt">Prompt / Text</button>
  <button class="preset-btn shield-preset-btn" data-sh-preset="env" data-i18n="sh_pre_env">.env &amp; Keys</button>
- <button class="preset-btn shield-preset-btn" data-sh-preset="pii" data-i18n="sh_pre_pii">Code &amp; PII</button>
  </div>
  </div>
 
@@ -2663,7 +2674,10 @@ npx ruta-dev init my-app</pre>
  <!-- 6. MISSION · GREEN AI (ECOLOGY & ECONOMY) -->
  <section id="mission" class="section">
  <div class="mission-box">
- <div class="mission-eyebrow" data-i18n="mis_eye">MISSION · GREEN AI</div>
+ <div class="mission-eyebrow">
+ <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+ <span data-i18n="mis_eye">MISSION · GREEN AI</span>
+ </div>
  <h2 class="mission-title" data-i18n="mis_title">Less noise. Less compute. Less CO₂.</h2>
  <p class="mission-text" data-i18n="mis_text">We created the Ruta programming language and its local toolkit for both Ecology and Economy. Every redundant token AI agents read or generate burns real GPU power and data-center electricity. By cutting coding tokens by 60–80% and running privacy masking 100% locally in your browser, Ruta makes AI development lighter for both teams and the planet.</p>
  <div class="mission-metrics">
@@ -2700,7 +2714,7 @@ npx ruta-dev init my-app</pre>
 
  <footer>
  <div>
- <strong>Ruta v1.0</strong> · MIT ·
+ <strong>RUTA v1.0</strong> · MIT ·
  <a href="https://github.com/Vadim-ai/ruta-dev" target="_blank" rel="noopener">GitHub</a> ·
  <a href="https://www.linkedin.com/in/vadimsuslov" target="_blank" rel="noopener">LinkedIn</a> ·
  <a href="mailto:vadim.phobia@gmail.com">vadim.phobia@gmail.com</a>
