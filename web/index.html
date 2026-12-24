@@ -1494,43 +1494,44 @@
        QUIETCUBES + APPLE "LIGHT & SILENCE" — UNIFIED MATTE DARK SYSTEM
        ===================================================================== */
     .doodle-row { display: none !important; }
-    .hero { padding: 72px 0 40px; }
+    .hero { padding: 88px 0 56px; }
     .hero h1 {
-      font-size: clamp(2.15rem, 4.6vw, 3.35rem);
+      font-size: clamp(2.25rem, 4.8vw, 3.5rem);
       font-weight: 700;
       letter-spacing: -0.04em;
       line-height: 1.08;
       color: #F5F5F7;
-      margin: 18px 0 18px;
+      margin: 0 0 24px;
     }
     .hero h1 .accent {
-      color: #86868B;
+      color: #A78BFA;
       background: none;
       text-decoration: none;
     }
     .hero-sub {
-      max-width: 620px;
-      margin: 0 auto 36px;
-      font-size: 1.06rem;
-      line-height: 1.6;
-      color: #86868B;
-    }
-    .hero-tag {
-      background: #141416;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      max-width: 600px;
+      margin: 0 auto 48px;
+      font-size: 1.08rem;
+      line-height: 1.65;
       color: #A1A1AA;
-      box-shadow: none;
-      font-weight: 500;
-      letter-spacing: 0.01em;
     }
+    .hero-tag { display: none !important; }
     .hero-dot { background: #34D399; box-shadow: none; }
-    .section { padding-top: 108px; }
+    .section { padding-top: 128px; }
+    .section-head { margin-bottom: 34px; }
     .section-head h2 {
-      font-size: clamp(1.6rem, 3vw, 2.15rem);
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
       font-weight: 700;
       letter-spacing: -0.03em;
       color: #F5F5F7;
     }
+    .kicker { color: #A78BFA; letter-spacing: 0.12em; }
+    .dropzone-stage { padding: 28px 28px 20px; }
+    .drop-area { padding: 48px 28px; }
+    .drop-actions { margin-top: 24px; gap: 14px; }
+    .examples-bar { margin-top: 20px; padding: 16px 0 4px; gap: 10px; }
+    .trust-strip { margin-top: 32px; gap: 28px; font-size: 0.84rem; color: #86868B; }
+    #heroTool:not(.has-code) .tool-footer { display: none; }
     .ver-pill {
       background: #141416;
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -1587,7 +1588,7 @@
       background: #111113;
       border: 1px solid rgba(255, 255, 255, 0.08);
       box-shadow: none;
-      margin-bottom: 20px;
+      margin-bottom: 28px;
     }
     .prod-tab {
       color: #86868B;
@@ -2021,11 +2022,10 @@
  </div>
  </div>
  </details>
- </div>
-
  <div class="tool-footer">
- <span data-i18n="sh_verify_tip">◈ <strong>Zero-trust check:</strong> open DevTools → Network (or turn off Wi-Fi) — <strong>0 outbound requests</strong> · CLI: <code>npx ruta-dev shield .env</code></span>
- <button class="btn btn-purple btn-sm" id="sendToCompressBtn" data-i18n="sh_next_step">Step 2: Compress &amp; Save Tokens →</button>
+ <span style="color:#86868B;" data-i18n="sh_verify_tip">0 outbound requests · CLI: <code>npx ruta-dev shield .env</code></span>
+ <button class="btn btn-primary btn-sm" id="sendToCompressBtn" data-i18n="sh_next_step">Step 2: Compress &amp; Save Tokens →</button>
+ </div>
  </div>
  </div>
 
@@ -2109,31 +2109,9 @@
  </div>
 
  <div class="trust-strip">
- <span data-i18n="tr_1">◈ <strong>100% local</strong> — 0 bytes sent to servers</span>
- <span data-i18n="tr_2">◈ <strong>Read-only</strong> — source files stay untouched</span>
- <span data-i18n="tr_3">▸ <strong>Free MIT</strong> — export clean TS or Go</span>
- </div>
-
- <!-- Compact Ecosystem Architecture Strip (1 Local Core -> 3 Tools) -->
- <div class="eco-strip">
- <div class="eco-head">
- <span class="eco-core-pill" data-i18n="eco_core">◎ RUTA CORE · 100% Local · 0 Dependencies · Strict CSP</span>
- <span style="font-size:0.8rem; color:var(--muted);" data-i18n="eco_sub">One local toolkit for safe &amp; cheap AI coding:</span>
- </div>
- <div class="eco-grid">
- <div class="eco-card" id="ecoCardShield">
- <h4 data-i18n="eco_1_t">1. ◈ Privacy Shield</h4>
- <p data-i18n="eco_1_p">Mask API keys, DB URLs, emails, IPs &amp; client names locally before ChatGPT/Claude — restore AI replies in 1 click.</p>
- </div>
- <div class="eco-card" id="ecoCardClean">
- <h4 data-i18n="eco_2_t">2. ▸ Code Cleaner &amp; Map</h4>
- <p data-i18n="eco_2_p">Clean or compress existing Python, TS, PHP, Java, and Go codebases (up to -94% context tokens via <code>ruta map</code>).</p>
- </div>
- <div class="eco-card" id="ecoCardLang">
- <h4 data-i18n="eco_3_t">3. ◉ .ruta Language &amp; MCP</h4>
- <p data-i18n="eco_3_p">Let your AI write new backend logic in <code>.ruta</code> (3× shorter, compile-time OWASP security) and export clean TS or Go.</p>
- </div>
- </div>
+ <span data-i18n="tr_1">100% local · 0 bytes uploaded</span>
+ <span data-i18n="tr_2">Read-only · source files untouched</span>
+ <span data-i18n="tr_3">Free &amp; open-source (MIT)</span>
  </div>
  </section>
 
@@ -3831,18 +3809,6 @@ export async function refundCustomer(req) {
 
     document.getElementById('tabCodeBtn').addEventListener('click', () => switchProduct('code'));
     document.getElementById('tabShieldBtn').addEventListener('click', () => switchProduct('shield'));
-    document.getElementById('ecoCardShield').addEventListener('click', () => {
-      switchProduct('shield');
-      shieldTool.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
-    document.getElementById('ecoCardClean').addEventListener('click', () => {
-      switchProduct('code');
-      heroTool.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
-    document.getElementById('ecoCardLang').addEventListener('click', () => {
-      const cd = document.getElementById('compilerDrawer');
-      if (cd) { cd.open = true; cd.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-    });
 
     document.querySelectorAll('.shield-preset-btn').forEach((b) => b.addEventListener('click', () => {
       shieldArchiveSource = null;
