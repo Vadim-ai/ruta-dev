@@ -1,28 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cloud.umami.is https://gateway.umami.is https://api-gateway.umami.dev; font-src 'self'; object-src 'none'; base-uri 'self';" />
-  <!-- Umami Privacy-Friendly Analytics (cookieless, zero user code/PII) — replace data-website-id with your Umami ID -->
-  <script defer src="https://cloud.umami.is/script.js" data-website-id="eaf6fe47-37eb-4e9b-a6d9-a8dbbc499266"></script>
-  <title>RUTA — Local Privacy Shield, AI Code Compressor (-94%) &amp; AI Programming Language</title>
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <link rel="apple-touch-icon" href="./favicon.svg" />
-  <link rel="canonical" href="https://ruta-dev.space/" />
-  <link rel="alternate" type="text/plain" href="./llms.txt" title="LLMs.txt" />
-  <meta name="description" content="100% local, zero-dependency AI coding toolkit (MIT): 1) Privacy Shield masks API keys, .env & PII before ChatGPT/Claude/Cursor and restores replies locally; 2) Code Compressor shrinks Python, TS, PHP, Java & Go up to -94%; 3) .ruta AI language + MCP exports clean TypeScript or Go with compile-time OWASP security." />
-  <meta name="keywords" content="mask API keys before ChatGPT, hide secrets from AI, local privacy shield, reduce Cursor tokens, reduce Claude tokens, compress codebase for AI, ruta map, MCP server, AI programming language, OWASP TypeScript Go compiler, скрыть ключи перед ChatGPT, экономия токенов Cursor" />
-  <meta name="robots" content="index, follow" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="RUTA" />
-  <meta property="og:title" content="RUTA — Local Privacy Shield &amp; AI Code Compressor (-94% Tokens)" />
-  <meta property="og:description" content="Mask secrets &amp; PII locally (0 bytes uploaded), compress any Python/TS/PHP/Java/Go repo up to -94%, and connect Ruta MCP to Cursor &amp; Claude. Free MIT." />
-  <meta property="og:url" content="https://ruta-dev.space/" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="RUTA — Local Privacy Shield &amp; AI Code Compressor (-94% Tokens)" />
-  <meta name="twitter:description" content="1. Check &amp; mask secrets locally -> 2. Compress code up to -94% -> 3. Connect MCP to Cursor &amp; Claude. 100% local, zero dependencies, MIT." />
-  <script type="application/ld+json">
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cloud.umami.is https://gateway.umami.is https://api-gateway.umami.dev; font-src 'self'; object-src 'none'; base-uri 'self';" />
+ <!-- Umami Privacy-Friendly Analytics (cookieless, zero user code/PII) — replace data-website-id with your Umami ID -->
+ <script defer src="https://cloud.umami.is/script.js" data-website-id="eaf6fe47-37eb-4e9b-a6d9-a8dbbc499266"></script>
+ <title>RUTA — Local Privacy Shield, AI Code Compressor (-94%) &amp; AI Programming Language</title>
+ <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+ <link rel="apple-touch-icon" href="./favicon.svg" />
+ <link rel="canonical" href="https://ruta-dev.space/" />
+ <link rel="alternate" type="text/plain" href="./llms.txt" title="LLMs.txt" />
+ <meta name="description" content="100% local, zero-dependency AI coding toolkit (MIT): 1) Privacy Shield masks API keys, .env & PII before ChatGPT/Claude/Cursor and restores replies locally; 2) Code Compressor shrinks Python, TS, PHP, Java & Go up to -94%; 3) .ruta AI language + MCP exports clean TypeScript or Go with compile-time OWASP security." />
+ <meta name="keywords" content="mask API keys before ChatGPT, hide secrets from AI, local privacy shield, reduce Cursor tokens, reduce Claude tokens, compress codebase for AI, ruta map, MCP server, AI programming language, OWASP TypeScript Go compiler, скрыть ключи перед ChatGPT, экономия токенов Cursor" />
+ <meta name="robots" content="index, follow" />
+ <meta property="og:type" content="website" />
+ <meta property="og:site_name" content="RUTA" />
+ <meta property="og:title" content="RUTA — Local Privacy Shield &amp; AI Code Compressor (-94% Tokens)" />
+ <meta property="og:description" content="Mask secrets &amp; PII locally (0 bytes uploaded), compress any Python/TS/PHP/Java/Go repo up to -94%, and connect Ruta MCP to Cursor &amp; Claude. Free MIT." />
+ <meta property="og:url" content="https://ruta-dev.space/" />
+ <meta name="twitter:card" content="summary_large_image" />
+ <meta name="twitter:title" content="RUTA — Local Privacy Shield &amp; AI Code Compressor (-94% Tokens)" />
+ <meta name="twitter:description" content="1. Check &amp; mask secrets locally -> 2. Compress code up to -94% -> 3. Connect MCP to Cursor &amp; Claude. 100% local, zero dependencies, MIT." />
+ <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -92,8 +92,8 @@
       }
     ]
   }
-  </script>
-  <style>
+ </script>
+ <style>
     :root {
       --bg: #0A0A0A;
       --paper: #0E0E10;
@@ -134,6 +134,12 @@
       scroll-behavior: smooth;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+    }
+    body, button, input, select, summary {
+      font-family: var(--sans);
+    }
+    code, pre, textarea {
+      font-family: var(--mono);
     }
     body {
       margin: 0;
@@ -1633,14 +1639,52 @@
       border: 1px solid rgba(255, 255, 255, 0.12);
       color: #F5F5F7;
     }
+    .shield-bar {
+      padding: 12px 18px;
+      gap: 12px;
+    }
+    .shield-options-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    @media (max-width: 780px) { .grid-2 { grid-template-columns: 1fr; } }
     .pane {
       background: #0C0C0E;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: none;
+      border-radius: 0;
     }
     .pane-head {
       background: #111113;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 10px 18px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
       color: #86868B;
+    }
+    textarea#shieldEditor, pre#shieldOutput, textarea#mapEditor, pre#mapOutput {
+      height: 280px;
+      padding: 18px 20px;
+      font-size: 0.82rem;
+      line-height: 1.62;
+    }
+    .drop-icon {
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: #F5F5F7;
+      letter-spacing: 0;
     }
     .pane-head select, .control select {
       background: #141416;
@@ -1822,922 +1866,924 @@
       align-items: center;
       gap: 10px;
     }
-  </style>
+ </style>
 </head>
 <body>
-  <div class="nav-wrap">
-    <nav>
-      <a href="#" class="logo" aria-label="RUTA">
-        <svg class="logo-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="rutaBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#18181B"/>
-              <stop offset="100%" stop-color="#0A0A0A"/>
-            </linearGradient>
-            <linearGradient id="rutaGrad" x1="14" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FFFFFF"/>
-              <stop offset="70%" stop-color="#E4E4E7"/>
-              <stop offset="100%" stop-color="#A1A1AA"/>
-            </linearGradient>
-          </defs>
-          <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#rutaBg)" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
-          <path d="M20 48V16H35.5C41.8 16 46 19.8 46 25.5C46 30.2 43.1 33.6 38.4 34.7L47 48H39.2L31.6 35.6H26.4V48H20ZM26.4 30.2H34.8C37.9 30.2 39.6 28.5 39.6 25.7C39.6 22.9 37.9 21.4 34.8 21.4H26.4V30.2Z" fill="url(#rutaGrad)"/>
-          <circle cx="48" cy="16" r="3.5" fill="#34D399"/>
-        </svg>
+ <div class="nav-wrap">
+ <nav>
+ <a href="#" class="logo" aria-label="RUTA">
+ <svg class="logo-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+ <linearGradient id="rutaBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+ <stop offset="0%" stop-color="#18181B"/>
+ <stop offset="100%" stop-color="#0A0A0A"/>
+ </linearGradient>
+ <linearGradient id="rutaGrad" x1="14" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+ <stop offset="0%" stop-color="#FFFFFF"/>
+ <stop offset="70%" stop-color="#E4E4E7"/>
+ <stop offset="100%" stop-color="#A1A1AA"/>
+ </linearGradient>
+ </defs>
+ <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#rutaBg)" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
+ <path d="M20 48V16H35.5C41.8 16 46 19.8 46 25.5C46 30.2 43.1 33.6 38.4 34.7L47 48H39.2L31.6 35.6H26.4V48H20ZM26.4 30.2H34.8C37.9 30.2 39.6 28.5 39.6 25.7C39.6 22.9 37.9 21.4 34.8 21.4H26.4V30.2Z" fill="url(#rutaGrad)"/>
+ <circle cx="48" cy="16" r="3.5" fill="#34D399"/>
+ </svg>
         RUTA <span class="ver-pill">v1.0</span>
-      </a>
-      <div class="nav-links">
-        <a href="#compressor" data-i18n="nav_try">Tools</a>
-        <a href="#journey" data-i18n="nav_cjm">How It Works</a>
-        <a href="#mission" data-i18n="nav_mission">Mission</a>
-        <a href="#deep-dive" data-i18n="nav_deep">Deep Dive</a>
-        <a href="https://github.com/Vadim-ai/ruta-dev" target="_blank" rel="noopener">GitHub</a>
-      </div>
-      <div class="lang-switch" aria-label="Language">
-        <button class="lang-btn active" data-lang="en">EN</button>
-        <button class="lang-btn" data-lang="ru">RU</button>
-      </div>
-    </nav>
-  </div>
+ </a>
+ <div class="nav-links">
+ <a href="#compressor" data-i18n="nav_try">Tools</a>
+ <a href="#journey" data-i18n="nav_cjm">How It Works</a>
+ <a href="#mission" data-i18n="nav_mission">Mission</a>
+ <a href="#deep-dive" data-i18n="nav_deep">Deep Dive</a>
+ <a href="https://github.com/Vadim-ai/ruta-dev" target="_blank" rel="noopener">GitHub</a>
+ </div>
+ <div class="lang-switch" aria-label="Language">
+ <button class="lang-btn active" data-lang="en">EN</button>
+ <button class="lang-btn" data-lang="ru">RU</button>
+ </div>
+ </nav>
+ </div>
 
-  <div class="container">
-    <!-- 1. HERO = PURE iLovePDF DROPZONE FIRST -->
-    <section id="compressor" class="hero">
-      <div class="hero-tag">
-        <span class="hero-dot"></span>
-        <span data-i18n="hero_tag">📓 AI Programming Language · Free MIT · Start in 1 Click ✨</span>
-      </div>
-      <h1 data-i18n="hero_title">Work with AI 3–10× cheaper and smarter.<br><span class="accent">Code in a language built for AI agents.</span></h1>
-      <p class="hero-sub" data-i18n="hero_sub">Like an antivirus and zip-compressor for your ChatGPT, Claude &amp; Cursor chats — just drop a file. Built on the Ruta AI programming language.</p>
+ <div class="container">
+ <!-- 1. HERO = PURE iLovePDF DROPZONE FIRST -->
+ <section id="compressor" class="hero">
+ <div class="hero-tag">
+ <span class="hero-dot"></span>
+ <span data-i18n="hero_tag">◈ AI Programming Language · Free MIT · Start in 1 Click </span>
+ </div>
+ <h1 data-i18n="hero_title">Work with AI 3–10× cheaper and smarter.<br><span class="accent">Code in a language built for AI agents.</span></h1>
+ <p class="hero-sub" data-i18n="hero_sub">Like an antivirus and zip-compressor for your ChatGPT, Claude &amp; Cursor chats — just drop a file. Built on the Ruta AI programming language.</p>
 
-      <div class="doodle-row" aria-hidden="true">
-        <span class="hero-doodle-badge" data-i18n="doodle_try">💡 Try right here! 😊</span>
-        <svg class="sketch-arrow" viewBox="0 0 70 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M4 8 C 26 4, 42 12, 54 28" stroke="currentColor" stroke-width="2.4" stroke-dasharray="4 3" stroke-linecap="round"/>
-          <path d="M45 27 L 56 30 L 57 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span style="font-size:1.15rem;">☆ ✦</span>
-      </div>
+ <div class="doodle-row" aria-hidden="true">
+ <span class="hero-doodle-badge" data-i18n="doodle_try">· Try right here! 01</span>
+ <svg class="sketch-arrow" viewBox="0 0 70 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <path d="M4 8 C 26 4, 42 12, 54 28" stroke="currentColor" stroke-width="2.4" stroke-dasharray="4 3" stroke-linecap="round"/>
+ <path d="M45 27 L 56 30 L 57 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+ </svg>
+ <span style="font-size:1.15rem;">☆ ✦</span>
+ </div>
 
-      <div class="product-switch" role="tablist" aria-label="Ruta 3-Step Flow">
-        <button class="prod-tab shield-tab active" id="tabShieldBtn" data-prod="shield" data-i18n="tab_shield">1. 🛡️ Mask File or Prompt</button>
-        <span class="prod-arrow" aria-hidden="true">→</span>
-        <button class="prod-tab" id="tabCodeBtn" data-prod="code" data-i18n="tab_code">2. ⚡ Compress Code</button>
-        <span class="prod-arrow" aria-hidden="true">→</span>
-        <button class="prod-tab open-guide-btn" id="tabMcpBtn" data-prod="mcp" data-i18n="tab_mcp">3. 🔌 Use MCP Live</button>
-      </div>
+ <div class="product-switch" role="tablist" aria-label="Ruta 3-Step Flow">
+ <button class="prod-tab shield-tab active" id="tabShieldBtn" data-prod="shield" data-i18n="tab_shield">1. ◈ Mask File or Prompt</button>
+ <span class="prod-arrow" aria-hidden="true">→</span>
+ <button class="prod-tab" id="tabCodeBtn" data-prod="code" data-i18n="tab_code">2. ▸ Compress Code</button>
+ <span class="prod-arrow" aria-hidden="true">→</span>
+ <button class="prod-tab open-guide-btn" id="tabMcpBtn" data-prod="mcp" data-i18n="tab_mcp">3. ⌘ Use MCP Live</button>
+ </div>
 
-      <!-- Step 1 (Default): Clean iLovePDF Dropzone for Ruta Privacy Shield -->
-      <div id="shieldTool" class="hero-tool active">
-        <!-- State A: Clean Dropzone (Zero code wall on load!) -->
-        <div class="shield-dropzone dropzone-stage">
-          <div id="shieldDropArea" class="drop-area" role="button" tabindex="0">
-            <div class="drop-icon">🛡️</div>
-            <h2 class="drop-title" data-i18n="sh_drop_title">Drop any file, .zip, Excel (.xlsx), Word, code, or paste a prompt</h2>
-            <p class="drop-sub" data-i18n="sh_drop_sub">Masks API keys, passwords, emails, phones, names, addresses &amp; docs 100% locally in your browser (0 bytes uploaded)</p>
-            <div class="drop-actions">
-              <label class="btn btn-primary" for="shieldFileInput" data-i18n="drop_btn">Choose File</label>
-              <button type="button" class="btn btn-ghost" id="shieldPasteBtn" data-i18n="sh_paste_btn">Paste Prompt / Code</button>
-            </div>
-            <input id="shieldFileInput" type="file" accept=".zip,.xlsx,.docx,.csv,.tsv,.env,.txt,.log,.json,.yaml,.yml,.py,.ts,.js,.php,.java,.go,.sql,.md" hidden />
-          </div>
+ <!-- Step 1 (Default): Clean iLovePDF Dropzone for Ruta Privacy Shield -->
+ <div id="shieldTool" class="hero-tool active">
+ <!-- State A: Clean Dropzone (Zero code wall on load!) -->
+ <div class="shield-dropzone dropzone-stage">
+ <div id="shieldDropArea" class="drop-area" role="button" tabindex="0">
+ <div class="drop-icon">◈</div>
+ <h2 class="drop-title" data-i18n="sh_drop_title">Drop any file, .zip, Excel (.xlsx), Word, code, or paste a prompt</h2>
+ <p class="drop-sub" data-i18n="sh_drop_sub">Masks API keys, passwords, emails, phones, names, addresses &amp; docs 100% locally in your browser (0 bytes uploaded)</p>
+ <div class="drop-actions">
+ <label class="btn btn-primary" for="shieldFileInput" data-i18n="drop_btn">Choose File</label>
+ <button type="button" class="btn btn-ghost" id="shieldPasteBtn" data-i18n="sh_paste_btn">Paste Prompt / Code</button>
+ </div>
+ <input id="shieldFileInput" type="file" accept=".zip,.xlsx,.docx,.csv,.tsv,.env,.txt,.log,.json,.yaml,.yml,.py,.ts,.js,.php,.java,.go,.sql,.md" hidden />
+ </div>
 
-          <div class="examples-bar">
-            <span class="examples-lbl" data-i18n="ex_lbl">Or try an instant example:</span>
-            <button class="preset-btn shield-preset-btn" data-sh-preset="prompt" data-i18n="sh_pre_prompt">Prompt / Text</button>
-            <button class="preset-btn shield-preset-btn" data-sh-preset="env" data-i18n="sh_pre_env">.env &amp; Keys</button>
-            <button class="preset-btn shield-preset-btn" data-sh-preset="pii" data-i18n="sh_pre_pii">Code &amp; PII</button>
-          </div>
-        </div>
+ <div class="examples-bar">
+ <span class="examples-lbl" data-i18n="ex_lbl">Or try an instant example:</span>
+ <button class="preset-btn shield-preset-btn" data-sh-preset="prompt" data-i18n="sh_pre_prompt">Prompt / Text</button>
+ <button class="preset-btn shield-preset-btn" data-sh-preset="env" data-i18n="sh_pre_env">.env &amp; Keys</button>
+ <button class="preset-btn shield-preset-btn" data-sh-preset="pii" data-i18n="sh_pre_pii">Code &amp; PII</button>
+ </div>
+ </div>
 
-        <!-- State B: Privacy Shield Workbench (opens only after user drops/pastes/clicks example) -->
-        <div class="shield-workbench">
-          <div class="shield-bar">
-            <div class="shield-controls">
-              <button class="copy-btn" id="shieldBackBtn" data-i18n="back_drop">← New File</button>
-              <button class="preset-btn shield-preset-btn" data-sh-preset="prompt" data-i18n="sh_pre_prompt">Prompt / Text</button>
-              <button class="preset-btn shield-preset-btn" data-sh-preset="env" data-i18n="sh_pre_env">.env &amp; Keys</button>
-              <button class="preset-btn shield-preset-btn" data-sh-preset="pii" data-i18n="sh_pre_pii">Code &amp; PII</button>
-              <input id="shieldCustomTerms" class="shield-input" type="text" placeholder="Custom words: AcmeCorp, ProjectX" />
-              <label class="shield-check">
-                <input id="shieldCompressToggle" type="checkbox" />
-                <span data-i18n="sh_plus_clean">+ Compress</span>
-              </label>
-            </div>
-            <div class="hero-savings-strip">
-              <span id="shieldStatPill" class="saving-pill emerald">🛡️ 0 masked</span>
-              <button class="btn btn-primary btn-sm" id="downloadShieldArchiveBtn" style="display:none;" data-i18n="sh_dl_arch">⬇️ Download Safe File</button>
-              <button class="copy-btn" id="copyShieldBtn" data-i18n="sh_copy">Copy Safe Text</button>
-              <button class="copy-btn" id="clearShieldBtn" data-i18n="sh_clear">🧹 Clear RAM</button>
-            </div>
-          </div>
+ <!-- State B: Minimalist Privacy Shield Workbench -->
+ <div class="shield-workbench">
+ <div class="shield-bar">
+ <div class="shield-controls">
+ <button class="copy-btn" id="shieldBackBtn" data-i18n="back_drop">← Back</button>
+ <button class="preset-btn shield-preset-btn" data-sh-preset="prompt" data-i18n="sh_pre_prompt">Prompt / Text</button>
+ <button class="preset-btn shield-preset-btn" data-sh-preset="env" data-i18n="sh_pre_env">.env &amp; Keys</button>
+ <button class="preset-btn shield-preset-btn" data-sh-preset="pii" data-i18n="sh_pre_pii">Code &amp; PII</button>
+ </div>
+ <div class="hero-savings-strip">
+ <span id="shieldStatPill" class="saving-pill emerald">◈ 0 masked</span>
+ <button class="btn btn-primary btn-sm" id="downloadShieldArchiveBtn" style="display:none;" data-i18n="sh_dl_arch">↘ Download Safe File</button>
+ <button class="btn btn-primary btn-sm" id="copyShieldBtn" data-i18n="sh_copy">Copy Safe Text</button>
+ <button class="copy-btn" id="clearShieldBtn" data-i18n="sh_clear">Clear</button>
+ </div>
+ </div>
 
-          <div class="grid-2">
-            <div class="pane">
-              <div class="pane-head">
-                <span data-i18n="sh_in_lbl">Raw Code / .env / Logs (stays in RAM)</span>
-                <select id="shieldStyleSelect" aria-label="Placeholder style">
-                  <option value="brackets">{{SECRET_1}} (Chat)</option>
-                  <option value="code">__RUTA_SECRET_1__ (Code-safe)</option>
-                </select>
-              </div>
-              <textarea id="shieldEditor" spellcheck="false" placeholder="Drop or paste .env, API keys, DB URLs, emails, IPs, or client names..."></textarea>
-            </div>
-            <div class="pane">
-              <div class="pane-head">
-                <span data-i18n="sh_out_lbl">Safe Output for ChatGPT / Claude / Cursor</span>
-                <span id="shieldDetailBadge" class="tok-badge clean">0 leaks</span>
-              </div>
-              <pre id="shieldOutput"></pre>
-            </div>
-          </div>
+ <div class="grid-2">
+ <div class="pane">
+ <div class="pane-head">
+ <span data-i18n="sh_in_lbl">Input (Local RAM)</span>
+ </div>
+ <textarea id="shieldEditor" spellcheck="false" placeholder="Drop or paste .env, API keys, DB URLs, emails, IPs, or client names..."></textarea>
+ </div>
+ <div class="pane">
+ <div class="pane-head">
+ <span data-i18n="sh_out_lbl">Safe Output</span>
+ <span id="shieldDetailBadge" class="tok-badge clean">0 leaks</span>
+ </div>
+ <pre id="shieldOutput"></pre>
+ </div>
+ </div>
 
-          <details id="shieldReviewDetails" class="shield-restore-box">
-            <summary style="cursor:pointer; font-weight:700; font-size:0.86rem; color:var(--ink);" id="shieldReviewSummary" data-i18n="sh_rev_sum">🔍 Review Masked Items (reasons &amp; 1-click exceptions) ▾</summary>
-            <div id="shieldReviewList" class="shield-review-list"></div>
-          </details>
+ <details id="shieldReviewDetails" class="shield-restore-box">
+ <summary style="cursor:pointer; font-weight:600; font-size:0.84rem; color:#F5F5F7;" id="shieldReviewSummary" data-i18n="sh_rev_sum">◎ Options, Reasons &amp; Exceptions ▾</summary>
+ <div class="shield-options-row">
+ <input id="shieldCustomTerms" class="shield-input" type="text" placeholder="Custom words: AcmeCorp, ProjectX" />
+ <select id="shieldStyleSelect" aria-label="Placeholder style" style="padding:5px 10px; border-radius:10px; font-size:0.78rem; background:#0C0C0E; color:#F5F5F7; border:1px solid rgba(255,255,255,0.12);">
+ <option value="brackets">{{SECRET_1}} (Chat)</option>
+ <option value="code">__RUTA_SECRET_1__ (Code-safe)</option>
+ </select>
+ <label class="shield-check">
+ <input id="shieldCompressToggle" type="checkbox" />
+ <span data-i18n="sh_plus_clean">+ Compress</span>
+ </label>
+ </div>
+ <div id="shieldReviewList" class="shield-review-list"></div>
+ </details>
 
-          <details id="shieldRestoreDetails" class="shield-restore-box">
-            <summary style="cursor:pointer; font-weight:700; font-size:0.86rem; color:var(--ink);" data-i18n="sh_restore_sum">🔓 Restore AI Reply (Unmask placeholders locally from RAM vault) ▾</summary>
-            <div class="shield-restore-grid">
-              <div class="pane">
-                <div class="pane-head">
-                  <span data-i18n="sh_rin_lbl">Paste ChatGPT / Claude reply here</span>
-                </div>
-                <textarea id="shieldRestoreIn" spellcheck="false" placeholder="Paste AI response containing {{SECRET_1}}, {{EMAIL_1}}..."></textarea>
-              </div>
-              <div class="pane">
-                <div class="pane-head">
-                  <span data-i18n="sh_rout_lbl">Restored Original Code (100% local)</span>
-                  <button class="copy-btn" id="copyRestoredBtn" style="padding:2px 8px; font-size:0.72rem;" data-i18n="sh_rcopy">Copy Restored</button>
-                </div>
-                <pre id="shieldRestoreOut"></pre>
-              </div>
-            </div>
-          </details>
-        </div>
+ <details id="shieldRestoreDetails" class="shield-restore-box">
+ <summary style="cursor:pointer; font-weight:700; font-size:0.86rem; color:var(--ink);" data-i18n="sh_restore_sum">◇ Restore AI Reply (Unmask placeholders locally from RAM vault) ▾</summary>
+ <div class="shield-restore-grid">
+ <div class="pane">
+ <div class="pane-head">
+ <span data-i18n="sh_rin_lbl">Paste ChatGPT / Claude reply here</span>
+ </div>
+ <textarea id="shieldRestoreIn" spellcheck="false" placeholder="Paste AI response containing {{SECRET_1}}, {{EMAIL_1}}..."></textarea>
+ </div>
+ <div class="pane">
+ <div class="pane-head">
+ <span data-i18n="sh_rout_lbl">Restored Original Code (100% local)</span>
+ <button class="copy-btn" id="copyRestoredBtn" style="padding:2px 8px; font-size:0.72rem;" data-i18n="sh_rcopy">Copy Restored</button>
+ </div>
+ <pre id="shieldRestoreOut"></pre>
+ </div>
+ </div>
+ </details>
+ </div>
 
-        <div class="tool-footer">
-          <span data-i18n="sh_verify_tip">🔒 <strong>Zero-trust check:</strong> open DevTools → Network (or turn off Wi-Fi) — <strong>0 outbound requests</strong> · CLI: <code>npx ruta-dev shield .env</code></span>
-          <button class="btn btn-purple btn-sm" id="sendToCompressBtn" data-i18n="sh_next_step">Step 2: Compress &amp; Save Tokens →</button>
-        </div>
-      </div>
+ <div class="tool-footer">
+ <span data-i18n="sh_verify_tip">◈ <strong>Zero-trust check:</strong> open DevTools → Network (or turn off Wi-Fi) — <strong>0 outbound requests</strong> · CLI: <code>npx ruta-dev shield .env</code></span>
+ <button class="btn btn-purple btn-sm" id="sendToCompressBtn" data-i18n="sh_next_step">Step 2: Compress &amp; Save Tokens →</button>
+ </div>
+ </div>
 
-      <!-- Step 2: Code Compressor & .ruta Converter -->
-      <div id="heroTool" class="hero-tool hidden">
-        <!-- State A: Clean Dropzone (Default First Impression) -->
-        <div class="dropzone-stage">
-          <div id="dropArea" class="drop-area" role="button" tabindex="0">
-            <div class="drop-icon">📎</div>
-            <h2 class="drop-title" data-i18n="drop_title">Drop any code file here to compress it</h2>
-            <p class="drop-sub" data-i18n="drop_sub">Python, TypeScript, JS, PHP, Java, Go, or .ruta · Runs 100% locally in your browser (0 bytes uploaded)</p>
-            <div class="drop-actions">
-              <label class="btn btn-primary" for="fileUploadInput" data-i18n="drop_btn">Choose File</label>
-              <button type="button" class="btn btn-ghost" id="pasteModeBtn" data-i18n="paste_btn">Paste Code</button>
-            </div>
-            <input id="fileUploadInput" type="file" accept=".py,.ts,.tsx,.js,.jsx,.mjs,.php,.java,.go,.ruta,.txt" hidden />
-          </div>
+ <!-- Step 2: Code Compressor & .ruta Converter -->
+ <div id="heroTool" class="hero-tool hidden">
+ <!-- State A: Clean Dropzone (Default First Impression) -->
+ <div class="dropzone-stage">
+ <div id="dropArea" class="drop-area" role="button" tabindex="0">
+ <div class="drop-icon">◇</div>
+ <h2 class="drop-title" data-i18n="drop_title">Drop any code file here to compress it</h2>
+ <p class="drop-sub" data-i18n="drop_sub">Python, TypeScript, JS, PHP, Java, Go, or .ruta · Runs 100% locally in your browser (0 bytes uploaded)</p>
+ <div class="drop-actions">
+ <label class="btn btn-primary" for="fileUploadInput" data-i18n="drop_btn">Choose File</label>
+ <button type="button" class="btn btn-ghost" id="pasteModeBtn" data-i18n="paste_btn">Paste Code</button>
+ </div>
+ <input id="fileUploadInput" type="file" accept=".py,.ts,.tsx,.js,.jsx,.mjs,.php,.java,.go,.ruta,.txt" hidden />
+ </div>
 
-          <div class="examples-bar">
-            <span class="examples-lbl" data-i18n="ex_lbl">Or try an instant example:</span>
-            <button class="preset-btn map-preset-btn" data-map-preset="py">Python</button>
-            <button class="preset-btn map-preset-btn" data-map-preset="ts">TypeScript</button>
-            <button class="preset-btn map-preset-btn" data-map-preset="php">PHP 8</button>
-            <button class="preset-btn map-preset-btn" data-map-preset="java">Java</button>
-            <button class="preset-btn map-preset-btn" data-map-preset="go">Go</button>
-            <button class="preset-btn map-preset-btn" data-map-preset="ruta">.ruta</button>
-          </div>
-        </div>
+ <div class="examples-bar">
+ <span class="examples-lbl" data-i18n="ex_lbl">Or try an instant example:</span>
+ <button class="preset-btn map-preset-btn" data-map-preset="py">Python</button>
+ <button class="preset-btn map-preset-btn" data-map-preset="ts">TypeScript</button>
+ <button class="preset-btn map-preset-btn" data-map-preset="php">PHP 8</button>
+ <button class="preset-btn map-preset-btn" data-map-preset="java">Java</button>
+ <button class="preset-btn map-preset-btn" data-map-preset="go">Go</button>
+ <button class="preset-btn map-preset-btn" data-map-preset="ruta">.ruta</button>
+ </div>
+ </div>
 
-        <!-- State B: Live Compression Result (Revealed on Drop / Paste / Preset) -->
-        <div class="result-stage">
-          <div class="tool-topbar">
-            <div class="preset-group">
-              <button class="copy-btn" id="backToDropBtn" data-i18n="back_drop">← New File</button>
-              <button class="preset-btn map-preset-btn" data-map-preset="py">Python</button>
-              <button class="preset-btn map-preset-btn" data-map-preset="ts">TypeScript</button>
-              <button class="preset-btn map-preset-btn" data-map-preset="php">PHP 8</button>
-              <button class="preset-btn map-preset-btn" data-map-preset="java">Java</button>
-              <button class="preset-btn map-preset-btn" data-map-preset="go">Go</button>
-              <button class="preset-btn map-preset-btn" data-map-preset="ruta">.ruta</button>
-            </div>
-            <div class="hero-savings-strip">
-              <span id="mapStatusPill" class="saving-pill">⚡ -88%</span>
-              <span id="mapCostPill" class="saving-pill emerald">~8× cheaper</span>
-              <button class="copy-btn" id="copyMapBtn" data-i18n="mp_copy">Copy AI Map</button>
-            </div>
-          </div>
+ <!-- State B: Live Compression Result (Revealed on Drop / Paste / Preset) -->
+ <div class="result-stage">
+ <div class="tool-topbar">
+ <div class="preset-group">
+ <button class="copy-btn" id="backToDropBtn" data-i18n="back_drop">← New File</button>
+ <button class="preset-btn map-preset-btn" data-map-preset="py">Python</button>
+ <button class="preset-btn map-preset-btn" data-map-preset="ts">TypeScript</button>
+ <button class="preset-btn map-preset-btn" data-map-preset="php">PHP 8</button>
+ <button class="preset-btn map-preset-btn" data-map-preset="java">Java</button>
+ <button class="preset-btn map-preset-btn" data-map-preset="go">Go</button>
+ <button class="preset-btn map-preset-btn" data-map-preset="ruta">.ruta</button>
+ </div>
+ <div class="hero-savings-strip">
+ <span id="mapStatusPill" class="saving-pill">▸ -88%</span>
+ <span id="mapCostPill" class="saving-pill emerald">~8× cheaper</span>
+ <button class="copy-btn" id="copyMapBtn" data-i18n="mp_copy">Copy AI Map</button>
+ </div>
+ </div>
 
-          <div class="grid-2">
-            <div class="pane">
-              <div class="pane-head">
-                <select id="mapLangSelect" aria-label="Source language">
-                  <option value="agent.py">agent.py (Python)</option>
-                  <option value="service.ts">service.ts (TypeScript / JS)</option>
-                  <option value="controller.php">controller.php (PHP 8)</option>
-                  <option value="Engine.java">Engine.java (Java)</option>
-                  <option value="server.go">server.go (Go)</option>
-                  <option value="app.ruta">app.ruta (Ruta)</option>
-                </select>
-                <span id="mapRawBadge" class="tok-badge raw">0 tok</span>
-              </div>
-              <textarea id="mapEditor" spellcheck="false" placeholder="Paste any Python, TypeScript, JS, PHP, Java, Go, or Ruta code here..."></textarea>
-            </div>
-            <div class="pane">
-              <div class="pane-head">
-                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                  <button class="tab map-mode-btn active" data-map-mode="ruta" data-i18n="mp_mode_ruta">⚡ Convert to .ruta</button>
-                  <button class="tab map-mode-btn" data-map-mode="clean" data-i18n="mp_mode_same">🧹 Same Language</button>
-                </div>
-                <span id="mapCleanBadge" class="tok-badge clean">0 tok</span>
-              </div>
-              <pre id="mapOutput"></pre>
-            </div>
-          </div>
-        </div>
+ <div class="grid-2">
+ <div class="pane">
+ <div class="pane-head">
+ <select id="mapLangSelect" aria-label="Source language">
+ <option value="agent.py">agent.py (Python)</option>
+ <option value="service.ts">service.ts (TypeScript / JS)</option>
+ <option value="controller.php">controller.php (PHP 8)</option>
+ <option value="Engine.java">Engine.java (Java)</option>
+ <option value="server.go">server.go (Go)</option>
+ <option value="app.ruta">app.ruta (Ruta)</option>
+ </select>
+ <span id="mapRawBadge" class="tok-badge raw">0 tok</span>
+ </div>
+ <textarea id="mapEditor" spellcheck="false" placeholder="Paste any Python, TypeScript, JS, PHP, Java, Go, or Ruta code here..."></textarea>
+ </div>
+ <div class="pane">
+ <div class="pane-head">
+ <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+ <button class="tab map-mode-btn active" data-map-mode="ruta" data-i18n="mp_mode_ruta">▸ Convert to .ruta</button>
+ <button class="tab map-mode-btn" data-map-mode="clean" data-i18n="mp_mode_same">✕ Same Language</button>
+ </div>
+ <span id="mapCleanBadge" class="tok-badge clean">0 tok</span>
+ </div>
+ <pre id="mapOutput"></pre>
+ </div>
+ </div>
+ </div>
 
-        <div class="tool-footer">
-          <span id="mapNextHint" data-i18n="mp_tip_ruta">🚀 <strong>Next step:</strong> Connect Ruta MCP so your AI writes new features directly in <code>.ruta</code> (-60–80% tokens) and auto-compiles to clean TypeScript or Go →</span>
-          <button class="btn btn-purple btn-sm open-guide-btn" data-i18n="cta_connect">Connect MCP in 60s →</button>
-        </div>
-      </div>
+ <div class="tool-footer">
+ <span id="mapNextHint" data-i18n="mp_tip_ruta">▸ <strong>Next step:</strong> Connect Ruta MCP so your AI writes new features directly in <code>.ruta</code> (-60–80% tokens) and auto-compiles to clean TypeScript or Go →</span>
+ <button class="btn btn-purple btn-sm open-guide-btn" data-i18n="cta_connect">Connect MCP in 60s →</button>
+ </div>
+ </div>
 
-      <div class="trust-strip">
-        <span data-i18n="tr_1">🔒 <strong>100% local</strong> — 0 bytes sent to servers</span>
-        <span data-i18n="tr_2">🛡️ <strong>Read-only</strong> — source files stay untouched</span>
-        <span data-i18n="tr_3">⚡ <strong>Free MIT</strong> — export clean TS or Go</span>
-      </div>
+ <div class="trust-strip">
+ <span data-i18n="tr_1">◈ <strong>100% local</strong> — 0 bytes sent to servers</span>
+ <span data-i18n="tr_2">◈ <strong>Read-only</strong> — source files stay untouched</span>
+ <span data-i18n="tr_3">▸ <strong>Free MIT</strong> — export clean TS or Go</span>
+ </div>
 
-      <!-- Compact Ecosystem Architecture Strip (1 Local Core -> 3 Tools) -->
-      <div class="eco-strip">
-        <div class="eco-head">
-          <span class="eco-core-pill" data-i18n="eco_core">⚙️ RUTA CORE · 100% Local · 0 Dependencies · Strict CSP</span>
-          <span style="font-size:0.8rem; color:var(--muted);" data-i18n="eco_sub">One local toolkit for safe &amp; cheap AI coding:</span>
-        </div>
-        <div class="eco-grid">
-          <div class="eco-card" id="ecoCardShield">
-            <h4 data-i18n="eco_1_t">1. 🛡️ Privacy Shield</h4>
-            <p data-i18n="eco_1_p">Mask API keys, DB URLs, emails, IPs &amp; client names locally before ChatGPT/Claude — restore AI replies in 1 click.</p>
-          </div>
-          <div class="eco-card" id="ecoCardClean">
-            <h4 data-i18n="eco_2_t">2. ⚡ Code Cleaner &amp; Map</h4>
-            <p data-i18n="eco_2_p">Clean or compress existing Python, TS, PHP, Java, and Go codebases (up to -94% context tokens via <code>ruta map</code>).</p>
-          </div>
-          <div class="eco-card" id="ecoCardLang">
-            <h4 data-i18n="eco_3_t">3. 🧠 .ruta Language &amp; MCP</h4>
-            <p data-i18n="eco_3_p">Let your AI write new backend logic in <code>.ruta</code> (3× shorter, compile-time OWASP security) and export clean TS or Go.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+ <!-- Compact Ecosystem Architecture Strip (1 Local Core -> 3 Tools) -->
+ <div class="eco-strip">
+ <div class="eco-head">
+ <span class="eco-core-pill" data-i18n="eco_core">◎ RUTA CORE · 100% Local · 0 Dependencies · Strict CSP</span>
+ <span style="font-size:0.8rem; color:var(--muted);" data-i18n="eco_sub">One local toolkit for safe &amp; cheap AI coding:</span>
+ </div>
+ <div class="eco-grid">
+ <div class="eco-card" id="ecoCardShield">
+ <h4 data-i18n="eco_1_t">1. ◈ Privacy Shield</h4>
+ <p data-i18n="eco_1_p">Mask API keys, DB URLs, emails, IPs &amp; client names locally before ChatGPT/Claude — restore AI replies in 1 click.</p>
+ </div>
+ <div class="eco-card" id="ecoCardClean">
+ <h4 data-i18n="eco_2_t">2. ▸ Code Cleaner &amp; Map</h4>
+ <p data-i18n="eco_2_p">Clean or compress existing Python, TS, PHP, Java, and Go codebases (up to -94% context tokens via <code>ruta map</code>).</p>
+ </div>
+ <div class="eco-card" id="ecoCardLang">
+ <h4 data-i18n="eco_3_t">3. ◉ .ruta Language &amp; MCP</h4>
+ <p data-i18n="eco_3_p">Let your AI write new backend logic in <code>.ruta</code> (3× shorter, compile-time OWASP security) and export clean TS or Go.</p>
+ </div>
+ </div>
+ </div>
+ </section>
 
-    <!-- 2. CONVEYOR CJM (5 SIMPLE STATIONS) -->
-    <section id="journey" class="section">
-      <div class="section-head">
-        <div>
-          <div class="kicker" data-i18n="cjm_kicker">HOW IT WORKS · 5-STEP PIPELINE</div>
-          <h2 data-i18n="cjm_title">Your code moves through a simple 5-step conveyor</h2>
-          <div class="sub" data-i18n="cjm_sub">Click any station on the pipeline (or press Auto-play) to see what happens at each step.</div>
-        </div>
-        <div class="conveyor-controls">
-          <button class="cjm-nav-btn" id="cjmPrevBtn" aria-label="Previous">←</button>
-          <button class="cjm-nav-btn" id="cjmPlayBtn" data-i18n="cjm_play">▶ Auto-play</button>
-          <button class="cjm-nav-btn" id="cjmNextBtn" aria-label="Next">→</button>
-        </div>
-      </div>
+ <!-- 2. CONVEYOR CJM (5 SIMPLE STATIONS) -->
+ <section id="journey" class="section">
+ <div class="section-head">
+ <div>
+ <div class="kicker" data-i18n="cjm_kicker">HOW IT WORKS · 5-STEP PIPELINE</div>
+ <h2 data-i18n="cjm_title">Your code moves through a simple 5-step conveyor</h2>
+ <div class="sub" data-i18n="cjm_sub">Click any station on the pipeline (or press Auto-play) to see what happens at each step.</div>
+ </div>
+ <div class="conveyor-controls">
+ <button class="cjm-nav-btn" id="cjmPrevBtn" aria-label="Previous">←</button>
+ <button class="cjm-nav-btn" id="cjmPlayBtn" data-i18n="cjm_play">▶ Auto-play</button>
+ <button class="cjm-nav-btn" id="cjmNextBtn" aria-label="Next">→</button>
+ </div>
+ </div>
 
-      <div class="conveyor-wrap">
-        <div class="conveyor-track" role="tablist" aria-label="5-step pipeline">
-          <div class="conveyor-rail"><div id="conveyorFill" class="conveyor-rail-fill"></div></div>
+ <div class="conveyor-wrap">
+ <div class="conveyor-track" role="tablist" aria-label="5-step pipeline">
+ <div class="conveyor-rail"><div id="conveyorFill" class="conveyor-rail-fill"></div></div>
 
-          <button class="station-btn active" data-step="1" role="tab" aria-selected="true">
-            <span class="station-node">😊</span>
-            <span class="station-label" data-i18n="st_1_l">Who it’s for</span>
-            <span class="station-tag" data-i18n="st_1_t">Any stack</span>
-          </button>
+ <button class="station-btn active" data-step="1" role="tab" aria-selected="true">
+ <span class="station-node">01</span>
+ <span class="station-label" data-i18n="st_1_l">Who it’s for</span>
+ <span class="station-tag" data-i18n="st_1_t">Any stack</span>
+ </button>
 
-          <button class="station-btn" data-step="2" role="tab" aria-selected="false">
-            <span class="station-node">🔒</span>
-            <span class="station-label" data-i18n="st_2_l">Safety check</span>
-            <span class="station-tag" data-i18n="st_2_t">Read-only</span>
-          </button>
+ <button class="station-btn" data-step="2" role="tab" aria-selected="false">
+ <span class="station-node">◈</span>
+ <span class="station-label" data-i18n="st_2_l">Safety check</span>
+ <span class="station-tag" data-i18n="st_2_t">Read-only</span>
+ </button>
 
-          <button class="station-btn" data-step="3" role="tab" aria-selected="false">
-            <span class="station-node">⚡</span>
-            <span class="station-label" data-i18n="st_3_l">Map → MCP</span>
-            <span class="station-tag">-94% tok</span>
-          </button>
+ <button class="station-btn" data-step="3" role="tab" aria-selected="false">
+ <span class="station-node">▸</span>
+ <span class="station-label" data-i18n="st_3_l">Map → MCP</span>
+ <span class="station-tag">-94% tok</span>
+ </button>
 
-          <button class="station-btn" data-step="4" role="tab" aria-selected="false">
-            <span class="station-node">💰</span>
-            <span class="station-label" data-i18n="st_4_l">AI Savings</span>
-            <span class="station-tag">3–10×</span>
-          </button>
+ <button class="station-btn" data-step="4" role="tab" aria-selected="false">
+ <span class="station-node">◈</span>
+ <span class="station-label" data-i18n="st_4_l">AI Savings</span>
+ <span class="station-tag">3–10×</span>
+ </button>
 
-          <button class="station-btn" data-step="5" role="tab" aria-selected="false">
-            <span class="station-node">🚀</span>
-            <span class="station-label" data-i18n="st_5_l">Clean Export</span>
-            <span class="station-tag">MIT</span>
-          </button>
-        </div>
+ <button class="station-btn" data-step="5" role="tab" aria-selected="false">
+ <span class="station-node">▸</span>
+ <span class="station-label" data-i18n="st_5_l">Clean Export</span>
+ <span class="station-tag">MIT</span>
+ </button>
+ </div>
 
-        <div class="conveyor-stage" aria-live="polite">
-          <!-- Station 1 -->
-          <div class="stage-scene active" data-scene="1">
-            <div class="stage-top">
-              <h3 class="stage-title" data-i18n="sc1_t">01. Pick your role — start on your existing project</h3>
-              <div class="persona-tabs">
-                <button class="persona-tab active" data-persona="vibe" data-i18n="p_vibe">⚡ Vibe-Coder</button>
-                <button class="persona-tab" data-persona="dev" data-i18n="p_dev">🛠️ Developer</button>
-                <button class="persona-tab" data-persona="team" data-i18n="p_team">🚀 Product Team</button>
-              </div>
-            </div>
-            <div class="simple-3">
-              <div class="info-tile warn">
-                <div class="tile-k" data-i18n="p_pain_lbl">Problem</div>
-                <div class="tile-v" id="personaPain"></div>
-              </div>
-              <div class="info-tile good">
-                <div class="tile-k" data-i18n="p_gain_lbl">Result with Ruta</div>
-                <div class="tile-v" id="personaGain"></div>
-              </div>
-              <div class="info-tile accent">
-                <div class="tile-k" data-i18n="p_start_lbl">1-Line Start</div>
-                <div class="tile-v" id="personaSave" style="font-weight:800; color:var(--purple);"></div>
-                <div class="tile-code" id="personaCmd">npx ruta-dev map .</div>
-              </div>
-            </div>
-          </div>
+ <div class="conveyor-stage" aria-live="polite">
+ <!-- Station 1 -->
+ <div class="stage-scene active" data-scene="1">
+ <div class="stage-top">
+ <h3 class="stage-title" data-i18n="sc1_t">01. Pick your role — start on your existing project</h3>
+ <div class="persona-tabs">
+ <button class="persona-tab active" data-persona="vibe" data-i18n="p_vibe">▸ Vibe-Coder</button>
+ <button class="persona-tab" data-persona="dev" data-i18n="p_dev">◇ Developer</button>
+ <button class="persona-tab" data-persona="team" data-i18n="p_team">▸ Product Team</button>
+ </div>
+ </div>
+ <div class="simple-3">
+ <div class="info-tile warn">
+ <div class="tile-k" data-i18n="p_pain_lbl">Problem</div>
+ <div class="tile-v" id="personaPain"></div>
+ </div>
+ <div class="info-tile good">
+ <div class="tile-k" data-i18n="p_gain_lbl">Result with Ruta</div>
+ <div class="tile-v" id="personaGain"></div>
+ </div>
+ <div class="info-tile accent">
+ <div class="tile-k" data-i18n="p_start_lbl">1-Line Start</div>
+ <div class="tile-v" id="personaSave" style="font-weight:800; color:var(--purple);"></div>
+ <div class="tile-code" id="personaCmd">npx ruta-dev map .</div>
+ </div>
+ </div>
+ </div>
 
-          <!-- Station 2 -->
-          <div class="stage-scene" data-scene="2">
-            <div class="stage-top">
-              <h3 class="stage-title" data-i18n="sc2_t">02. Zero risk: source files stay untouched &amp; private</h3>
-            </div>
-            <div class="simple-3">
-              <div class="info-tile good">
-                <div class="tile-k" data-i18n="sc2_b1_k">🔒 Read-Only</div>
-                <div class="tile-v" data-i18n="sc2_b1_v">Your Python, TS, PHP, Java &amp; Go files are never modified. All logic stays intact.</div>
-              </div>
-              <div class="info-tile accent">
-                <div class="tile-k" data-i18n="sc2_b2_k">💻 100% Local</div>
-                <div class="tile-v" data-i18n="sc2_b2_v">Runs on your machine (Node.js 20+) or in your browser. 0 bytes sent to external servers.</div>
-              </div>
-              <div class="info-tile good">
-                <div class="tile-k" data-i18n="sc2_b3_k">🛡️ OWASP Guard</div>
-                <div class="tile-v" data-i18n="sc2_b3_v">Compile-time checks block dangerous AI bugs before any code ships.</div>
-              </div>
-            </div>
-            <div class="owasp-row">
-              <span class="owasp-pill">SQL Injection <span>BLOCKED</span></span>
-              <span class="owasp-pill">XSS <span>BLOCKED</span></span>
-              <span class="owasp-pill">SSRF <span>BLOCKED</span></span>
-              <span class="owasp-pill">Path Traversal <span>BLOCKED</span></span>
-              <span class="owasp-pill">Secret Leaks <span>BLOCKED</span></span>
-            </div>
-          </div>
+ <!-- Station 2 -->
+ <div class="stage-scene" data-scene="2">
+ <div class="stage-top">
+ <h3 class="stage-title" data-i18n="sc2_t">02. Zero risk: source files stay untouched &amp; private</h3>
+ </div>
+ <div class="simple-3">
+ <div class="info-tile good">
+ <div class="tile-k" data-i18n="sc2_b1_k">◈ Read-Only</div>
+ <div class="tile-v" data-i18n="sc2_b1_v">Your Python, TS, PHP, Java &amp; Go files are never modified. All logic stays intact.</div>
+ </div>
+ <div class="info-tile accent">
+ <div class="tile-k" data-i18n="sc2_b2_k">◎ 100% Local</div>
+ <div class="tile-v" data-i18n="sc2_b2_v">Runs on your machine (Node.js 20+) or in your browser. 0 bytes sent to external servers.</div>
+ </div>
+ <div class="info-tile good">
+ <div class="tile-k" data-i18n="sc2_b3_k">◈ OWASP Guard</div>
+ <div class="tile-v" data-i18n="sc2_b3_v">Compile-time checks block dangerous AI bugs before any code ships.</div>
+ </div>
+ </div>
+ <div class="owasp-row">
+ <span class="owasp-pill">SQL Injection <span>BLOCKED</span></span>
+ <span class="owasp-pill">XSS <span>BLOCKED</span></span>
+ <span class="owasp-pill">SSRF <span>BLOCKED</span></span>
+ <span class="owasp-pill">Path Traversal <span>BLOCKED</span></span>
+ <span class="owasp-pill">Secret Leaks <span>BLOCKED</span></span>
+ </div>
+ </div>
 
-          <!-- Station 3 -->
-          <div class="stage-scene" data-scene="3">
-            <div class="stage-top">
-              <h3 class="stage-title" data-i18n="sc3_t">03. Project shrinks up to -94% → plugs into Cursor &amp; Claude MCP</h3>
-              <button class="btn btn-primary btn-sm open-guide-btn" data-i18n="guide_open_btn">Open Setup Guide →</button>
-            </div>
-            <div class="pipe-inline">
-              <div class="info-tile warn">
-                <div class="tile-k" data-i18n="sc3_raw">Raw Repo (16–20 files)</div>
-                <div class="tile-v"><strong style="font-family:var(--mono); color:var(--red);">25,892 tokens</strong><br><span data-i18n="sc3_raw_s">Boilerplate &amp; noise</span></div>
-              </div>
-              <div class="pipe-arrow">→ -94% →</div>
-              <div class="info-tile good">
-                <div class="tile-k">ruta map</div>
-                <div class="tile-v"><strong style="font-family:var(--mono); color:var(--green);">1,550 tokens</strong><br><span data-i18n="sc3_map_s">Clean signatures only</span></div>
-              </div>
-              <div class="pipe-arrow">→ MCP →</div>
-              <div class="info-tile accent">
-                <div class="tile-k" data-i18n="sc3_mcp_k">Free Local MCP (MIT)</div>
-                <div class="tile-v" data-i18n="sc3_mcp_v">Cursor, Claude Code &amp; Claude Desktop read the map automatically.</div>
-              </div>
-            </div>
-          </div>
+ <!-- Station 3 -->
+ <div class="stage-scene" data-scene="3">
+ <div class="stage-top">
+ <h3 class="stage-title" data-i18n="sc3_t">03. Project shrinks up to -94% → plugs into Cursor &amp; Claude MCP</h3>
+ <button class="btn btn-primary btn-sm open-guide-btn" data-i18n="guide_open_btn">Open Setup Guide →</button>
+ </div>
+ <div class="pipe-inline">
+ <div class="info-tile warn">
+ <div class="tile-k" data-i18n="sc3_raw">Raw Repo (16–20 files)</div>
+ <div class="tile-v"><strong style="font-family:var(--mono); color:var(--red);">25,892 tokens</strong><br><span data-i18n="sc3_raw_s">Boilerplate &amp; noise</span></div>
+ </div>
+ <div class="pipe-arrow">→ -94% →</div>
+ <div class="info-tile good">
+ <div class="tile-k">ruta map</div>
+ <div class="tile-v"><strong style="font-family:var(--mono); color:var(--green);">1,550 tokens</strong><br><span data-i18n="sc3_map_s">Clean signatures only</span></div>
+ </div>
+ <div class="pipe-arrow">→ MCP →</div>
+ <div class="info-tile accent">
+ <div class="tile-k" data-i18n="sc3_mcp_k">Free Local MCP (MIT)</div>
+ <div class="tile-v" data-i18n="sc3_mcp_v">Cursor, Claude Code &amp; Claude Desktop read the map automatically.</div>
+ </div>
+ </div>
+ </div>
 
-          <!-- Station 4 -->
-          <div class="stage-scene" data-scene="4">
-            <div class="stage-top">
-              <h3 class="stage-title" data-i18n="sc4_t">04. Work with AI 3–10× cheaper — no duplicates or fix loops</h3>
-            </div>
-            <div class="bar-card">
-              <div class="bar-top">
-                <strong data-i18n="sc4_without">Without Ruta (raw TS / Java / PHP · 100 features/mo)</strong>
-                <span style="font-family:var(--mono); color:var(--red); font-weight:800;">$735 / mo · 5–6 fix loops</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill" style="width:100%; background:var(--red);"></div></div>
-            </div>
-            <div class="bar-card win">
-              <div class="bar-top">
-                <strong style="color:var(--purple);" data-i18n="sc4_with">With Ruta + MCP (100 features/mo)</strong>
-                <span style="font-family:var(--mono); color:var(--green); font-weight:800;">$52.26 / mo ($5.23 fast LLM) · 1–2 passes</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill" style="width:14%; background:linear-gradient(90deg, var(--purple-mid), var(--green));"></div></div>
-            </div>
-          </div>
+ <!-- Station 4 -->
+ <div class="stage-scene" data-scene="4">
+ <div class="stage-top">
+ <h3 class="stage-title" data-i18n="sc4_t">04. Work with AI 3–10× cheaper — no duplicates or fix loops</h3>
+ </div>
+ <div class="bar-card">
+ <div class="bar-top">
+ <strong data-i18n="sc4_without">Without Ruta (raw TS / Java / PHP · 100 features/mo)</strong>
+ <span style="font-family:var(--mono); color:var(--red); font-weight:800;">$735 / mo · 5–6 fix loops</span>
+ </div>
+ <div class="bar-track"><div class="bar-fill" style="width:100%; background:var(--red);"></div></div>
+ </div>
+ <div class="bar-card win">
+ <div class="bar-top">
+ <strong style="color:var(--purple);" data-i18n="sc4_with">With Ruta + MCP (100 features/mo)</strong>
+ <span style="font-family:var(--mono); color:var(--green); font-weight:800;">$52.26 / mo ($5.23 fast LLM) · 1–2 passes</span>
+ </div>
+ <div class="bar-track"><div class="bar-fill" style="width:14%; background:linear-gradient(90deg, var(--purple-mid), var(--green));"></div></div>
+ </div>
+ </div>
 
-          <!-- Station 5 -->
-          <div class="stage-scene" data-scene="5">
-            <div class="stage-top">
-              <h3 class="stage-title" data-i18n="sc5_t">05. Export standard TypeScript or Go — zero lock-in (MIT)</h3>
-            </div>
-            <div class="export-bar">
-              <button class="target-pill active" data-export="ts">✔ TypeScript (Live)</button>
-              <button class="target-pill" data-export="go">✔ Go (Live)</button>
-              <span class="rm-chip">Roadmap: Python (FastAPI)</span>
-              <span class="rm-chip">Roadmap: Rust</span>
-              <span class="rm-chip">Roadmap: Java / Kotlin</span>
-              <span class="rm-chip">Roadmap: WASI</span>
-            </div>
-            <pre id="exportPreview" class="export-preview"></pre>
-          </div>
-        </div>
-      </div>
-    </section>
+ <!-- Station 5 -->
+ <div class="stage-scene" data-scene="5">
+ <div class="stage-top">
+ <h3 class="stage-title" data-i18n="sc5_t">05. Export standard TypeScript or Go — zero lock-in (MIT)</h3>
+ </div>
+ <div class="export-bar">
+ <button class="target-pill active" data-export="ts">✔ TypeScript (Live)</button>
+ <button class="target-pill" data-export="go">✔ Go (Live)</button>
+ <span class="rm-chip">Roadmap: Python (FastAPI)</span>
+ <span class="rm-chip">Roadmap: Rust</span>
+ <span class="rm-chip">Roadmap: Java / Kotlin</span>
+ <span class="rm-chip">Roadmap: WASI</span>
+ </div>
+ <pre id="exportPreview" class="export-preview"></pre>
+ </div>
+ </div>
+ </div>
+ </section>
 
-    <!-- 3. QUICK START (3 CLEAN CARDS) -->
-    <section id="quickstart" class="section">
-      <div class="section-head">
-        <div>
-          <div class="kicker" data-i18n="qs_kicker">START IN 60 SECONDS</div>
-          <h2 data-i18n="qs_title">100% Free &amp; Self-Serve (MIT)</h2>
-          <div class="sub" data-i18n="qs_sub">macOS, Windows &amp; Linux · Requires <a href="https://nodejs.org/" target="_blank" rel="noopener" style="color:var(--purple); text-decoration:underline; font-weight:600;">Node.js 20+</a> · Zero dependencies</div>
-        </div>
-      </div>
+ <!-- 3. QUICK START (3 CLEAN CARDS) -->
+ <section id="quickstart" class="section">
+ <div class="section-head">
+ <div>
+ <div class="kicker" data-i18n="qs_kicker">START IN 60 SECONDS</div>
+ <h2 data-i18n="qs_title">100% Free &amp; Self-Serve (MIT)</h2>
+ <div class="sub" data-i18n="qs_sub">macOS, Windows &amp; Linux · Requires <a href="https://nodejs.org/" target="_blank" rel="noopener" style="color:var(--purple); text-decoration:underline; font-weight:600;">Node.js 20+</a> · Zero dependencies</div>
+ </div>
+ </div>
 
-      <div class="steps-grid">
-        <div class="step-card">
-          <div>
-            <div class="step-num" data-i18n="st1_num">01 · COMPRESS</div>
-            <h3 data-i18n="s1_t">Shrink your existing repo</h3>
-            <p data-i18n="s1_d">Works on Python, TS, JS, PHP, Java, or Go without changing your files:</p>
-            <pre id="installBox">npx ruta-dev map .
+ <div class="steps-grid">
+ <div class="step-card">
+ <div>
+ <div class="step-num" data-i18n="st1_num">01 · COMPRESS</div>
+ <h3 data-i18n="s1_t">Shrink your existing repo</h3>
+ <p data-i18n="s1_d">Works on Python, TS, JS, PHP, Java, or Go without changing your files:</p>
+ <pre id="installBox">npx ruta-dev map .
 # Or scaffold a .ruta app:
 npx ruta-dev init my-app</pre>
-          </div>
-          <div class="step-actions">
-            <button class="copy-btn" id="copyInstallBtn" data-i18n="s1_btn">Copy Command</button>
-          </div>
-        </div>
+ </div>
+ <div class="step-actions">
+ <button class="copy-btn" id="copyInstallBtn" data-i18n="s1_btn">Copy Command</button>
+ </div>
+ </div>
 
-        <div class="step-card">
-          <div>
-            <div class="step-num" data-i18n="st2_num">02 · CONNECT MCP</div>
-            <h3 data-i18n="s2_t">1-Line MCP for Cursor / Claude</h3>
-            <p data-i18n="s2_d">Paste once into your editor MCP config — or open the step-by-step guide:</p>
-            <pre id="mcpBox">{
+ <div class="step-card">
+ <div>
+ <div class="step-num" data-i18n="st2_num">02 · CONNECT MCP</div>
+ <h3 data-i18n="s2_t">1-Line MCP for Cursor / Claude</h3>
+ <p data-i18n="s2_d">Paste once into your editor MCP config — or open the step-by-step guide:</p>
+ <pre id="mcpBox">{
   "mcpServers": {
     "ruta": { "command": "npx", "args": ["-y", "ruta-dev", "mcp"] }
   }
 }</pre>
-          </div>
-          <div class="step-actions">
-            <button class="copy-btn" id="copyMcpBtn" data-i18n="s2_mcp">Copy MCP JSON</button>
-            <button class="btn btn-primary btn-sm open-guide-btn" data-i18n="guide_open_btn">Open Setup Guide →</button>
-          </div>
-        </div>
+ </div>
+ <div class="step-actions">
+ <button class="copy-btn" id="copyMcpBtn" data-i18n="s2_mcp">Copy MCP JSON</button>
+ <button class="btn btn-primary btn-sm open-guide-btn" data-i18n="guide_open_btn">Open Setup Guide →</button>
+ </div>
+ </div>
 
-        <div class="step-card">
-          <div>
-            <div class="step-num" data-i18n="st3_num">03 · EXPORT</div>
-            <h3 data-i18n="s3_t">Ship standard TypeScript or Go</h3>
-            <p data-i18n="s3_d">Auto-compile on save and plug into Postgres, Next.js, Hono, or Express:</p>
-            <pre>npx ruta-dev watch my-app/app.ruta
+ <div class="step-card">
+ <div>
+ <div class="step-num" data-i18n="st3_num">03 · EXPORT</div>
+ <h3 data-i18n="s3_t">Ship standard TypeScript or Go</h3>
+ <p data-i18n="s3_d">Auto-compile on save and plug into Postgres, Next.js, Hono, or Express:</p>
+ <pre>npx ruta-dev watch my-app/app.ruta
 ✔ -61% tokens · 10/10 OWASP checks
 ✔ Standard TS / Go · MIT</pre>
-          </div>
-          <div class="step-actions">
-            <a class="copy-btn" href="https://github.com/Vadim-ai/ruta-dev/tree/main/docs" target="_blank" rel="noopener" data-i18n="s3_docs">Read Docs →</a>
-            <a class="copy-btn" href="https://www.npmjs.com/package/ruta-dev" target="_blank" rel="noopener">npm →</a>
-          </div>
-        </div>
-      </div>
-    </section>
+ </div>
+ <div class="step-actions">
+ <a class="copy-btn" href="https://github.com/Vadim-ai/ruta-dev/tree/main/docs" target="_blank" rel="noopener" data-i18n="s3_docs">Read Docs →</a>
+ <a class="copy-btn" href="https://www.npmjs.com/package/ruta-dev" target="_blank" rel="noopener">npm →</a>
+ </div>
+ </div>
+ </div>
+ </section>
 
-    <!-- 4. VISIBLE PROJECT ROADMAP -->
-    <section id="roadmap" class="section">
-      <div class="section-head">
-        <div>
-          <div class="kicker" data-i18n="rm_kicker">PUBLIC ROADMAP &amp; RELEASES</div>
-          <h2 data-i18n="rm_title">Where Ruta is today and what ships next</h2>
-          <div class="sub" data-i18n="rm_sub">Open-source development tracked publicly on GitHub under MIT license.</div>
-        </div>
-      </div>
+ <!-- 4. VISIBLE PROJECT ROADMAP -->
+ <section id="roadmap" class="section">
+ <div class="section-head">
+ <div>
+ <div class="kicker" data-i18n="rm_kicker">PUBLIC ROADMAP &amp; RELEASES</div>
+ <h2 data-i18n="rm_title">Where Ruta is today and what ships next</h2>
+ <div class="sub" data-i18n="rm_sub">Open-source development tracked publicly on GitHub under MIT license.</div>
+ </div>
+ </div>
 
-      <div class="roadmap-box">
-        <div class="rm-progress-top">
-          <span data-i18n="rm_prog_lbl">Progress to v1.0 GA</span>
-          <span style="color: var(--green);">100% · v1.0 Live</span>
-        </div>
-        <div class="rm-progress-bar"><div class="rm-progress-fill"></div></div>
+ <div class="roadmap-box">
+ <div class="rm-progress-top">
+ <span data-i18n="rm_prog_lbl">Progress to v1.0 GA</span>
+ <span style="color: var(--green);">100% · v1.0 Live</span>
+ </div>
+ <div class="rm-progress-bar"><div class="rm-progress-fill"></div></div>
 
-        <div class="rm-grid">
-          <div class="rm-card live">
-            <span class="rm-badge" data-i18n="rm_b1">SHIPPED · v0.3–v1.0</span>
-            <h3 data-i18n="rm_c1_t">Core, Compression &amp; MCP</h3>
-            <ul data-i18n="rm_c1_l">
-              <li>Universal <code>ruta map</code> for Py/TS/JS/PHP/Java/Go (up to -94%)</li>
-              <li>Compact MCP server for Cursor &amp; Claude</li>
-              <li>TypeScript &amp; Go compilers + OWASP checks (10/10)</li>
-              <li>Safe <code>crud</code> macro (-90%), GBNF grammar &amp; LSP</li>
-            </ul>
-          </div>
+ <div class="rm-grid">
+ <div class="rm-card live">
+ <span class="rm-badge" data-i18n="rm_b1">SHIPPED · v0.3–v1.0</span>
+ <h3 data-i18n="rm_c1_t">Core, Compression &amp; MCP</h3>
+ <ul data-i18n="rm_c1_l">
+ <li>Universal <code>ruta map</code> for Py/TS/JS/PHP/Java/Go (up to -94%)</li>
+ <li>Compact MCP server for Cursor &amp; Claude</li>
+ <li>TypeScript &amp; Go compilers + OWASP checks (10/10)</li>
+ <li>Safe <code>crud</code> macro (-90%), GBNF grammar &amp; LSP</li>
+ </ul>
+ </div>
 
-          <div class="rm-card next">
-            <span class="rm-badge" data-i18n="rm_b2">NEXT · v1.0 GA</span>
-            <h3 data-i18n="rm_c2_t">Production &amp; Verification</h3>
-            <ul data-i18n="rm_c2_l">
-              <li>Formal <code>require</code> / <code>ensure</code> contract verifier</li>
-              <li>Full IDE LSP diagnostics across editors</li>
-              <li>Automated OWASP / SOC2 audit report export</li>
-              <li>Multi-repo dependency graph mapping</li>
-            </ul>
-          </div>
+ <div class="rm-card next">
+ <span class="rm-badge" data-i18n="rm_b2">NEXT · v1.0 GA</span>
+ <h3 data-i18n="rm_c2_t">Production &amp; Verification</h3>
+ <ul data-i18n="rm_c2_l">
+ <li>Formal <code>require</code> / <code>ensure</code> contract verifier</li>
+ <li>Full IDE LSP diagnostics across editors</li>
+ <li>Automated OWASP / SOC2 audit report export</li>
+ <li>Multi-repo dependency graph mapping</li>
+ </ul>
+ </div>
 
-          <div class="rm-card">
-            <span class="rm-badge" data-i18n="rm_b3">LANGUAGES ROADMAP</span>
-            <h3 data-i18n="rm_c3_t">New Export Targets</h3>
-            <ul data-i18n="rm_c3_l">
-              <li><strong>Python (FastAPI)</strong> clean typed backend output</li>
-              <li><strong>Rust</strong> memory-safe high-throughput services</li>
-              <li><strong>Java / Kotlin</strong> enterprise JVM target</li>
-              <li><strong>WebAssembly (WASI)</strong> edge runtime target</li>
-            </ul>
-          </div>
-        </div>
+ <div class="rm-card">
+ <span class="rm-badge" data-i18n="rm_b3">LANGUAGES ROADMAP</span>
+ <h3 data-i18n="rm_c3_t">New Export Targets</h3>
+ <ul data-i18n="rm_c3_l">
+ <li><strong>Python (FastAPI)</strong> clean typed backend output</li>
+ <li><strong>Rust</strong> memory-safe high-throughput services</li>
+ <li><strong>Java / Kotlin</strong> enterprise JVM target</li>
+ <li><strong>WebAssembly (WASI)</strong> edge runtime target</li>
+ </ul>
+ </div>
+ </div>
 
-        <div class="ver-bar">
-          <a class="ver-chip latest" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v1.0.0" target="_blank" rel="noopener"><strong>v1.0</strong> <span data-i18n="ver_9">Privacy Shield (.zip / Excel / Word / PII) &amp; Green AI</span></a>
-          <a class="ver-chip" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v0.8.0" target="_blank" rel="noopener"><strong>v0.8.0</strong> <span data-i18n="ver_8">Universal ruta map (-94%)</span></a>
-          <a class="ver-chip" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v0.7.0" target="_blank" rel="noopener"><strong>v0.7.0</strong> <span data-i18n="ver_7">Compact MCP &amp; crud (-90%)</span></a>
-          <a class="ver-chip" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v0.6.0" target="_blank" rel="noopener"><strong>v0.6.0</strong> <span data-i18n="ver_6">import, contracts &amp; LSP</span></a>
-          <a class="ver-chip" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v0.5.0" target="_blank" rel="noopener"><strong>v0.5.0</strong> <span data-i18n="ver_5">Go target &amp; GBNF</span></a>
-          <a class="ver-chip" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v0.4.0" target="_blank" rel="noopener"><strong>v0.4.0</strong> <span data-i18n="ver_4">MCP, watch &amp; adapters</span></a>
-        </div>
-      </div>
-    </section>
+ <div class="ver-bar">
+ <a class="ver-chip latest" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v1.0.0" target="_blank" rel="noopener"><strong>v1.0</strong> <span data-i18n="ver_9">Privacy Shield (.zip / Excel / Word / PII) &amp; Green AI</span></a>
+ <a class="ver-chip" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v0.8.0" target="_blank" rel="noopener"><strong>v0.8.0</strong> <span data-i18n="ver_8">Universal ruta map (-94%)</span></a>
+ <a class="ver-chip" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v0.7.0" target="_blank" rel="noopener"><strong>v0.7.0</strong> <span data-i18n="ver_7">Compact MCP &amp; crud (-90%)</span></a>
+ <a class="ver-chip" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v0.6.0" target="_blank" rel="noopener"><strong>v0.6.0</strong> <span data-i18n="ver_6">import, contracts &amp; LSP</span></a>
+ <a class="ver-chip" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v0.5.0" target="_blank" rel="noopener"><strong>v0.5.0</strong> <span data-i18n="ver_5">Go target &amp; GBNF</span></a>
+ <a class="ver-chip" href="https://github.com/Vadim-ai/ruta-dev/releases/tag/v0.4.0" target="_blank" rel="noopener"><strong>v0.4.0</strong> <span data-i18n="ver_4">MCP, watch &amp; adapters</span></a>
+ </div>
+ </div>
+ </section>
 
-    <!-- 5. DEEP DIVE (EXPANDABLE ON DEMAND) -->
-    <section id="deep-dive" class="section">
-      <div class="section-head">
-        <div>
-          <div class="kicker" data-i18n="dd_kicker">WANT TO GO DEEPER?</div>
-          <h2 data-i18n="tools_title">Live .ruta Compiler, Calculator, Tetris Case &amp; FAQ</h2>
-          <div class="sub" data-i18n="tools_sub">Kept collapsed so the page stays light — open any block in 1 click.</div>
-        </div>
-      </div>
+ <!-- 5. DEEP DIVE (EXPANDABLE ON DEMAND) -->
+ <section id="deep-dive" class="section">
+ <div class="section-head">
+ <div>
+ <div class="kicker" data-i18n="dd_kicker">WANT TO GO DEEPER?</div>
+ <h2 data-i18n="tools_title">Live .ruta Compiler, Calculator, Tetris Case &amp; FAQ</h2>
+ <div class="sub" data-i18n="tools_sub">Kept collapsed so the page stays light — open any block in 1 click.</div>
+ </div>
+ </div>
 
-      <!-- Drawer 1: Live Browser Compiler -->
-      <details id="compilerDrawer" class="drawer">
-        <summary>
-          <div>
-            <div class="drawer-title" data-i18n="dr1_t">⚡ Live .ruta Browser Compiler (TypeScript &amp; Go + OWASP Guard)</div>
-            <div class="drawer-sub" data-i18n="dr1_s">Test SQL injection blocking, capability isolation, and instant TS / Go output</div>
-          </div>
-          <span class="drawer-chevron" data-i18n="dr_open">Open ▾</span>
-        </summary>
-        <div class="drawer-body">
-          <div class="presets">
-            <div class="preset-group">
-              <button class="preset-btn comp-preset-btn active" data-preset="safe_api" data-i18n="pre_api">Safe API</button>
-              <button class="preset-btn comp-preset-btn" data-preset="crud_macro" data-i18n="pre_crud">CRUD (-90%)</button>
-              <button class="preset-btn comp-preset-btn danger-preset" data-preset="sqli" data-i18n="pre_sqli">SQL Injection</button>
-              <button class="preset-btn comp-preset-btn danger-preset" data-preset="owasp" data-i18n="pre_owasp">XSS + SSRF + Path</button>
-              <button class="preset-btn comp-preset-btn danger-preset" data-preset="cap_leak" data-i18n="pre_leak">Secret Leak</button>
-              <button class="preset-btn comp-preset-btn" data-preset="webhook" data-i18n="pre_hook">Stripe Webhook</button>
-            </div>
-            <div id="statusPill" class="status-pill status-ok">✔ Compiled safely</div>
-          </div>
+ <!-- Drawer 1: Live Browser Compiler -->
+ <details id="compilerDrawer" class="drawer">
+ <summary>
+ <div>
+ <div class="drawer-title" data-i18n="dr1_t">▸ Live .ruta Browser Compiler (TypeScript &amp; Go + OWASP Guard)</div>
+ <div class="drawer-sub" data-i18n="dr1_s">Test SQL injection blocking, capability isolation, and instant TS / Go output</div>
+ </div>
+ <span class="drawer-chevron" data-i18n="dr_open">Open ▾</span>
+ </summary>
+ <div class="drawer-body">
+ <div class="presets">
+ <div class="preset-group">
+ <button class="preset-btn comp-preset-btn active" data-preset="safe_api" data-i18n="pre_api">Safe API</button>
+ <button class="preset-btn comp-preset-btn" data-preset="crud_macro" data-i18n="pre_crud">CRUD (-90%)</button>
+ <button class="preset-btn comp-preset-btn danger-preset" data-preset="sqli" data-i18n="pre_sqli">SQL Injection</button>
+ <button class="preset-btn comp-preset-btn danger-preset" data-preset="owasp" data-i18n="pre_owasp">XSS + SSRF + Path</button>
+ <button class="preset-btn comp-preset-btn danger-preset" data-preset="cap_leak" data-i18n="pre_leak">Secret Leak</button>
+ <button class="preset-btn comp-preset-btn" data-preset="webhook" data-i18n="pre_hook">Stripe Webhook</button>
+ </div>
+ <div id="statusPill" class="status-pill status-ok">✔ Compiled safely</div>
+ </div>
 
-          <div class="panel-grid">
-            <div class="panel">
-              <div class="panel-header">
-                <span>app.ruta</span>
-                <span id="elTokenBadge" style="color: var(--yellow); font-family: var(--mono);">0 tokens</span>
-              </div>
-              <textarea id="editor" spellcheck="false"></textarea>
-            </div>
-            <div class="panel">
-              <div class="panel-header">
-                <div class="tabs">
-                  <button class="tab active" data-tab="ts">TypeScript</button>
-                  <button class="tab" data-tab="go">Go</button>
-                  <button class="tab" data-tab="json">Agent JSON</button>
-                  <button class="tab" data-tab="audit">Audit</button>
-                </div>
-                <span id="tsTokenBadge" style="font-family: var(--mono);">0 TS</span>
-              </div>
-              <div id="outputContainer"><pre id="output"></pre></div>
-            </div>
-          </div>
-        </div>
-      </details>
+ <div class="panel-grid">
+ <div class="panel">
+ <div class="panel-header">
+ <span>app.ruta</span>
+ <span id="elTokenBadge" style="color: var(--yellow); font-family: var(--mono);">0 tokens</span>
+ </div>
+ <textarea id="editor" spellcheck="false"></textarea>
+ </div>
+ <div class="panel">
+ <div class="panel-header">
+ <div class="tabs">
+ <button class="tab active" data-tab="ts">TypeScript</button>
+ <button class="tab" data-tab="go">Go</button>
+ <button class="tab" data-tab="json">Agent JSON</button>
+ <button class="tab" data-tab="audit">Audit</button>
+ </div>
+ <span id="tsTokenBadge" style="font-family: var(--mono);">0 TS</span>
+ </div>
+ <div id="outputContainer"><pre id="output"></pre></div>
+ </div>
+ </div>
+ </div>
+ </details>
 
-      <!-- Drawer 2: AI Savings Calculator -->
-      <details id="calcDrawer" class="drawer">
-        <summary>
-          <div>
-            <div class="drawer-title" data-i18n="dr2_t">💰 AI Savings Calculator (v1.0)</div>
-            <div class="drawer-sub" data-i18n="dr2_s">Estimate your monthly LLM savings across tasks, token prices, and fast-model downscaling</div>
-          </div>
-          <span class="drawer-chevron" data-i18n="dr_open">Open ▾</span>
-        </summary>
-        <div class="drawer-body">
-          <div class="controls">
-            <div class="control">
-              <label><span data-i18n="ctrl_src">Dataset</span></label>
-              <select id="benchSelect">
-                <option value="avg" data-i18n="opt_avg">10-Task Average (-61% tokens)</option>
-                <option value="map94" data-i18n="opt_map94">Java / PHP Repo via ruta map (-94%)</option>
-                <option value="crud" data-i18n="opt_crud">Safe CRUD Macro (-91% tokens)</option>
-                <option value="01_user_auth_db" data-i18n="opt_api">User Lookup API (-57%)</option>
-                <option value="02_stripe_webhook" data-i18n="opt_hook">Stripe Webhook (-58%)</option>
-                <option value="05_ssrf_proxy" data-i18n="opt_ssrf">SSRF-Safe Proxy (-78%)</option>
-                <option value="live" data-i18n="opt_live">Live Compiler Code</option>
-              </select>
-            </div>
-            <div class="control">
-              <label><span data-i18n="ctrl_tasks">Tasks / month</span> <strong id="tasksVal">1,000</strong></label>
-              <input id="tasksSlider" type="range" min="100" max="10000" step="100" value="1000" />
-            </div>
-            <div class="control">
-              <label><span data-i18n="ctrl_price">Flagship LLM ($/1M)</span> <strong id="flagshipVal">$5 / $15</strong></label>
-              <input id="priceSlider" type="range" min="2" max="15" step="1" value="5" />
-            </div>
-            <div class="control" style="display:flex; align-items:center;">
-              <label class="toggle-row" style="margin:0; color:var(--text);">
-                <input id="downscaleToggle" type="checkbox" checked />
-                <span data-i18n="ctrl_ds"><strong>Model Downscaling</strong> (fast LLM + compiler)</span>
-              </label>
-            </div>
-          </div>
+ <!-- Drawer 2: AI Savings Calculator -->
+ <details id="calcDrawer" class="drawer">
+ <summary>
+ <div>
+ <div class="drawer-title" data-i18n="dr2_t">◈ AI Savings Calculator (v1.0)</div>
+ <div class="drawer-sub" data-i18n="dr2_s">Estimate your monthly LLM savings across tasks, token prices, and fast-model downscaling</div>
+ </div>
+ <span class="drawer-chevron" data-i18n="dr_open">Open ▾</span>
+ </summary>
+ <div class="drawer-body">
+ <div class="controls">
+ <div class="control">
+ <label><span data-i18n="ctrl_src">Dataset</span></label>
+ <select id="benchSelect">
+ <option value="avg" data-i18n="opt_avg">10-Task Average (-61% tokens)</option>
+ <option value="map94" data-i18n="opt_map94">Java / PHP Repo via ruta map (-94%)</option>
+ <option value="crud" data-i18n="opt_crud">Safe CRUD Macro (-91% tokens)</option>
+ <option value="01_user_auth_db" data-i18n="opt_api">User Lookup API (-57%)</option>
+ <option value="02_stripe_webhook" data-i18n="opt_hook">Stripe Webhook (-58%)</option>
+ <option value="05_ssrf_proxy" data-i18n="opt_ssrf">SSRF-Safe Proxy (-78%)</option>
+ <option value="live" data-i18n="opt_live">Live Compiler Code</option>
+ </select>
+ </div>
+ <div class="control">
+ <label><span data-i18n="ctrl_tasks">Tasks / month</span> <strong id="tasksVal">1,000</strong></label>
+ <input id="tasksSlider" type="range" min="100" max="10000" step="100" value="1000" />
+ </div>
+ <div class="control">
+ <label><span data-i18n="ctrl_price">Flagship LLM ($/1M)</span> <strong id="flagshipVal">$5 / $15</strong></label>
+ <input id="priceSlider" type="range" min="2" max="15" step="1" value="5" />
+ </div>
+ <div class="control" style="display:flex; align-items:center;">
+ <label class="toggle-row" style="margin:0; color:var(--text);">
+ <input id="downscaleToggle" type="checkbox" checked />
+ <span data-i18n="ctrl_ds"><strong>Model Downscaling</strong> (fast LLM + compiler)</span>
+ </label>
+ </div>
+ </div>
 
-          <div class="kpi-grid">
-            <div class="kpi">
-              <div class="label" data-i18n="k1">Tokens</div>
-              <div class="value" id="kpiCompression">-61%</div>
-              <div class="sub" id="kpiTokensSub">136 vs 343</div>
-            </div>
-            <div class="kpi">
-              <div class="label" data-i18n="k2">TS / Py / Go</div>
-              <div class="value" id="kpiTradCost">$0</div>
-              <div class="sub" data-i18n="k2_s">/ month</div>
-            </div>
-            <div class="kpi">
-              <div class="label">Ruta</div>
-              <div class="value" id="kpiElCost" style="color: var(--purple);">$0</div>
-              <div class="sub" data-i18n="k3_s">/ month</div>
-            </div>
-            <div class="kpi highlight">
-              <div class="label" data-i18n="k4">Savings</div>
-              <div class="value" id="kpiFactor">×10+</div>
-              <div class="sub" id="kpiSavedSub">Saves $0 / mo</div>
-            </div>
-          </div>
-        </div>
-      </details>
+ <div class="kpi-grid">
+ <div class="kpi">
+ <div class="label" data-i18n="k1">Tokens</div>
+ <div class="value" id="kpiCompression">-61%</div>
+ <div class="sub" id="kpiTokensSub">136 vs 343</div>
+ </div>
+ <div class="kpi">
+ <div class="label" data-i18n="k2">TS / Py / Go</div>
+ <div class="value" id="kpiTradCost">$0</div>
+ <div class="sub" data-i18n="k2_s">/ month</div>
+ </div>
+ <div class="kpi">
+ <div class="label">Ruta</div>
+ <div class="value" id="kpiElCost" style="color: var(--purple);">$0</div>
+ <div class="sub" data-i18n="k3_s">/ month</div>
+ </div>
+ <div class="kpi highlight">
+ <div class="label" data-i18n="k4">Savings</div>
+ <div class="value" id="kpiFactor">×10+</div>
+ <div class="sub" id="kpiSavedSub">Saves $0 / mo</div>
+ </div>
+ </div>
+ </div>
+ </details>
 
-      <!-- Drawer 3: Tetris Arena Case Study -->
-      <details id="researchDrawer" class="drawer">
-        <summary>
-          <div>
-            <div class="drawer-title" data-i18n="dr5_t">🎮 Case Study: Tetris Arena (Java vs PHP 8 vs Ruta)</div>
-            <div class="drawer-sub" data-i18n="dr5_s">3 AI agents built the same Tetris engine + API: 2 files &amp; -68% tokens vs Java (16) and PHP (20)</div>
-          </div>
-          <span class="drawer-chevron" data-i18n="dr_open">Open ▾</span>
-        </summary>
-        <div class="drawer-body">
-          <div class="arena-top">
-            <div>
-              <strong data-i18n="ar_head">Tetris for 5 Cents: Real Multi-Agent Benchmark</strong>
-              <div style="font-size:0.8rem; color:var(--muted);" data-i18n="ar_sub">10×20 board, 7 tetrominoes, wall kicks, line clearing + SQLi-safe leaderboard API</div>
-            </div>
-            <div class="arena-scales" role="tablist">
-              <button class="arena-scale-btn" data-ar-scale="1" data-i18n="ar_s1">1 task</button>
-              <button class="arena-scale-btn active" data-ar-scale="100" data-i18n="ar_s100">100 / mo</button>
-              <button class="arena-scale-btn" data-ar-scale="1000" data-i18n="ar_s1000">1,000 / mo</button>
-            </div>
-          </div>
+ <!-- Drawer 3: Tetris Arena Case Study -->
+ <details id="researchDrawer" class="drawer">
+ <summary>
+ <div>
+ <div class="drawer-title" data-i18n="dr5_t">◇ Case Study: Tetris Arena (Java vs PHP 8 vs Ruta)</div>
+ <div class="drawer-sub" data-i18n="dr5_s">3 AI agents built the same Tetris engine + API: 2 files &amp; -68% tokens vs Java (16) and PHP (20)</div>
+ </div>
+ <span class="drawer-chevron" data-i18n="dr_open">Open ▾</span>
+ </summary>
+ <div class="drawer-body">
+ <div class="arena-top">
+ <div>
+ <strong data-i18n="ar_head">Tetris for 5 Cents: Real Multi-Agent Benchmark</strong>
+ <div style="font-size:0.8rem; color:var(--muted);" data-i18n="ar_sub">10×20 board, 7 tetrominoes, wall kicks, line clearing + SQLi-safe leaderboard API</div>
+ </div>
+ <div class="arena-scales" role="tablist">
+ <button class="arena-scale-btn" data-ar-scale="1" data-i18n="ar_s1">1 task</button>
+ <button class="arena-scale-btn active" data-ar-scale="100" data-i18n="ar_s100">100 / mo</button>
+ <button class="arena-scale-btn" data-ar-scale="1000" data-i18n="ar_s1000">1,000 / mo</button>
+ </div>
+ </div>
 
-          <div class="bar-card">
-            <div class="bar-top">
-              <div><strong>Java 11+</strong> <span style="color:var(--muted); font-size:0.78rem;" data-i18n="ar_java_m">16 files · 2,612 lines · 25,892 tokens</span></div>
-              <strong id="arCostJava" style="font-family:var(--mono); color:var(--red);">$735.33</strong>
-            </div>
-            <div class="bar-track"><div class="bar-fill" style="width:100%; background:var(--red);"></div></div>
-          </div>
-          <div class="bar-card">
-            <div class="bar-top">
-              <div><strong>PHP 8</strong> <span style="color:var(--muted); font-size:0.78rem;" data-i18n="ar_php_m">20 files · 2,308 lines · 24,353 tokens</span></div>
-              <strong id="arCostPhp" style="font-family:var(--mono); color:#b45309;">$691.63</strong>
-            </div>
-            <div class="bar-track"><div class="bar-fill" style="width:94%; background:#f59e0b;"></div></div>
-          </div>
-          <div class="bar-card win">
-            <div class="bar-top">
-              <div><strong style="color:var(--purple);">Ruta</strong> <span style="color:var(--muted); font-size:0.78rem;" data-i18n="ar_ruta_m">2 files · 626 lines · 8,246 tokens · ✔ 9/9 tests</span></div>
-              <div style="font-family:var(--mono); font-weight:800;">
-                <span id="arCostRuta" style="color:var(--green);">$5.23</span>
-                <span id="arCostRutaFlag" style="color:var(--muted); font-weight:500; font-size:0.78rem; margin-left:6px;">($52.26 flagship)</span>
-              </div>
-            </div>
-            <div class="bar-track"><div class="bar-fill" style="width:18%; background:linear-gradient(90deg, var(--purple-mid), var(--green));"></div></div>
-          </div>
+ <div class="bar-card">
+ <div class="bar-top">
+ <div><strong>Java 11+</strong> <span style="color:var(--muted); font-size:0.78rem;" data-i18n="ar_java_m">16 files · 2,612 lines · 25,892 tokens</span></div>
+ <strong id="arCostJava" style="font-family:var(--mono); color:var(--red);">$735.33</strong>
+ </div>
+ <div class="bar-track"><div class="bar-fill" style="width:100%; background:var(--red);"></div></div>
+ </div>
+ <div class="bar-card">
+ <div class="bar-top">
+ <div><strong>PHP 8</strong> <span style="color:var(--muted); font-size:0.78rem;" data-i18n="ar_php_m">20 files · 2,308 lines · 24,353 tokens</span></div>
+ <strong id="arCostPhp" style="font-family:var(--mono); color:#b45309;">$691.63</strong>
+ </div>
+ <div class="bar-track"><div class="bar-fill" style="width:94%; background:#f59e0b;"></div></div>
+ </div>
+ <div class="bar-card win">
+ <div class="bar-top">
+ <div><strong style="color:var(--purple);">Ruta</strong> <span style="color:var(--muted); font-size:0.78rem;" data-i18n="ar_ruta_m">2 files · 626 lines · 8,246 tokens · ✔ 9/9 tests</span></div>
+ <div style="font-family:var(--mono); font-weight:800;">
+ <span id="arCostRuta" style="color:var(--green);">$5.23</span>
+ <span id="arCostRutaFlag" style="color:var(--muted); font-weight:500; font-size:0.78rem; margin-left:6px;">($52.26 flagship)</span>
+ </div>
+ </div>
+ <div class="bar-track"><div class="bar-fill" style="width:18%; background:linear-gradient(90deg, var(--purple-mid), var(--green));"></div></div>
+ </div>
 
-          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-top:12px;">
-            <span style="font-size:0.78rem; color:var(--muted);" data-i18n="ar_note">Ruta passed <code>ruta check --json</code> (0 errors), 9/9 tests &amp; compiled to 897-line TypeScript.</span>
-            <a class="doc-link" href="https://github.com/Vadim-ai/ruta-dev/tree/main/sandbox/tetris-arena" target="_blank" rel="noopener" data-i18n="tet_link">📂 Inspect Java, PHP &amp; Ruta files on GitHub →</a>
-          </div>
-        </div>
-      </details>
+ <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-top:12px;">
+ <span style="font-size:0.78rem; color:var(--muted);" data-i18n="ar_note">Ruta passed <code>ruta check --json</code> (0 errors), 9/9 tests &amp; compiled to 897-line TypeScript.</span>
+ <a class="doc-link" href="https://github.com/Vadim-ai/ruta-dev/tree/main/sandbox/tetris-arena" target="_blank" rel="noopener" data-i18n="tet_link">◇ Inspect Java, PHP &amp; Ruta files on GitHub →</a>
+ </div>
+ </div>
+ </details>
 
-      <!-- Drawer 4: 10-Task Benchmarks -->
-      <details id="techDrawer" class="drawer">
-        <summary>
-          <div>
-            <div class="drawer-title" data-i18n="dr3_t">📊 10-Task AgentCost Benchmarks (Ruta vs TS vs Python)</div>
-            <div class="drawer-sub" data-i18n="dr3_s">Reproducible benchmark table from benchmark-results.json (-61% avg tokens vs TS)</div>
-          </div>
-          <span class="drawer-chevron" data-i18n="dr_open">Open ▾</span>
-        </summary>
-        <div class="drawer-body">
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th data-i18n="th_task">Benchmark Task</th>
-                  <th data-i18n="th_lines">Lines (Ruta / TS / Py)</th>
-                  <th data-i18n="th_tokens">Tokens (Ruta / TS / Py)</th>
-                  <th data-i18n="th_red">vs TS</th>
-                </tr>
-              </thead>
-              <tbody id="benchBody"></tbody>
-            </table>
-          </div>
-          <a class="doc-link" href="https://github.com/Vadim-ai/ruta-dev/blob/main/benchmark/REPORT.md" target="_blank" rel="noopener" data-i18n="doc_bench">📊 Full 10-Task Benchmark Report →</a>
-        </div>
-      </details>
+ <!-- Drawer 4: 10-Task Benchmarks -->
+ <details id="techDrawer" class="drawer">
+ <summary>
+ <div>
+ <div class="drawer-title" data-i18n="dr3_t">▤ 10-Task AgentCost Benchmarks (Ruta vs TS vs Python)</div>
+ <div class="drawer-sub" data-i18n="dr3_s">Reproducible benchmark table from benchmark-results.json (-61% avg tokens vs TS)</div>
+ </div>
+ <span class="drawer-chevron" data-i18n="dr_open">Open ▾</span>
+ </summary>
+ <div class="drawer-body">
+ <div class="table-wrap">
+ <table>
+ <thead>
+ <tr>
+ <th data-i18n="th_task">Benchmark Task</th>
+ <th data-i18n="th_lines">Lines (Ruta / TS / Py)</th>
+ <th data-i18n="th_tokens">Tokens (Ruta / TS / Py)</th>
+ <th data-i18n="th_red">vs TS</th>
+ </tr>
+ </thead>
+ <tbody id="benchBody"></tbody>
+ </table>
+ </div>
+ <a class="doc-link" href="https://github.com/Vadim-ai/ruta-dev/blob/main/benchmark/REPORT.md" target="_blank" rel="noopener" data-i18n="doc_bench">▤ Full 10-Task Benchmark Report →</a>
+ </div>
+ </details>
 
-      <!-- Drawer 5: FAQ -->
-      <details id="faqDrawer" class="drawer">
-        <summary>
-          <div>
-            <div class="drawer-title" data-i18n="dr4_t">❓ FAQ: Safety, Learning Curve, Syntax &amp; Libraries</div>
-            <div class="drawer-sub" data-i18n="dr4_s">Plain-language answers on how Ruta works with your project</div>
-          </div>
-          <span class="drawer-chevron" data-i18n="dr_open">Open ▾</span>
-        </summary>
-        <div class="drawer-body">
-          <div class="faq-list">
-            <div class="faq-item">
-              <h4 data-i18n="fq0_q">Do I have to learn .ruta to start?</h4>
-              <p data-i18n="fq0_a">No. Start with <code>npx ruta-dev map .</code> and MCP on your existing Python, TS, JS, PHP, Java, or Go repo. When you want compile-time OWASP security, your AI writes <code>.ruta</code> and exports standard TS or Go.</p>
-            </div>
-            <div class="faq-item">
-              <h4 data-i18n="fq5_q">Does Ruta modify or upload my code?</h4>
-              <p data-i18n="fq5_a">Never. <code>ruta map</code> is strictly read-only — your original files stay untouched. Both the browser compressor and local CLI run 100% on your device.</p>
-            </div>
-            <div class="faq-item">
-              <h4 data-i18n="fq1_q">Why does Ruta have no OOP classes?</h4>
-              <p data-i18n="fq1_a">Class hierarchies confuse AI agents and waste tokens. Ruta follows Go/Rust: data (<code>type</code>) and functions (<code>fn</code>) stay separate.</p>
-            </div>
-            <div class="faq-item">
-              <h4 data-i18n="fq4_q">What libraries &amp; adapters are built in?</h4>
-              <p data-i18n="fq4_a">Zero-dep stdlib: <code>parse.*</code>, <code>sanitize.*</code>, <code>crypto.*</code>, <code>jwt.*</code>, <code>cache</code>, <code>queue</code> + adapters for PostgreSQL/Supabase, Next.js/Hono, and Express.</p>
-            </div>
-            <div class="faq-item">
-              <h4 data-i18n="fq2_q">What makes Ruta’s syntax &amp; variables special?</h4>
-              <p data-i18n="fq2_a">Python-like 2-space indentation (no <code>{}</code> or <code>;</code>), variables without <code>let</code>/<code>const</code> noise (<code>id = parse.uuid(raw)?</code>), a security header (<code>uses</code>, <code>limit</code>, <code>require</code>), and <code>Untrusted&lt;T&gt;</code> taint checks.</p>
-            </div>
-            <div class="faq-item">
-              <h4 data-i18n="fq3_q">What do I do with the compressed / .ruta code next?</h4>
-              <p data-i18n="fq3_a">In <strong>Same Language</strong> mode, copy &amp; paste it straight into ChatGPT, Claude, or Cursor. In <strong>.ruta</strong> mode, connect Ruta MCP so your AI writes new features in <code>.ruta</code> (-60–80% tokens) and auto-exports clean TypeScript or Go.</p>
-            </div>
-            <div class="faq-item">
-              <h4 data-i18n="fq6_q">How does Privacy Shield protect my secrets &amp; restore replies?</h4>
-              <p data-i18n="fq6_a">Everything runs 100% in your browser RAM (with strict CSP blocking external requests) or offline via <code>npx ruta-dev shield</code>. Secrets become <code>{{SECRET_1}}</code>; paste the AI reply into <strong>Restore</strong> to swap real values back locally.</p>
-            </div>
-            <div class="faq-item">
-              <h4 data-i18n="fq7_q">Why 3 tools (Shield, Cleaner, .ruta) in one ecosystem?</h4>
-              <p data-i18n="fq7_a">They form one local pipeline for AI coding: <strong>1)</strong> Strip secrets with Privacy Shield, <strong>2)</strong> Compress existing code with <code>ruta map</code>, <strong>3)</strong> Write new secure backend features in <code>.ruta</code> + MCP.</p>
-            </div>
-            <div class="faq-item">
-              <h4 data-i18n="fq8_q">Who created the Ruta programming language?</h4>
-              <p data-i18n="fq8_a">Ruta (language, Privacy Shield, Code Cleaner &amp; MCP) was created by <strong>Vadim Suslov</strong> (<a href="https://www.linkedin.com/in/vadimsuslov" target="_blank" rel="noopener" style="color:var(--purple); text-decoration:underline;">LinkedIn</a> · <a href="https://github.com/Vadim-ai" target="_blank" rel="noopener" style="color:var(--purple); text-decoration:underline;">GitHub</a>) as an independent open-source project under the MIT license. Contact: <a href="mailto:vadim.phobia@gmail.com" style="color:var(--purple); text-decoration:underline;">vadim.phobia@gmail.com</a>.</p>
-            </div>
-          </div>
-        </div>
-      </details>
-    </section>
+ <!-- Drawer 5: FAQ -->
+ <details id="faqDrawer" class="drawer">
+ <summary>
+ <div>
+ <div class="drawer-title" data-i18n="dr4_t">◎ FAQ: Safety, Learning Curve, Syntax &amp; Libraries</div>
+ <div class="drawer-sub" data-i18n="dr4_s">Plain-language answers on how Ruta works with your project</div>
+ </div>
+ <span class="drawer-chevron" data-i18n="dr_open">Open ▾</span>
+ </summary>
+ <div class="drawer-body">
+ <div class="faq-list">
+ <div class="faq-item">
+ <h4 data-i18n="fq0_q">Do I have to learn .ruta to start?</h4>
+ <p data-i18n="fq0_a">No. Start with <code>npx ruta-dev map .</code> and MCP on your existing Python, TS, JS, PHP, Java, or Go repo. When you want compile-time OWASP security, your AI writes <code>.ruta</code> and exports standard TS or Go.</p>
+ </div>
+ <div class="faq-item">
+ <h4 data-i18n="fq5_q">Does Ruta modify or upload my code?</h4>
+ <p data-i18n="fq5_a">Never. <code>ruta map</code> is strictly read-only — your original files stay untouched. Both the browser compressor and local CLI run 100% on your device.</p>
+ </div>
+ <div class="faq-item">
+ <h4 data-i18n="fq1_q">Why does Ruta have no OOP classes?</h4>
+ <p data-i18n="fq1_a">Class hierarchies confuse AI agents and waste tokens. Ruta follows Go/Rust: data (<code>type</code>) and functions (<code>fn</code>) stay separate.</p>
+ </div>
+ <div class="faq-item">
+ <h4 data-i18n="fq4_q">What libraries &amp; adapters are built in?</h4>
+ <p data-i18n="fq4_a">Zero-dep stdlib: <code>parse.*</code>, <code>sanitize.*</code>, <code>crypto.*</code>, <code>jwt.*</code>, <code>cache</code>, <code>queue</code> + adapters for PostgreSQL/Supabase, Next.js/Hono, and Express.</p>
+ </div>
+ <div class="faq-item">
+ <h4 data-i18n="fq2_q">What makes Ruta’s syntax &amp; variables special?</h4>
+ <p data-i18n="fq2_a">Python-like 2-space indentation (no <code>{}</code> or <code>;</code>), variables without <code>let</code>/<code>const</code> noise (<code>id = parse.uuid(raw)?</code>), a security header (<code>uses</code>, <code>limit</code>, <code>require</code>), and <code>Untrusted&lt;T&gt;</code> taint checks.</p>
+ </div>
+ <div class="faq-item">
+ <h4 data-i18n="fq3_q">What do I do with the compressed / .ruta code next?</h4>
+ <p data-i18n="fq3_a">In <strong>Same Language</strong> mode, copy &amp; paste it straight into ChatGPT, Claude, or Cursor. In <strong>.ruta</strong> mode, connect Ruta MCP so your AI writes new features in <code>.ruta</code> (-60–80% tokens) and auto-exports clean TypeScript or Go.</p>
+ </div>
+ <div class="faq-item">
+ <h4 data-i18n="fq6_q">How does Privacy Shield protect my secrets &amp; restore replies?</h4>
+ <p data-i18n="fq6_a">Everything runs 100% in your browser RAM (with strict CSP blocking external requests) or offline via <code>npx ruta-dev shield</code>. Secrets become <code>{{SECRET_1}}</code>; paste the AI reply into <strong>Restore</strong> to swap real values back locally.</p>
+ </div>
+ <div class="faq-item">
+ <h4 data-i18n="fq7_q">Why 3 tools (Shield, Cleaner, .ruta) in one ecosystem?</h4>
+ <p data-i18n="fq7_a">They form one local pipeline for AI coding: <strong>1)</strong> Strip secrets with Privacy Shield, <strong>2)</strong> Compress existing code with <code>ruta map</code>, <strong>3)</strong> Write new secure backend features in <code>.ruta</code> + MCP.</p>
+ </div>
+ <div class="faq-item">
+ <h4 data-i18n="fq8_q">Who created the Ruta programming language?</h4>
+ <p data-i18n="fq8_a">Ruta (language, Privacy Shield, Code Cleaner &amp; MCP) was created by <strong>Vadim Suslov</strong> (<a href="https://www.linkedin.com/in/vadimsuslov" target="_blank" rel="noopener" style="color:var(--purple); text-decoration:underline;">LinkedIn</a> · <a href="https://github.com/Vadim-ai" target="_blank" rel="noopener" style="color:var(--purple); text-decoration:underline;">GitHub</a>) as an independent open-source project under the MIT license. Contact: <a href="mailto:vadim.phobia@gmail.com" style="color:var(--purple); text-decoration:underline;">vadim.phobia@gmail.com</a>.</p>
+ </div>
+ </div>
+ </div>
+ </details>
+ </section>
 
-    <!-- 6. MISSION · GREEN AI (ECOLOGY & ECONOMY) -->
-    <section id="mission" class="section">
-      <div class="mission-box">
-        <div class="mission-eyebrow" data-i18n="mis_eye">MISSION · GREEN AI</div>
-        <h2 class="mission-title" data-i18n="mis_title">Less noise. Less compute. Less CO₂.</h2>
-        <p class="mission-text" data-i18n="mis_text">We created the Ruta programming language and its local toolkit for both Ecology and Economy. Every redundant token AI agents read or generate burns real GPU power and data-center electricity. By cutting coding tokens by 60–80% and running privacy masking 100% locally in your browser, Ruta makes AI development lighter for both teams and the planet.</p>
-        <div class="mission-metrics">
-          <div class="mission-metric">
-            <div class="mission-val gold">-60–80%</div>
-            <div class="mission-lbl" data-i18n="mis_m1">Tokens &amp; GPU inference load</div>
-          </div>
-          <div class="mission-metric">
-            <div class="mission-val green">0 bytes</div>
-            <div class="mission-lbl" data-i18n="mis_m2">Sent to external servers for masking</div>
-          </div>
-          <div class="mission-metric">
-            <div class="mission-val">~1 TWh / yr</div>
-            <div class="mission-lbl" data-i18n="mis_m3">Potential energy saved across 100k AI teams (a mid-sized city)</div>
-          </div>
-        </div>
-      </div>
+ <!-- 6. MISSION · GREEN AI (ECOLOGY & ECONOMY) -->
+ <section id="mission" class="section">
+ <div class="mission-box">
+ <div class="mission-eyebrow" data-i18n="mis_eye">MISSION · GREEN AI</div>
+ <h2 class="mission-title" data-i18n="mis_title">Less noise. Less compute. Less CO₂.</h2>
+ <p class="mission-text" data-i18n="mis_text">We created the Ruta programming language and its local toolkit for both Ecology and Economy. Every redundant token AI agents read or generate burns real GPU power and data-center electricity. By cutting coding tokens by 60–80% and running privacy masking 100% locally in your browser, Ruta makes AI development lighter for both teams and the planet.</p>
+ <div class="mission-metrics">
+ <div class="mission-metric">
+ <div class="mission-val gold">-60–80%</div>
+ <div class="mission-lbl" data-i18n="mis_m1">Tokens &amp; GPU inference load</div>
+ </div>
+ <div class="mission-metric">
+ <div class="mission-val green">0 bytes</div>
+ <div class="mission-lbl" data-i18n="mis_m2">Sent to external servers for masking</div>
+ </div>
+ <div class="mission-metric">
+ <div class="mission-val">~1 TWh / yr</div>
+ <div class="mission-lbl" data-i18n="mis_m3">Potential energy saved across 100k AI teams (a mid-sized city)</div>
+ </div>
+ </div>
+ </div>
 
-      <!-- Clean Author Block -->
-      <div id="contact" class="author-section">
-        <div class="author-info">
-          <h3 data-i18n="au_title">Built by Vadim Suslov</h3>
-          <p data-i18n="au_sub">100% free &amp; open-source (MIT). Open to partnerships, collaborations &amp; acquisition inquiries.</p>
-        </div>
-        <div class="author-links">
-          <a class="btn btn-primary btn-sm" href="https://www.linkedin.com/in/vadimsuslov" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="btn btn-ghost btn-sm" href="https://github.com/Vadim-ai/ruta-dev" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn btn-ghost btn-sm" href="mailto:vadim.phobia@gmail.com?subject=Ruta%20Inquiry">vadim.phobia@gmail.com</a>
-          <button class="copy-btn" id="copyEmailBtn" data-i18n="ct_copy">Copy Email</button>
-          <a class="btn btn-ghost btn-sm" href="https://donate.webmoney.com/w/MTRCWd1Ngfg2faiJ5RjQxu" target="_blank" rel="noopener" data-i18n="don_btn">Support (MIT)</a>
-        </div>
-      </div>
-    </section>
+ <!-- Clean Author Block -->
+ <div id="contact" class="author-section">
+ <div class="author-info">
+ <h3 data-i18n="au_title">Built by Vadim Suslov</h3>
+ <p data-i18n="au_sub">100% free &amp; open-source (MIT). Open to partnerships, collaborations &amp; acquisition inquiries.</p>
+ </div>
+ <div class="author-links">
+ <a class="btn btn-primary btn-sm" href="https://www.linkedin.com/in/vadimsuslov" target="_blank" rel="noopener">LinkedIn</a>
+ <a class="btn btn-ghost btn-sm" href="https://github.com/Vadim-ai/ruta-dev" target="_blank" rel="noopener">GitHub</a>
+ <a class="btn btn-ghost btn-sm" href="mailto:vadim.phobia@gmail.com?subject=Ruta%20Inquiry">vadim.phobia@gmail.com</a>
+ <button class="copy-btn" id="copyEmailBtn" data-i18n="ct_copy">Copy Email</button>
+ <a class="btn btn-ghost btn-sm" href="https://donate.webmoney.com/w/MTRCWd1Ngfg2faiJ5RjQxu" target="_blank" rel="noopener" data-i18n="don_btn">Support (MIT)</a>
+ </div>
+ </div>
+ </section>
 
-    <footer>
-      <div>
-        <strong>Ruta v1.0</strong> · MIT ·
-        <a href="https://github.com/Vadim-ai/ruta-dev" target="_blank" rel="noopener">GitHub</a> ·
-        <a href="https://www.linkedin.com/in/vadimsuslov" target="_blank" rel="noopener">LinkedIn</a> ·
-        <a href="mailto:vadim.phobia@gmail.com">vadim.phobia@gmail.com</a>
-      </div>
-      <div style="color:var(--muted);" data-i18n="foot_note">100% Local · Ecology &amp; Economy for AI</div>
-    </footer>
-  </div>
+ <footer>
+ <div>
+ <strong>Ruta v1.0</strong> · MIT ·
+ <a href="https://github.com/Vadim-ai/ruta-dev" target="_blank" rel="noopener">GitHub</a> ·
+ <a href="https://www.linkedin.com/in/vadimsuslov" target="_blank" rel="noopener">LinkedIn</a> ·
+ <a href="mailto:vadim.phobia@gmail.com">vadim.phobia@gmail.com</a>
+ </div>
+ <div style="color:var(--muted);" data-i18n="foot_note">100% Local · Ecology &amp; Economy for AI</div>
+ </footer>
+ </div>
 
-  <!-- SELF-SERVE INTERACTIVE MCP SETUP GUIDE MODAL -->
-  <div id="mcpGuideModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
-    <div class="modal-card">
-      <div class="modal-head">
-        <div>
-          <div class="kicker" data-i18n="gm_kicker">SELF-SERVE SETUP · 60 SECONDS</div>
-          <h3 id="guideModalTitle" data-i18n="gm_title">Connect Ruta MCP to your AI editor</h3>
-          <p data-i18n="gm_sub">3 copy-paste steps. Runs 100% locally on Node.js 20+ — zero accounts, zero calls.</p>
-        </div>
-        <button class="modal-close" id="closeGuideBtn" aria-label="Close">✕</button>
-      </div>
+ <!-- SELF-SERVE INTERACTIVE MCP SETUP GUIDE MODAL -->
+ <div id="mcpGuideModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+ <div class="modal-card">
+ <div class="modal-head">
+ <div>
+ <div class="kicker" data-i18n="gm_kicker">SELF-SERVE SETUP · 60 SECONDS</div>
+ <h3 id="guideModalTitle" data-i18n="gm_title">Connect Ruta MCP to your AI editor</h3>
+ <p data-i18n="gm_sub">3 copy-paste steps. Runs 100% locally on Node.js 20+ — zero accounts, zero calls.</p>
+ </div>
+ <button class="modal-close" id="closeGuideBtn" aria-label="Close">✕</button>
+ </div>
 
-      <div class="ide-tabs" role="tablist">
-        <button class="ide-tab active" data-ide="cursor">Cursor</button>
-        <button class="ide-tab" data-ide="claude-code">Claude Code</button>
-        <button class="ide-tab" data-ide="claude-desktop">Claude Desktop</button>
-      </div>
+ <div class="ide-tabs" role="tablist">
+ <button class="ide-tab active" data-ide="cursor">Cursor</button>
+ <button class="ide-tab" data-ide="claude-code">Claude Code</button>
+ <button class="ide-tab" data-ide="claude-desktop">Claude Desktop</button>
+ </div>
 
-      <div class="guide-step">
-        <div class="guide-step-head">
-          <span class="guide-step-title" data-i18n="gm_s1_t">1. Compress your current repo (read-only)</span>
-          <button class="copy-btn" id="gmCopy1" data-i18n="gm_copy">Copy</button>
-        </div>
-        <div class="guide-step-path" data-i18n="gm_s1_p">Run in your project root — source files are never modified:</div>
-        <pre id="gmCode1">npx ruta-dev map .</pre>
-      </div>
+ <div class="guide-step">
+ <div class="guide-step-head">
+ <span class="guide-step-title" data-i18n="gm_s1_t">1. Compress your current repo (read-only)</span>
+ <button class="copy-btn" id="gmCopy1" data-i18n="gm_copy">Copy</button>
+ </div>
+ <div class="guide-step-path" data-i18n="gm_s1_p">Run in your project root — source files are never modified:</div>
+ <pre id="gmCode1">npx ruta-dev map .</pre>
+ </div>
 
-      <div class="guide-step">
-        <div class="guide-step-head">
-          <span class="guide-step-title" data-i18n="gm_s2_t">2. Add Ruta MCP to your editor</span>
-          <button class="copy-btn" id="gmCopy2" data-i18n="gm_copy">Copy</button>
-        </div>
-        <div class="guide-step-path" id="gmIdePath"></div>
-        <pre id="gmCode2"></pre>
-      </div>
+ <div class="guide-step">
+ <div class="guide-step-head">
+ <span class="guide-step-title" data-i18n="gm_s2_t">2. Add Ruta MCP to your editor</span>
+ <button class="copy-btn" id="gmCopy2" data-i18n="gm_copy">Copy</button>
+ </div>
+ <div class="guide-step-path" id="gmIdePath"></div>
+ <pre id="gmCode2"></pre>
+ </div>
 
-      <div class="guide-step">
-        <div class="guide-step-head">
-          <span class="guide-step-title" data-i18n="gm_s3_t">3. Paste this rule into your AI chat / .cursorrules</span>
-          <button class="copy-btn" id="gmCopy3" data-i18n="gm_copy">Copy</button>
-        </div>
-        <div class="guide-step-path" data-i18n="gm_s3_p">Tells your AI to read the compressed map first and run OWASP checks:</div>
-        <pre id="gmCode3"></pre>
-      </div>
+ <div class="guide-step">
+ <div class="guide-step-head">
+ <span class="guide-step-title" data-i18n="gm_s3_t">3. Paste this rule into your AI chat / .cursorrules</span>
+ <button class="copy-btn" id="gmCopy3" data-i18n="gm_copy">Copy</button>
+ </div>
+ <div class="guide-step-path" data-i18n="gm_s3_p">Tells your AI to read the compressed map first and run OWASP checks:</div>
+ <pre id="gmCode3"></pre>
+ </div>
 
-      <div class="modal-foot">
-        <span data-i18n="gm_foot">Need Node.js 20+? Download at <a href="https://nodejs.org/" target="_blank" rel="noopener" style="color:var(--purple); text-decoration:underline; font-weight:600;">nodejs.org</a></span>
-        <button class="btn btn-primary btn-sm" id="downloadGuideBtn" data-i18n="gm_dl">↓ Download RUTA_MCP_GUIDE.md</button>
-      </div>
-    </div>
-  </div>
+ <div class="modal-foot">
+ <span data-i18n="gm_foot">Need Node.js 20+? Download at <a href="https://nodejs.org/" target="_blank" rel="noopener" style="color:var(--purple); text-decoration:underline; font-weight:600;">nodejs.org</a></span>
+ <button class="btn btn-primary btn-sm" id="downloadGuideBtn" data-i18n="gm_dl">↓ Download RUTA_MCP_GUIDE.md</button>
+ </div>
+ </div>
+ </div>
 
-  <script type="module">
+ <script type="module">
     import { compile } from './compiler/index.mjs?v=093';
     import { mapSource } from './compiler/mapper-core.mjs?v=093';
     import { mask, unmask } from './shield/index.mjs?v=093';
@@ -2766,45 +2812,45 @@ npx ruta-dev init my-app</pre>
     const I18N = {
       en: {
         nav_try: 'Tools', nav_cjm: 'How It Works', nav_mission: 'Mission', nav_rm: 'Roadmap', nav_deep: 'Deep Dive',
-        tab_code: '2. ⚡ Compress Code', tab_shield: '1. 🛡️ Mask File or Prompt', tab_mcp: '3. 🔌 Use MCP Live',
+        tab_code: '2. ▸ Compress Code', tab_shield: '1. ◈ Mask File or Prompt', tab_mcp: '3. ⌘ Use MCP Live',
         sh_drop_title: 'Drop any file, .zip, Excel (.xlsx), Word, code, or paste a prompt',
         sh_drop_sub: 'Masks API keys, passwords, emails, phones, names, addresses & docs 100% locally in your browser (0 bytes uploaded)',
         sh_paste_btn: 'Paste Prompt / Code',
-        sh_dl_arch: '⬇️ Download Safe File',
+        sh_dl_arch: '↘ Download Safe File',
         sh_next_step: 'Step 2: Compress & Save Tokens →',
-        sh_drop_btn: '📎 File', sh_pre_prompt: 'Prompt / Text', sh_pre_env: '.env & Keys', sh_pre_pii: 'Code & PII',
-        sh_plus_clean: '+ Compress', sh_copy: 'Copy Safe Text', sh_clear: '🧹 Clear RAM',
-        sh_in_lbl: 'Raw Code / .env / Logs (stays in RAM)',
-        sh_out_lbl: 'Safe Output for ChatGPT / Claude / Cursor',
-        sh_restore_sum: '🔓 Restore AI Reply (Unmask placeholders locally from RAM vault) ▾',
-        sh_rev_sum: '🔍 Review Masked Items (reasons & 1-click exceptions) ▾',
+        sh_drop_btn: '◇ File', sh_pre_prompt: 'Prompt / Text', sh_pre_env: '.env & Keys', sh_pre_pii: 'Code & PII',
+        sh_plus_clean: '+ Compress', sh_copy: 'Copy Safe Text', sh_clear: '✕ Clear RAM',
+        sh_in_lbl: 'Input (Local RAM)',
+        sh_out_lbl: 'Safe Output',
+        sh_restore_sum: '◇ Restore AI Reply (Unmask locally from RAM) ▾',
+        sh_rev_sum: '◎ Options, Reasons & Exceptions ▾',
         sh_rin_lbl: 'Paste ChatGPT / Claude reply here',
         sh_rout_lbl: 'Restored Original Code (100% local)', sh_rcopy: 'Copy Restored',
-        sh_verify_tip: '🔒 <strong>Zero-trust check:</strong> open DevTools → Network (or turn off Wi-Fi) — <strong>0 outbound requests</strong> · CLI: <code>npx ruta-dev shield .env</code>',
-        eco_core: '⚙️ RUTA CORE · 100% Local · 0 Dependencies · Strict CSP',
+        sh_verify_tip: '◈ <strong>Zero-trust check:</strong> open DevTools → Network (or turn off Wi-Fi) — <strong>0 outbound requests</strong> · CLI: <code>npx ruta-dev shield .env</code>',
+        eco_core: '◎ RUTA CORE · 100% Local · 0 Dependencies · Strict CSP',
         eco_sub: 'One local toolkit for safe & cheap AI coding:',
-        eco_1_t: '1. 🛡️ Privacy Shield',
+        eco_1_t: '1. ◈ Privacy Shield',
         eco_1_p: 'Mask API keys, DB URLs, emails, IPs & client names locally before ChatGPT/Claude — restore AI replies in 1 click.',
-        eco_2_t: '2. ⚡ Code Cleaner & Map',
+        eco_2_t: '2. ▸ Code Cleaner & Map',
         eco_2_p: 'Clean or compress existing Python, TS, PHP, Java, and Go codebases (up to -94% context tokens via <code>ruta map</code>).',
-        eco_3_t: '3. 🧠 .ruta Language & MCP',
+        eco_3_t: '3. ◉ .ruta Language & MCP',
         eco_3_p: 'Let your AI write new backend logic in <code>.ruta</code> (3× shorter, compile-time OWASP security) and export clean TS or Go.',
-        hero_tag: '📓 AI Programming Language · Free MIT · Start in 1 Click ✨',
-        doodle_try: '💡 Try right here! 😊',
+        hero_tag: '◈ AI Programming Language · Free MIT · Start in 1 Click ',
+        doodle_try: '· Try right here! 01',
         hero_title: 'Work with AI 3–10× cheaper and smarter.<br><span class="accent">Code in a language built for AI agents.</span>',
         hero_sub: 'Like an antivirus and zip-compressor for your ChatGPT, Claude & Cursor chats — just drop a file. Built on the Ruta AI programming language.',
         drop_title: 'Drop any code file here to compress it',
         drop_sub: 'Python, TypeScript, JS, PHP, Java, Go, or .ruta · Runs 100% locally in your browser (0 bytes uploaded)',
         drop_btn: 'Choose File', paste_btn: 'Paste Code', ex_lbl: 'Or try an instant example:', back_drop: '← New File',
         mp_copy: 'Copy Clean Code', mp_out_lbl: 'Cleaned & Compressed Code (100% logic kept)',
-        mp_mode_ruta: '⚡ Convert to .ruta', mp_mode_same: '🧹 Same Language',
-        mp_tip_ruta: '🚀 <strong>Next step:</strong> Connect Ruta MCP so your AI writes new features directly in <code>.ruta</code> (-60–80% tokens) and auto-compiles to clean TypeScript or Go →',
-        mp_tip_same: '💡 <strong>Next step:</strong> Click <strong>Copy Clean Code</strong> and paste into ChatGPT, Claude, or Cursor — same language, 100% logic, fewer tokens →',
-        mp_cli_tip: '💡 <strong>Next step:</strong> click <strong>Copy Clean Code</strong> and paste into ChatGPT, Claude, or Cursor — 100% logic, fewer tokens. For a whole repo, connect MCP →',
+        mp_mode_ruta: '▸ Convert to .ruta', mp_mode_same: '✕ Same Language',
+        mp_tip_ruta: '▸ <strong>Next step:</strong> Connect Ruta MCP so your AI writes new features directly in <code>.ruta</code> (-60–80% tokens) and auto-compiles to clean TypeScript or Go →',
+        mp_tip_same: '· <strong>Next step:</strong> Click <strong>Copy Clean Code</strong> and paste into ChatGPT, Claude, or Cursor — same language, 100% logic, fewer tokens →',
+        mp_cli_tip: '· <strong>Next step:</strong> click <strong>Copy Clean Code</strong> and paste into ChatGPT, Claude, or Cursor — 100% logic, fewer tokens. For a whole repo, connect MCP →',
         cta_connect: 'Connect MCP in 60s →',
-        tr_1: '🔒 <strong>100% local</strong> — 0 bytes sent to servers',
-        tr_2: '🛡️ <strong>Read-only</strong> — source files stay untouched',
-        tr_3: '⚡ <strong>Free MIT</strong> — export clean TS or Go',
+        tr_1: '◈ <strong>100% local</strong> — 0 bytes sent to servers',
+        tr_2: '◈ <strong>Read-only</strong> — source files stay untouched',
+        tr_3: '▸ <strong>Free MIT</strong> — export clean TS or Go',
 
         cjm_kicker: 'HOW IT WORKS · 5-STEP PIPELINE',
         cjm_title: 'Your code moves through a simple 5-step conveyor',
@@ -2815,13 +2861,13 @@ npx ruta-dev init my-app</pre>
         st_3_l: 'Map → MCP', st_4_l: 'AI Savings', st_5_l: 'Clean Export',
 
         sc1_t: '01. Pick your role — start on your existing project',
-        p_vibe: '⚡ Vibe-Coder', p_dev: '🛠️ Developer', p_team: '🚀 Product Team',
+        p_vibe: '▸ Vibe-Coder', p_dev: '◇ Developer', p_team: '▸ Product Team',
         p_pain_lbl: 'Problem', p_gain_lbl: 'Result with Ruta', p_start_lbl: '1-Line Start',
 
         sc2_t: '02. Zero risk: source files stay untouched & private',
-        sc2_b1_k: '🔒 Read-Only', sc2_b1_v: 'Your Python, TS, PHP, Java & Go files are never modified. All logic stays intact.',
-        sc2_b2_k: '💻 100% Local', sc2_b2_v: 'Runs on your machine (Node.js 20+) or in your browser. 0 bytes sent to external servers.',
-        sc2_b3_k: '🛡️ OWASP Guard', sc2_b3_v: 'Compile-time checks block dangerous AI bugs before any code ships.',
+        sc2_b1_k: '◈ Read-Only', sc2_b1_v: 'Your Python, TS, PHP, Java & Go files are never modified. All logic stays intact.',
+        sc2_b2_k: '◎ 100% Local', sc2_b2_v: 'Runs on your machine (Node.js 20+) or in your browser. 0 bytes sent to external servers.',
+        sc2_b3_k: '◈ OWASP Guard', sc2_b3_v: 'Compile-time checks block dangerous AI bugs before any code ships.',
 
         sc3_t: '03. Project shrinks up to -94% → plugs into Cursor & Claude MCP',
         sc3_raw: 'Raw Repo (16–20 files)', sc3_raw_s: 'Boilerplate & noise',
@@ -2853,11 +2899,11 @@ npx ruta-dev init my-app</pre>
         dd_kicker: 'WANT TO GO DEEPER?', tools_title: 'Live .ruta Compiler, Calculator, Tetris Case & FAQ',
         tools_sub: 'Kept collapsed so the page stays light — open any block in 1 click.',
         dr_open: 'Open ▾',
-        dr1_t: '⚡ Live .ruta Browser Compiler (TypeScript & Go + OWASP Guard)',
+        dr1_t: '▸ Live .ruta Browser Compiler (TypeScript & Go + OWASP Guard)',
         dr1_s: 'Test SQL injection blocking, capability isolation, and instant TS / Go output',
-        dr2_t: '💰 AI Savings Calculator (v1.0)',
+        dr2_t: '◈ AI Savings Calculator (v1.0)',
         dr2_s: 'Estimate your monthly LLM savings across tasks, token prices, and fast-model downscaling',
-        dr5_t: '🎮 Case Study: Tetris Arena (Java vs PHP 8 vs Ruta)',
+        dr5_t: '◇ Case Study: Tetris Arena (Java vs PHP 8 vs Ruta)',
         dr5_s: '3 AI agents built the same Tetris engine + API: 2 files & -68% tokens vs Java (16) and PHP (20)',
         ar_head: 'Tetris for 5 Cents: Real Multi-Agent Benchmark',
         ar_sub: '10×20 board, 7 tetrominoes, wall kicks, line clearing + SQLi-safe leaderboard API',
@@ -2866,12 +2912,12 @@ npx ruta-dev init my-app</pre>
         ar_php_m: '20 files · 2,308 lines · 24,353 tokens',
         ar_ruta_m: '2 files · 626 lines · 8,246 tokens · ✔ 9/9 tests',
         ar_note: 'Ruta passed <code>ruta check --json</code> (0 errors), 9/9 tests & compiled to 897-line TypeScript.',
-        tet_link: '📂 Inspect Java, PHP & Ruta files on GitHub →',
-        dr3_t: '📊 10-Task AgentCost Benchmarks (Ruta vs TS vs Python)',
+        tet_link: '◇ Inspect Java, PHP & Ruta files on GitHub →',
+        dr3_t: '▤ 10-Task AgentCost Benchmarks (Ruta vs TS vs Python)',
         dr3_s: 'Reproducible benchmark table from benchmark-results.json (-61% avg tokens vs TS)',
         th_task: 'Benchmark Task', th_lines: 'Lines (Ruta / TS / Py)', th_tokens: 'Tokens (Ruta / TS / Py)', th_red: 'vs TS',
-        doc_bench: '📊 Full 10-Task Benchmark Report →',
-        dr4_t: '❓ FAQ: Safety, Learning Curve, Syntax & Libraries',
+        doc_bench: '▤ Full 10-Task Benchmark Report →',
+        dr4_t: '◎ FAQ: Safety, Learning Curve, Syntax & Libraries',
         dr4_s: 'Plain-language answers on how Ruta works with your project',
         fq0_q: 'Do I have to learn .ruta to start?',
         fq0_a: 'No. Start with <code>npx ruta-dev map .</code> and MCP on your existing Python, TS, JS, PHP, Java, or Go repo. When you want compile-time OWASP security, your AI writes <code>.ruta</code> and exports standard TS or Go.',
@@ -2920,45 +2966,45 @@ npx ruta-dev init my-app</pre>
       },
       ru: {
         nav_try: 'Инструменты', nav_cjm: 'Как работает', nav_mission: 'Миссия', nav_rm: 'Roadmap', nav_deep: 'Глубже',
-        tab_code: '2. ⚡ Сожми код', tab_shield: '1. 🛡️ Обезличить файл или промт', tab_mcp: '3. 🔌 Подключи MCP (экономия в работе)',
+        tab_code: '2. ▸ Сожми код', tab_shield: '1. ◈ Обезличить файл или промт', tab_mcp: '3. ⌘ Подключи MCP (экономия в работе)',
         sh_drop_title: 'Перетащи .zip, Excel (.xlsx), Word, CSV, код или вставь промт',
         sh_drop_sub: 'Скрывает API-ключи, пароли, email, телефоны, ФИО, адреса и документы на 100% в браузере (0 байт в сеть)',
         sh_paste_btn: 'Вставить промт / код',
-        sh_dl_arch: '⬇️ Скачать безопасный файл',
+        sh_dl_arch: '↘ Скачать безопасный файл',
         sh_next_step: 'Шаг 2: Сжать и сэкономить токены →',
-        sh_drop_btn: '📎 Файл', sh_pre_prompt: 'Промт / Текст', sh_pre_env: '.env и ключи', sh_pre_pii: 'Код и ПДн',
-        sh_plus_clean: '+ Сжать код', sh_copy: 'Скопировать безопасно', sh_clear: '🧹 Очистить RAM',
-        sh_in_lbl: 'Исходный код / .env / логи (только в RAM)',
-        sh_out_lbl: 'Безопасный текст для ChatGPT / Claude / Cursor',
-        sh_restore_sum: '🔓 Восстановить ответ ИИ (вернуть оригиналы локально из RAM) ▾',
-        sh_rev_sum: '🔍 Проверить скрытое (причины и исключения в 1 клик) ▾',
+        sh_drop_btn: '◇ Файл', sh_pre_prompt: 'Промт / Текст', sh_pre_env: '.env и ключи', sh_pre_pii: 'Код и ПДн',
+        sh_plus_clean: '+ Сжать код', sh_copy: 'Скопировать безопасно', sh_clear: '✕ Очистить RAM',
+        sh_in_lbl: 'Исходный текст (локально в RAM)',
+        sh_out_lbl: 'Безопасный вывод',
+        sh_restore_sum: '◇ Восстановить ответ ИИ (вернуть оригиналы из RAM) ▾',
+        sh_rev_sum: '◎ Настройки, причины и исключения ▾',
         sh_rin_lbl: 'Вставьте ответ ChatGPT / Claude сюда',
         sh_rout_lbl: 'Восстановленный код (100% локально)', sh_rcopy: 'Скопировать',
-        sh_verify_tip: '🔒 <strong>Проверка ИБ:</strong> откройте DevTools → Network (или выключите Wi-Fi) — <strong>0 исходящих запросов</strong> · CLI: <code>npx ruta-dev shield .env</code>',
-        eco_core: '⚙️ RUTA CORE · 100% локально · 0 зависимостей · Жёсткий CSP',
+        sh_verify_tip: '◈ <strong>Проверка ИБ:</strong> откройте DevTools → Network (или выключите Wi-Fi) — <strong>0 исходящих запросов</strong> · CLI: <code>npx ruta-dev shield .env</code>',
+        eco_core: '◎ RUTA CORE · 100% локально · 0 зависимостей · Жёсткий CSP',
         eco_sub: 'Один локальный конвейер для безопасной и дешёвой работы с ИИ:',
-        eco_1_t: '1. 🛡️ Privacy Shield',
+        eco_1_t: '1. ◈ Privacy Shield',
         eco_1_p: 'Локально скрывает API-ключи, БД, email, IP и имена клиентов перед ChatGPT/Claude — и возвращает их обратно в 1 клик.',
-        eco_2_t: '2. ⚡ Очистка и сжатие (ruta map)',
+        eco_2_t: '2. ▸ Очистка и сжатие (ruta map)',
         eco_2_p: 'Очищает и сжимает текущий проект на Python, TS, PHP, Java и Go (до -94% входных токенов через <code>ruta map</code>).',
-        eco_3_t: '3. 🧠 Язык .ruta и MCP',
+        eco_3_t: '3. ◉ Язык .ruta и MCP',
         eco_3_p: 'ИИ пишет новые фичи на <code>.ruta</code> (в 3× короче, с защитой OWASP на компиляции) и экспортирует в чистый TS или Go.',
-        hero_tag: '📓 Язык программирования для ИИ · Бесплатно MIT · Старт в 1 клик ✨',
-        doodle_try: '💡 Попробуй прямо здесь! 😊',
+        hero_tag: '◈ Язык программирования для ИИ · Бесплатно MIT · Старт в 1 клик ',
+        doodle_try: '· Попробуй прямо здесь! 01',
         hero_title: 'Работай с ИИ в 3–10 раз дешевле и эффективнее.<br><span class="accent">Пиши на языке, который удобен ИИ-агентам.</span>',
         hero_sub: 'Как антивирус и архиватор для ваших чатов с ChatGPT, Claude и Cursor — просто перетащите файл. На базе языка программирования для ИИ Ruta.',
         drop_title: 'Перетащи любой файл с кодом, чтобы сжать его',
         drop_sub: 'Python, TypeScript, JS, PHP, Java, Go или .ruta · Работает на 100% в браузере (0 байт на серверы)',
         drop_btn: 'Выбрать файл', paste_btn: 'Вставить код', ex_lbl: 'Или попробуй готовый пример:', back_drop: '← Другой файл',
         mp_copy: 'Скопировать код', mp_out_lbl: 'Очищенный и сжатый код (100% логики)',
-        mp_mode_ruta: '⚡ В язык .ruta', mp_mode_same: '🧹 Тот же язык',
-        mp_tip_ruta: '🚀 <strong>Что дальше?</strong> Подключи Ruta MCP — и твой ИИ будет писать новые фичи сразу на <code>.ruta</code> (-60–80% токенов) с авто-сборкой в чистый TypeScript или Go →',
-        mp_tip_same: '💡 <strong>Что дальше?</strong> Нажми <strong>Скопировать код</strong> и вставь в ChatGPT, Claude или Cursor — тот же язык, 100% логики, меньше токенов →',
-        mp_cli_tip: '💡 <strong>Что дальше?</strong> Нажми <strong>Скопировать код</strong> и вставь в ChatGPT, Claude или Cursor — вся логика на месте, токенов меньше. Для всего проекта подключи MCP →',
+        mp_mode_ruta: '▸ В язык .ruta', mp_mode_same: '✕ Тот же язык',
+        mp_tip_ruta: '▸ <strong>Что дальше?</strong> Подключи Ruta MCP — и твой ИИ будет писать новые фичи сразу на <code>.ruta</code> (-60–80% токенов) с авто-сборкой в чистый TypeScript или Go →',
+        mp_tip_same: '· <strong>Что дальше?</strong> Нажми <strong>Скопировать код</strong> и вставь в ChatGPT, Claude или Cursor — тот же язык, 100% логики, меньше токенов →',
+        mp_cli_tip: '· <strong>Что дальше?</strong> Нажми <strong>Скопировать код</strong> и вставь в ChatGPT, Claude или Cursor — вся логика на месте, токенов меньше. Для всего проекта подключи MCP →',
         cta_connect: 'Подключить MCP за 60с →',
-        tr_1: '🔒 <strong>100% локально</strong> — 0 байт на серверы',
-        tr_2: '🛡️ <strong>Только чтение</strong> — исходники не трогаются',
-        tr_3: '⚡ <strong>Бесплатно MIT</strong> — чистый экспорт в TS и Go',
+        tr_1: '◈ <strong>100% локально</strong> — 0 байт на серверы',
+        tr_2: '◈ <strong>Только чтение</strong> — исходники не трогаются',
+        tr_3: '▸ <strong>Бесплатно MIT</strong> — чистый экспорт в TS и Go',
 
         cjm_kicker: 'КАК ЭТО РАБОТАЕТ · КОНВЕЙЕР ИЗ 5 ШАГОВ',
         cjm_title: 'Ваш проект проходит простой конвейер из 5 шагов',
@@ -2969,13 +3015,13 @@ npx ruta-dev init my-app</pre>
         st_3_l: 'Map → MCP', st_4_l: 'Экономия', st_5_l: 'Экспорт',
 
         sc1_t: '01. Выберите роль — старт на текущем проекте',
-        p_vibe: '⚡ Вайбкодер', p_dev: '🛠️ Разработчик', p_team: '🚀 Продукт-команда',
+        p_vibe: '▸ Вайбкодер', p_dev: '◇ Разработчик', p_team: '▸ Продукт-команда',
         p_pain_lbl: 'Проблема', p_gain_lbl: 'Результат с Ruta', p_start_lbl: 'Старт в 1 строку',
 
         sc2_t: '02. Ноль риска: исходники в сохранности и только у вас',
-        sc2_b1_k: '🔒 Только чтение', sc2_b1_v: 'Ваши файлы Python, TS, PHP, Java и Go не изменяются. Вся бизнес-логика нетронута.',
-        sc2_b2_k: '💻 100% локально', sc2_b2_v: 'Работает на вашем ПК (Node.js 20+) или в браузере. 0 байт на сторонние серверы.',
-        sc2_b3_k: '🛡️ Защита OWASP', sc2_b3_v: 'Проверки на этапе компиляции блокируют уязвимости ИИ до запуска.',
+        sc2_b1_k: '◈ Только чтение', sc2_b1_v: 'Ваши файлы Python, TS, PHP, Java и Go не изменяются. Вся бизнес-логика нетронута.',
+        sc2_b2_k: '◎ 100% локально', sc2_b2_v: 'Работает на вашем ПК (Node.js 20+) или в браузере. 0 байт на сторонние серверы.',
+        sc2_b3_k: '◈ Защита OWASP', sc2_b3_v: 'Проверки на этапе компиляции блокируют уязвимости ИИ до запуска.',
 
         sc3_t: '03. Проект сжимается до -94% → подключается к Cursor и Claude через MCP',
         sc3_raw: 'Исходный проект (16–20 файлов)', sc3_raw_s: 'Шум и повторяющийся код',
@@ -3007,11 +3053,11 @@ npx ruta-dev init my-app</pre>
         dd_kicker: 'ХОТИТЕ КОПНУТЬ ГЛУБЖЕ?', tools_title: 'Компилятор .ruta, калькулятор, кейс Тетрис и FAQ',
         tools_sub: 'Всё аккуратно свёрнуто, чтобы экран оставался лёгким — раскрывайте в 1 клик.',
         dr_open: 'Открыть ▾',
-        dr1_t: '⚡ Живой компилятор .ruta в браузере (TypeScript и Go + защита OWASP)',
+        dr1_t: '▸ Живой компилятор .ruta в браузере (TypeScript и Go + защита OWASP)',
         dr1_s: 'Проверьте блокировку SQL-инъекций, прав доступа и мгновенную компиляцию в TS / Go',
-        dr2_t: '💰 Калькулятор экономии на ИИ (v1.0)',
+        dr2_t: '◈ Калькулятор экономии на ИИ (v1.0)',
         dr2_s: 'Посчитайте месячную экономию по числу задач, цене токенов и даунскейлингу моделей',
-        dr5_t: '🎮 Кейс: Тетрис-арена (Java vs PHP 8 vs Ruta)',
+        dr5_t: '◇ Кейс: Тетрис-арена (Java vs PHP 8 vs Ruta)',
         dr5_s: '3 ИИ-агента написали один Тетрис + API: 2 файла и -68% токенов против Java (16) и PHP (20)',
         ar_head: 'Тетрис за 5 центов: реальный мультиагентный бенчмарк',
         ar_sub: 'Поле 10×20, 7 фигур, wall kicks, сгорание линий + защищённый от SQLi API рекордов',
@@ -3020,12 +3066,12 @@ npx ruta-dev init my-app</pre>
         ar_php_m: '20 файлов · 2 308 строк · 24 353 токена',
         ar_ruta_m: '2 файла · 626 строк · 8 246 токенов · ✔ 9/9 тестов',
         ar_note: 'Ruta прошла <code>ruta check --json</code> (0 ошибок), 9/9 тестов и собралась в 897 строк TypeScript.',
-        tet_link: '📂 Посмотреть исходники Java, PHP и Ruta на GitHub →',
-        dr3_t: '📊 Бенчмарк 10 задач (Ruta vs TS vs Python)',
+        tet_link: '◇ Посмотреть исходники Java, PHP и Ruta на GitHub →',
+        dr3_t: '▤ Бенчмарк 10 задач (Ruta vs TS vs Python)',
         dr3_s: 'Воспроизводимая таблица из benchmark-results.json (-61% токенов в среднем к TS)',
         th_task: 'Задача бенчмарка', th_lines: 'Строк (Ruta / TS / Py)', th_tokens: 'Токенов (Ruta / TS / Py)', th_red: 'vs TS',
-        doc_bench: '📊 Полный отчёт по 10 задачам →',
-        dr4_t: '❓ FAQ: безопасность, порог входа, синтаксис и библиотеки',
+        doc_bench: '▤ Полный отчёт по 10 задачам →',
+        dr4_t: '◎ FAQ: безопасность, порог входа, синтаксис и библиотеки',
         dr4_s: 'Простые ответы о том, как Ruta работает с вашим проектом',
         fq0_q: 'Нужно ли учить .ruta, чтобы начать?',
         fq0_a: 'Нет. Начните с <code>npx ruta-dev map .</code> и MCP на вашем текущем проекте (Python, TS, JS, PHP, Java, Go). А когда понадобится защита OWASP на уровне компилятора, ИИ сам пишет <code>.ruta</code> и экспортирует TS или Go.',
@@ -3283,7 +3329,7 @@ func GetUser(ctx context.Context, rawID string, db UsersReader) (*User, error) {
           ? `${res.mapTokens} ток · ${res.mapLines} стр`
           : `${res.mapTokens} tok · ${res.mapLines} lines`;
         const mult = res.mapTokens > 0 ? Math.max(1, res.fullTokens / res.mapTokens).toFixed(1) : '1.0';
-        mapStatusPill.textContent = lang === 'ru' ? `⚡ -${res.savedPct}% токенов` : `⚡ -${res.savedPct}% tokens`;
+        mapStatusPill.textContent = lang === 'ru' ? `▸ -${res.savedPct}% токенов` : `▸ -${res.savedPct}% tokens`;
         mapCostPill.textContent = lang === 'ru' ? `~${mult}× дешевле` : `~${mult}× cheaper`;
         if (src.trim().length > 10) {
           trackDebounced('code_compress', 'code_compress', {
@@ -3334,12 +3380,12 @@ func GetUser(ctx context.Context, rawID string, db UsersReader) (*User, error) {
 
     function renderBenchTable() {
       document.getElementById('benchBody').innerHTML = BENCH.tasks.map((t) => `
-        <tr>
-          <td><strong>${esc(lang === 'ru' ? t.nameRu : t.nameEn)}</strong></td>
-          <td>${t.elLines} / ${t.tsLines} / ${t.pyLines ?? '-'}</td>
-          <td><strong>${t.elTokens}</strong> / ${t.tsTokens} / ${t.pyTokens ?? '-'}</td>
-          <td style="color: var(--purple); font-weight: 800;">-${t.tokenReductionPct}%</td>
-        </tr>`).join('');
+ <tr>
+ <td><strong>${esc(lang === 'ru' ? t.nameRu : t.nameEn)}</strong></td>
+ <td>${t.elLines} / ${t.tsLines} / ${t.pyLines ?? '-'}</td>
+ <td><strong>${t.elTokens}</strong> / ${t.tsTokens} / ${t.pyTokens ?? '-'}</td>
+ <td style="color: var(--purple); font-weight: 800;">-${t.tokenReductionPct}%</td>
+ </tr>`).join('');
     }
 
     function updateCalculator() {
@@ -3388,11 +3434,11 @@ func GetUser(ctx context.Context, rawID string, db UsersReader) (*User, error) {
     function renderOutput() {
       if (!lastResult) return;
       const renderDiags = () => `<div class="diag-list">${lastResult.diagnostics.map((d) => `
-        <div class="diag-item">
-          <div class="diag-code">✖ [${esc(d.code)}] line ${d.line}:${d.col}</div>
-          <div>${esc(d.message)}</div>
-          <div class="diag-fix">→ Fix: ${esc(d.fix)}</div>
-        </div>`).join('')}</div>`;
+ <div class="diag-item">
+ <div class="diag-code">✖ [${esc(d.code)}] line ${d.line}:${d.col}</div>
+ <div>${esc(d.message)}</div>
+ <div class="diag-fix">→ Fix: ${esc(d.fix)}</div>
+ </div>`).join('')}</div>`;
       if (currentTab === 'go') { outputContainer.innerHTML = lastResult.ok ? `<pre id="output">${esc(lastResult.go)}</pre>` : renderDiags(); return; }
       if (currentTab === 'json') { outputContainer.innerHTML = `<pre id="output">${esc(JSON.stringify(lastResult, null, 2))}</pre>`; return; }
       if (currentTab === 'audit') {
@@ -3672,16 +3718,16 @@ export async function refundCustomer(req) {
         const warnCls = (it.ruleId === 'high_entropy' || it.ruleId === 'base64_text') ? ' warn' : '';
         const preview = it.original.length > 34 ? it.original.slice(0, 18) + '…' + it.original.slice(-10) : it.original;
         const btnLabel = it.allowed
-          ? (lang === 'ru' ? '🛡️ Скрыть снова' : '🛡️ Mask again')
-          : (lang === 'ru' ? '👁 Оставить открытым' : '👁 Keep visible');
+          ? (lang === 'ru' ? '◈ Скрыть снова' : '◈ Mask again')
+          : (lang === 'ru' ? '○ Оставить открытым' : '○ Keep visible');
         return `<div class="shield-review-row${it.allowed ? ' is-allowed' : ''}">
-          <div class="shield-review-meta">
-            <strong>${esc(it.placeholder)}</strong>
-            <span class="shield-rule-tag${warnCls}">${esc(reason)}</span>
-            <span class="shield-orig-preview" title="${esc(it.original)}">${esc(preview)}</span>
-          </div>
-          <button type="button" class="copy-btn shield-toggle-item-btn" data-item-idx="${idx}" style="padding:3px 10px; font-size:0.72rem;">${btnLabel}</button>
-        </div>`;
+ <div class="shield-review-meta">
+ <strong>${esc(it.placeholder)}</strong>
+ <span class="shield-rule-tag${warnCls}">${esc(reason)}</span>
+ <span class="shield-orig-preview" title="${esc(it.original)}">${esc(preview)}</span>
+ </div>
+ <button type="button" class="copy-btn shield-toggle-item-btn" data-item-idx="${idx}" style="padding:3px 10px; font-size:0.72rem;">${btnLabel}</button>
+ </div>`;
       }).join('');
 
       shieldReviewList.querySelectorAll('.shield-toggle-item-btn').forEach((btn) => {
@@ -3724,11 +3770,11 @@ export async function refundCustomer(req) {
         renderShieldReview(res.items || []);
         if (downloadShieldArchiveBtn) {
           downloadShieldArchiveBtn.style.display = 'inline-flex';
-          downloadShieldArchiveBtn.textContent = lang === 'ru' ? `⬇️ Скачать ${res.filename}` : `⬇️ Download ${res.filename}`;
+          downloadShieldArchiveBtn.textContent = lang === 'ru' ? `↘ Скачать ${res.filename}` : `↘ Download ${res.filename}`;
         }
         const c = res.stats.totalMasked;
         const cats = Object.entries(res.stats.byCategory || {}).map(([k, v]) => `${k}: ${v}`).join(' · ');
-        shieldStatPill.textContent = lang === 'ru' ? `🛡️ Скрыто: ${c} (${res.stats.filesMasked}/${res.stats.filesProcessed} ф.)` : `🛡️ Masked: ${c} (${res.stats.filesMasked}/${res.stats.filesProcessed} files)`;
+        shieldStatPill.textContent = lang === 'ru' ? `◈ Скрыто: ${c} (${res.stats.filesMasked}/${res.stats.filesProcessed} ф.)` : `◈ Masked: ${c} (${res.stats.filesMasked}/${res.stats.filesProcessed} files)`;
         shieldDetailBadge.textContent = cats || (lang === 'ru' ? '0 утечек' : '0 leaks');
         if (c > 0) {
           const ext = (shieldArchiveSource.name.split('.').pop() || 'zip').toLowerCase();
@@ -3757,7 +3803,7 @@ export async function refundCustomer(req) {
 
       const c = res.stats.totalMasked;
       const cats = Object.entries(res.stats.byCategory || {}).map(([k, v]) => `${k}: ${v}`).join(' · ');
-      shieldStatPill.textContent = lang === 'ru' ? `🛡️ Скрыто: ${c}` : `🛡️ Masked: ${c}`;
+      shieldStatPill.textContent = lang === 'ru' ? `◈ Скрыто: ${c}` : `◈ Masked: ${c}`;
       shieldDetailBadge.textContent = cats || (lang === 'ru' ? '0 утечек' : '0 leaks');
 
       if (raw.trim().length > 5 && c > 0) {
@@ -3912,6 +3958,6 @@ export async function refundCustomer(req) {
     applyLang('en');
     if (window.location.hash === '#compress' || window.location.hash === '#code') switchProduct('code');
     else switchProduct('shield');
-  </script>
+ </script>
 </body>
 </html>
