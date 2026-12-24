@@ -1988,7 +1988,7 @@
  <div class="pane-head">
  <span data-i18n="sh_in_lbl">Input (Local RAM)</span>
  </div>
- <textarea id="shieldEditor" spellcheck="false" placeholder="Drop or paste .env, API keys, DB URLs, emails, IPs, or client names..."></textarea>
+ <textarea id="shieldEditor" spellcheck="false" data-i18n-placeholder="ph_shield" placeholder="Drop or paste .env, API keys, DB URLs, emails, IPs, or client names..."></textarea>
  </div>
  <div class="pane">
  <div class="pane-head">
@@ -2002,7 +2002,7 @@
  <details id="shieldReviewDetails" class="shield-restore-box">
  <summary style="cursor:pointer; font-weight:600; font-size:0.84rem; color:#F5F5F7;" id="shieldReviewSummary" data-i18n="sh_rev_sum">◎ Options, Reasons &amp; Exceptions ▾</summary>
  <div class="shield-options-row">
- <input id="shieldCustomTerms" class="shield-input" type="text" placeholder="Custom words: AcmeCorp, ProjectX" />
+ <input id="shieldCustomTerms" class="shield-input" type="text" data-i18n-placeholder="ph_terms" placeholder="Custom words: AcmeCorp, ProjectX" />
  <select id="shieldStyleSelect" aria-label="Placeholder style" style="padding:5px 10px; border-radius:10px; font-size:0.78rem; background:#0C0C0E; color:#F5F5F7; border:1px solid rgba(255,255,255,0.12);">
  <option value="brackets">{{SECRET_1}} (Chat)</option>
  <option value="code">__RUTA_SECRET_1__ (Code-safe)</option>
@@ -2022,7 +2022,7 @@
  <div class="pane-head">
  <span data-i18n="sh_rin_lbl">Paste ChatGPT / Claude reply here</span>
  </div>
- <textarea id="shieldRestoreIn" spellcheck="false" placeholder="Paste AI response containing {{SECRET_1}}, {{EMAIL_1}}..."></textarea>
+ <textarea id="shieldRestoreIn" spellcheck="false" data-i18n-placeholder="ph_restore" placeholder="Paste AI response containing {{SECRET_1}}, {{EMAIL_1}}..."></textarea>
  </div>
  <div class="pane">
  <div class="pane-head">
@@ -2098,7 +2098,7 @@
  </select>
  <span id="mapRawBadge" class="tok-badge raw">0 tok</span>
  </div>
- <textarea id="mapEditor" spellcheck="false" placeholder="Paste any Python, TypeScript, JS, PHP, Java, Go, or Ruta code here..."></textarea>
+ <textarea id="mapEditor" spellcheck="false" data-i18n-placeholder="ph_map" placeholder="Paste any Python, TypeScript, JS, PHP, Java, Go, or Ruta code here..."></textarea>
  </div>
  <div class="pane">
  <div class="pane-head">
@@ -2818,7 +2818,11 @@ npx ruta-dev init my-app</pre>
         sh_rev_sum: '◎ Options, Reasons & Exceptions ▾',
         sh_rin_lbl: 'Paste ChatGPT / Claude reply here',
         sh_rout_lbl: 'Restored Original Code (100% local)', sh_rcopy: 'Copy Restored',
-        sh_verify_tip: '◈ <strong>Zero-trust check:</strong> open DevTools → Network (or turn off Wi-Fi) — <strong>0 outbound requests</strong> · CLI: <code>npx ruta-dev shield .env</code>',
+        sh_verify_tip: '0 outbound requests · CLI: <code>npx ruta-dev shield .env</code>',
+        ph_shield: 'Drop or paste .env, API keys, DB URLs, emails, IPs, or client names...',
+        ph_terms: 'Custom words: AcmeCorp, ProjectX',
+        ph_restore: 'Paste AI response containing {{SECRET_1}}, {{EMAIL_1}}...',
+        ph_map: 'Paste any Python, TypeScript, JS, PHP, Java, Go, or Ruta code here...',
         eco_core: '◎ RUTA CORE · 100% Local · 0 Dependencies · Strict CSP',
         eco_sub: 'One local toolkit for safe & cheap AI coding:',
         eco_1_t: '1. ◈ Privacy Shield',
@@ -2972,7 +2976,11 @@ npx ruta-dev init my-app</pre>
         sh_rev_sum: '◎ Настройки, причины и исключения ▾',
         sh_rin_lbl: 'Вставьте ответ ChatGPT / Claude сюда',
         sh_rout_lbl: 'Восстановленный код (100% локально)', sh_rcopy: 'Скопировать',
-        sh_verify_tip: '◈ <strong>Проверка ИБ:</strong> откройте DevTools → Network (или выключите Wi-Fi) — <strong>0 исходящих запросов</strong> · CLI: <code>npx ruta-dev shield .env</code>',
+        sh_verify_tip: '0 исходящих запросов · CLI: <code>npx ruta-dev shield .env</code>',
+        ph_shield: 'Перетащите или вставьте .env, API-ключи, URL базы, email, IP или ФИО...',
+        ph_terms: 'Свои слова: AcmeCorp, ПроектХ',
+        ph_restore: 'Вставьте ответ ИИ с {{SECRET_1}}, {{EMAIL_1}}...',
+        ph_map: 'Вставьте любой код на Python, TypeScript, JS, PHP, Java, Go или Ruta...',
         eco_core: '◎ RUTA CORE · 100% локально · 0 зависимостей · Жёсткий CSP',
         eco_sub: 'Один локальный конвейер для безопасной и дешёвой работы с ИИ:',
         eco_1_t: '1. ◈ Privacy Shield',
@@ -3003,7 +3011,7 @@ npx ruta-dev init my-app</pre>
         cjm_sub: 'Нажмите на любой этап конвейера (или Автопоказ), чтобы увидеть, что происходит на каждом шаге.',
         cjm_play: '▶ Автопоказ', cjm_pause: '❚❚ Пауза',
         st_1_l: 'Для кого', st_1_t: 'Любой стек',
-        st_2_l: 'Безопасность', st_2_t: 'Read-only',
+        st_2_l: 'Безопасность', st_2_t: 'Только чтение',
         st_3_l: 'Map → MCP', st_4_l: 'Экономия', st_5_l: 'Экспорт',
 
         sc1_t: '01. Выберите роль — старт на текущем проекте',
@@ -3494,6 +3502,10 @@ func GetUser(ctx context.Context, rawID string, db UsersReader) (*User, error) {
         const key = el.dataset.i18n;
         if (d[key] !== undefined) el.innerHTML = d[key];
       });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.dataset.i18nPlaceholder;
+        if (d[key] !== undefined) el.setAttribute('placeholder', d[key]);
+      });
       document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b.dataset.lang === l));
       document.getElementById('cjmPlayBtn').textContent = autoPlayTimer ? d.cjm_pause : d.cjm_play;
       renderPersona();
@@ -3630,7 +3642,17 @@ func GetUser(ctx context.Context, rawID string, db UsersReader) (*User, error) {
 
     /* Privacy Shield (v0.9 — 100% Local RAM-Only) */
     const SHIELD_PRESETS = {
-      prompt: `Помоги составить вежливый ответ клиенту по заявке:
+      prompt_en: `Draft a polite reply to this customer support ticket:
+Full Name: John Smith
+Phone: +44 7700 900123
+Email: john.smith@acme-corp.com
+Address: 221B Baker Street, London
+Date of Birth: 1990-05-12
+SSN: 123-45-6789
+Card: 4532 0151 1283 0366
+
+Context: order delayed by 2 days, apologize and offer a 15% discount.`,
+      prompt_ru: `Помоги составить вежливый ответ клиенту по заявке:
 Клиент: Иванов Иван Иванович
 Телефон: +7 (999) 123-45-67 (резервный: 8 (999) 000-00-00)
 Email: ivan.ivanov@acme-corp.ru
@@ -3831,7 +3853,8 @@ export async function refundCustomer(req) {
       const key = b.dataset.shPreset;
       document.querySelectorAll(`.shield-preset-btn[data-sh-preset="${key}"]`).forEach((x) => x.classList.add('active'));
       if (key === 'pii' && !shieldCustomTerms.value) shieldCustomTerms.value = 'AcmeCorp';
-      shieldEditor.value = SHIELD_PRESETS[key] || '';
+      const presetKey = key === 'prompt' ? (lang === 'ru' ? 'prompt_ru' : 'prompt_en') : key;
+      shieldEditor.value = SHIELD_PRESETS[presetKey] || '';
       openShieldWorkbench();
       runShieldDemo();
     }));

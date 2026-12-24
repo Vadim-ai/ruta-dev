@@ -177,11 +177,11 @@ export const BUILTIN_RULES = [
     regex: /(?:диагноз|жалобы|анамнез|лечение|назначение|мкб-?10|пациент|diagnosis|icd-?10|symptoms|prescription)\s*[:=]\s*([^\n;]{3,140})/gi,
     group: 1,
   },
-  // 10f. Full Names (ФИО — 3-word Cyrillic with patronymic OR labeled ФИО/Name)
+  // 10f. Full Names (ФИО — 3-word Cyrillic with patronymic OR labeled ФИО/Full Name)
   {
     id: 'person',
     category: 'PERSON',
-    regex: /(?:фио|клиент|получатель|full[_\s-]?name)\s*[:=]\s*([А-ЯЁA-Z][а-яёa-z-]+(?:\s+[А-ЯЁA-Z][а-яёa-z.-]+){1,2})|(?<![А-ЯЁа-яёA-Za-z0-9_])[А-ЯЁ][а-яё-]{1,24}\s+[А-ЯЁ][а-яё-]{1,24}\s+[А-ЯЁ][а-яё-]{2,24}(?:ович|евич|ич|овна|евна|ична)(?![А-ЯЁа-яёA-Za-z0-9_])/g,
+    regex: /(?:ФИО|фио|Клиент|клиент|Получатель|получатель|Full[_\s-]?Name|full[_\s-]?name|Client|Customer)\s*[:=]\s*([А-ЯЁA-Z][а-яёa-z-]+(?:\s+[А-ЯЁA-Z][а-яёa-z.-]+){1,2})|(?<![А-ЯЁа-яёA-Za-z0-9_])[А-ЯЁ][а-яё-]{1,24}\s+[А-ЯЁ][а-яё-]{1,24}\s+[А-ЯЁ][а-яё-]{2,24}(?:ович|евич|ич|овна|евна|ична)(?![А-ЯЁа-яёA-Za-z0-9_])/g,
     group: 1,
   },
   // 10g. Postal / Street Addresses (RU & EN)
