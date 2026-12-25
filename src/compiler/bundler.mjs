@@ -8,10 +8,27 @@ import { parse } from './parser.mjs';
 import { checkProgram } from './checker.mjs';
 import { generateTypeScript } from './codegen.mjs';
 import { generateGo } from './codegen-go.mjs';
+import { generatePython } from './codegen-py.mjs';
+import { generateRust } from './codegen-rs.mjs';
+import { generateJava } from './codegen-java.mjs';
+import { generatePhp } from './codegen-php.mjs';
 import { estimateTokens } from './metrics.mjs';
 
+const TARGET_ALIASES = {
+  ts: 'ts',
+  typescript: 'ts',
+  go: 'go',
+  golang: 'go',
+  py: 'py',
+  python: 'py',
+  rs: 'rust',
+  rust: 'rust',
+  java: 'java',
+  php: 'php',
+};
+
 export function compileFile(entryFile, options = {}) {
-  const target = options.target || 'ts';
+  const target = TARGET_ALIASES[String(options.target || 'ts').toLowerCase()] || 'ts';
   const visited = new Set();
   const inProgress = new Set();
   const mergedDecls = [];
@@ -94,8 +111,18 @@ export function compileFile(entryFile, options = {}) {
 
     const typescript = generateTypeScript(mergedAst);
     const go = generateGo(mergedAst);
+    const python = generatePython(mergedAst);
+    const rust = generateRust(mergedAst);
+    const java = generateJava(mergedAst);
+    const php = generatePhp(mergedAst);
+    const outputs = { ts: typescript, go, py: python, rust, java, php };
+
     const tsTokens = estimateTokens(typescript);
     const goTokens = estimateTokens(go);
+    const pythonTokens = estimateTokens(python);
+    const rustTokens = estimateTokens(rust);
+    const javaTokens = estimateTokens(java);
+    const phpTokens = estimateTokens(php);
 
     return {
       ok: true,
@@ -105,11 +132,19 @@ export function compileFile(entryFile, options = {}) {
       securityReport: check.securityReport,
       typescript,
       go,
-      output: target === 'go' ? go : typescript,
+      python,
+      rust,
+      java,
+      php,
+      output: outputs[target] || typescript,
       metrics: {
         elangueTokens: totalSourceTokens,
         typescriptTokens: tsTokens,
         goTokens,
+        pythonTokens,
+        rustTokens,
+        javaTokens,
+        phpTokens,
         tokenReductionPct: tsTokens > 0 ? Math.max(0, Math.round((1 - totalSourceTokens / tsTokens) * 100)) : 0,
       },
     };

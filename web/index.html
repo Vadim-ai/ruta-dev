@@ -2325,14 +2325,15 @@
  <!-- Station 5 -->
  <div class="stage-scene" data-scene="5">
  <div class="stage-top">
- <h3 class="stage-title" data-i18n="sc5_t">05. Export standard TypeScript or Go — zero lock-in (MIT)</h3>
+ <h3 class="stage-title" data-i18n="sc5_t">05. Export standard TS, Go, Python, Rust, Java, or PHP — zero lock-in (MIT)</h3>
  </div>
  <div class="export-bar">
- <button class="target-pill active" data-export="ts">✔ TypeScript (Live)</button>
- <button class="target-pill" data-export="go">✔ Go (Live)</button>
- <span class="rm-chip">Roadmap: Python (FastAPI)</span>
- <span class="rm-chip">Roadmap: Rust</span>
- <span class="rm-chip">Roadmap: Java / Kotlin</span>
+ <button class="target-pill active" data-export="ts">✔ TypeScript</button>
+ <button class="target-pill" data-export="go">✔ Go</button>
+ <button class="target-pill" data-export="py">✔ Python</button>
+ <button class="target-pill" data-export="rust">✔ Rust</button>
+ <button class="target-pill" data-export="java">✔ Java</button>
+ <button class="target-pill" data-export="php">✔ PHP 8</button>
  <span class="rm-chip">Roadmap: WASI</span>
  </div>
  <pre id="exportPreview" class="export-preview"></pre>
@@ -2477,8 +2478,8 @@ npx ruta-dev init my-app</pre>
  <details id="compilerDrawer" class="drawer">
  <summary>
  <div>
- <div class="drawer-title" data-i18n="dr1_t">▸ Live .ruta Browser Compiler (TypeScript &amp; Go + OWASP Guard)</div>
- <div class="drawer-sub" data-i18n="dr1_s">Test SQL injection blocking, capability isolation, and instant TS / Go output</div>
+ <div class="drawer-title" data-i18n="dr1_t">▸ Live .ruta Browser Compiler (6 Languages + OWASP Guard)</div>
+ <div class="drawer-sub" data-i18n="dr1_s">Test SQL injection blocking and compile 1 .ruta file to TS, Go, Python, Rust, Java &amp; PHP</div>
  </div>
  <span class="drawer-chevron" data-i18n="dr_open">Open ▾</span>
  </summary>
@@ -2508,7 +2509,11 @@ npx ruta-dev init my-app</pre>
  <div class="tabs">
  <button class="tab active" data-tab="ts">TypeScript</button>
  <button class="tab" data-tab="go">Go</button>
- <button class="tab" data-tab="json">Agent JSON</button>
+ <button class="tab" data-tab="py">Python</button>
+ <button class="tab" data-tab="rust">Rust</button>
+ <button class="tab" data-tab="java">Java</button>
+ <button class="tab" data-tab="php">PHP 8</button>
+ <button class="tab" data-tab="json">JSON</button>
  <button class="tab" data-tab="audit">Audit</button>
  </div>
  <span id="tsTokenBadge" style="font-family: var(--mono);">0 TS</span>
@@ -2922,30 +2927,30 @@ npx ruta-dev init my-app</pre>
         sc4_t: '04. Leaner AI sessions — no duplicates or fix loops',
         sc4_without: 'Without Ruta (raw TS / Java / PHP · 100 features/mo)',
         sc4_with: 'With Ruta + MCP (100 features/mo)',
-        sc5_t: '05. Export standard TypeScript or Go — zero lock-in (MIT)',
+        sc5_t: '05. Export standard TS, Go, Python, Rust, Java, or PHP — zero lock-in (MIT)',
 
         qs_kicker: 'START IN 60 SECONDS', qs_title: '100% Free & Self-Serve (MIT)',
         qs_sub: 'macOS, Windows & Linux · Requires <a href="https://nodejs.org/" target="_blank" rel="noopener" style="color:var(--purple); text-decoration:underline; font-weight:600;">Node.js 20+</a> · Zero dependencies',
         st1_num: '01 · COMPRESS', s1_t: 'Shrink your existing repo', s1_d: 'Works on Python, TS, JS, PHP, Java, or Go without changing your files:', s1_btn: 'Copy Command',
         st2_num: '02 · CONNECT MCP', s2_t: '1-Line MCP for Cursor / Claude', s2_d: 'Paste once into your editor MCP config — or open the step-by-step guide:', s2_mcp: 'Copy MCP JSON',
-        st3_num: '03 · EXPORT', s3_t: 'Ship standard TypeScript or Go', s3_d: 'Auto-compile on save and plug into Postgres, Next.js, Hono, or Express:', s3_docs: 'Read Docs →',
+        st3_num: '03 · EXPORT', s3_t: 'Ship standard TS, Go, Python, Rust, Java or PHP', s3_d: 'Auto-compile on save with --target ts|go|py|rust|java|php:', s3_docs: 'Read Docs →',
 
         rm_kicker: 'PUBLIC ROADMAP & RELEASES', rm_title: 'Where Ruta is today and what ships next',
         rm_sub: 'Open-source development tracked publicly on GitHub under MIT license.',
         rm_prog_lbl: 'Progress to v1.0 GA',
-        rm_b1: 'SHIPPED · v0.3–v1.0', rm_c1_t: 'Core, Privacy Shield & MCP',
-        rm_c1_l: '<li>Universal <code>ruta map</code> for Py/TS/JS/PHP/Java/Go (up to -94%)</li><li>Compact MCP server for Cursor & Claude</li><li>TypeScript & Go compilers + OWASP checks (10/10)</li><li>Safe <code>crud</code> macro (-90%), GBNF grammar & LSP</li>',
+        rm_b1: 'SHIPPED · v0.3–v1.0', rm_c1_t: 'Core, Privacy Shield & 6 Targets',
+        rm_c1_l: '<li>Universal <code>ruta map</code> for Py/TS/JS/PHP/Java/Go (up to -94%)</li><li>Local Privacy Shield (.zip, Excel, Word, PII &amp; secrets)</li><li>6 target compilers: <strong>TS, Go, Python, Rust, Java &amp; PHP</strong> + OWASP (10/10)</li><li>Compact MCP server, safe <code>crud</code> (-90%), GBNF &amp; LSP</li>',
         rm_b2: 'NEXT · v1.0 GA', rm_c2_t: 'Production & Verification',
         rm_c2_l: '<li>Formal <code>require</code> / <code>ensure</code> contract verifier</li><li>Full IDE LSP diagnostics across editors</li><li>Automated OWASP / SOC2 audit report export</li><li>Multi-repo dependency graph mapping</li>',
-        rm_b3: 'LANGUAGES ROADMAP', rm_c3_t: 'New Export Targets',
-        rm_c3_l: '<li><strong>Python (FastAPI)</strong> clean typed backend output</li><li><strong>Rust</strong> memory-safe high-throughput services</li><li><strong>Java / Kotlin</strong> enterprise JVM target</li><li><strong>WebAssembly (WASI)</strong> edge runtime target</li>',
-        ver_9: 'Privacy Shield (.zip / Excel / Word / PII)', ver_8: 'Universal ruta map (-94%)', ver_7: 'Compact MCP & crud (-90%)', ver_6: 'import, contracts & LSP', ver_5: 'Go target & GBNF', ver_4: 'MCP, watch & adapters',
+        rm_b3: 'NEXT TARGETS', rm_c3_t: 'Polyglot Roadmap',
+        rm_c3_l: '<li><strong>Live now:</strong> TypeScript, Go, Python (FastAPI), Rust, Java 17+, PHP 8</li><li><strong>Kotlin &amp; C# (.NET)</strong> enterprise backend targets</li><li><strong>WebAssembly (WASI)</strong> edge runtime target</li><li><strong>Native IDE plugins</strong> for VS Code, Cursor &amp; JetBrains</li>',
+        ver_9: 'Privacy Shield + 6 Target Languages', ver_8: 'Universal ruta map (-94%)', ver_7: 'Compact MCP & crud (-90%)', ver_6: 'import, contracts & LSP', ver_5: 'Go target & GBNF', ver_4: 'MCP, watch & adapters',
 
         dd_kicker: 'WANT TO GO DEEPER?', tools_title: 'Live .ruta Compiler, Calculator, Tetris Case & FAQ',
         tools_sub: 'Kept collapsed so the page stays light — open any block in 1 click.',
         dr_open: 'Open ▾',
-        dr1_t: '▸ Live .ruta Browser Compiler (TypeScript & Go + OWASP Guard)',
-        dr1_s: 'Test SQL injection blocking, capability isolation, and instant TS / Go output',
+        dr1_t: '▸ Live .ruta Browser Compiler (6 Languages + OWASP Guard)',
+        dr1_s: 'Test SQL injection blocking and compile 1 .ruta file to TS, Go, Python, Rust, Java & PHP',
         dr2_t: '◈ AI Savings Calculator (v1.0)',
         dr2_s: 'Estimate your monthly LLM savings across tasks, token prices, and fast-model downscaling',
         dr5_t: '◇ Case Study: Tetris Arena (Java vs PHP 8 vs Ruta)',
@@ -3080,30 +3085,30 @@ npx ruta-dev init my-app</pre>
         sc4_t: '04. Чистые сессии с ИИ — без дублей и циклов правок',
         sc4_without: 'Без Ruta (сырой TS / Java / PHP · 100 фич/мес)',
         sc4_with: 'С Ruta + MCP (100 фич/мес)',
-        sc5_t: '05. Экспорт в стандартный TypeScript или Go — без привязки (MIT)',
+        sc5_t: '05. Экспорт в TS, Go, Python, Rust, Java или PHP — без привязки (MIT)',
 
         qs_kicker: 'СТАРТ ЗА 60 СЕКУНД', qs_title: '100% бесплатно и самостоятельно (MIT)',
         qs_sub: 'macOS, Windows и Linux · Нужен <a href="https://nodejs.org/" target="_blank" rel="noopener" style="color:var(--purple); text-decoration:underline; font-weight:600;">Node.js 20+</a> · Ноль зависимостей',
         st1_num: '01 · СЖАТЬ', s1_t: 'Сжать текущий проект', s1_d: 'Работает на Python, TS, JS, PHP, Java или Go, не меняя ваши файлы:', s1_btn: 'Скопировать',
         st2_num: '02 · ПОДКЛЮЧИТЬ MCP', s2_t: 'MCP в 1 строку для Cursor / Claude', s2_d: 'Вставьте в конфиг редактора — или откройте пошаговую инструкцию:', s2_mcp: 'Скопировать MCP',
-        st3_num: '03 · ЭКСПОРТ', s3_t: 'Чистый TypeScript или Go', s3_d: 'Автосборка при сохранении + адаптеры для Postgres, Next.js, Hono и Express:', s3_docs: 'Документация →',
+        st3_num: '03 · ЭКСПОРТ', s3_t: 'Чистый TS, Go, Python, Rust, Java или PHP', s3_d: 'Автосборка при сохранении с флагом --target ts|go|py|rust|java|php:', s3_docs: 'Документация →',
 
         rm_kicker: 'ДОРОЖНАЯ КАРТА И РЕЛИЗЫ', rm_title: 'Где Ruta сегодня и что выйдет дальше',
         rm_sub: 'Открытая разработка на GitHub под лицензией MIT.',
         rm_prog_lbl: 'Прогресс до v1.0 GA',
-        rm_b1: 'ГОТОВО · v0.3–v1.0', rm_c1_t: 'Ядро, Privacy Shield и MCP',
-        rm_c1_l: '<li>Универсальный <code>ruta map</code> для Py/TS/JS/PHP/Java/Go (до -94%)</li><li>Компактный MCP-сервер для Cursor и Claude</li><li>Компиляторы в TypeScript и Go + защита OWASP (10/10)</li><li>Безопасный <code>crud</code> (-90%), GBNF-грамматика и LSP</li>',
+        rm_b1: 'ГОТОВО · v0.3–v1.0', rm_c1_t: 'Ядро, Privacy Shield и 6 языков',
+        rm_c1_l: '<li>Универсальный <code>ruta map</code> для Py/TS/JS/PHP/Java/Go (до -94%)</li><li>Локальный Privacy Shield (.zip, Excel, Word, ПДн и секреты)</li><li>6 компиляторов: <strong>TS, Go, Python, Rust, Java и PHP</strong> + OWASP (10/10)</li><li>Компактный MCP, безопасный <code>crud</code> (-90%), GBNF и LSP</li>',
         rm_b2: 'ДАЛЬШЕ · v1.0 GA', rm_c2_t: 'Продакшен и верификация',
         rm_c2_l: '<li>Формальный верификатор контрактов <code>require</code> / <code>ensure</code></li><li>Полная диагностика LSP во всех редакторах</li><li>Автогенерация отчётов соответствия OWASP / SOC2</li><li>Граф зависимостей между файлами и модулями</li>',
-        rm_b3: 'ROADMAP ЯЗЫКОВ', rm_c3_t: 'Новые таргеты экспорта',
-        rm_c3_l: '<li><strong>Python (FastAPI)</strong> — чистый типизированный бэкенд</li><li><strong>Rust</strong> — высоконагруженные безопасные сервисы</li><li><strong>Java / Kotlin</strong> — корпоративный JVM-таргет</li><li><strong>WebAssembly (WASI)</strong> — запуск на edge-платформах</li>',
-        ver_9: 'Privacy Shield (.zip / Excel / Word / ПДн)', ver_8: 'Универсальный ruta map (-94%)', ver_7: 'Компактный MCP и crud (-90%)', ver_6: 'import, контракты и LSP', ver_5: 'Таргет Go и GBNF', ver_4: 'MCP, watch и адаптеры',
+        rm_b3: 'СЛЕДУЮЩИЕ ТАРГЕТЫ', rm_c3_t: 'Полиглот-компилятор',
+        rm_c3_l: '<li><strong>Уже работает:</strong> TypeScript, Go, Python (FastAPI), Rust, Java 17+, PHP 8</li><li><strong>Kotlin и C# (.NET)</strong> — корпоративные бэкенд-таргеты</li><li><strong>WebAssembly (WASI)</strong> — запуск на edge-платформах</li><li><strong>Нативные плагины IDE</strong> для VS Code, Cursor и JetBrains</li>',
+        ver_9: 'Privacy Shield + 6 языков экспорта', ver_8: 'Универсальный ruta map (-94%)', ver_7: 'Компактный MCP и crud (-90%)', ver_6: 'import, контракты и LSP', ver_5: 'Таргет Go и GBNF', ver_4: 'MCP, watch и адаптеры',
 
         dd_kicker: 'ХОТИТЕ КОПНУТЬ ГЛУБЖЕ?', tools_title: 'Компилятор .ruta, калькулятор, кейс Тетрис и FAQ',
         tools_sub: 'Всё аккуратно свёрнуто, чтобы экран оставался лёгким — раскрывайте в 1 клик.',
         dr_open: 'Открыть ▾',
-        dr1_t: '▸ Живой компилятор .ruta в браузере (TypeScript и Go + защита OWASP)',
-        dr1_s: 'Проверьте блокировку SQL-инъекций, прав доступа и мгновенную компиляцию в TS / Go',
+        dr1_t: '▸ Живой компилятор .ruta в браузере (6 языков + защита OWASP)',
+        dr1_s: 'Проверьте блокировку SQL-инъекций и компиляцию в TS, Go, Python, Rust, Java и PHP',
         dr2_t: '◈ Калькулятор экономии на ИИ (v1.0)',
         dr2_s: 'Посчитайте месячную экономию по числу задач, цене токенов и даунскейлингу моделей',
         dr5_t: '◇ Кейс: Тетрис-арена (Java vs PHP 8 vs Ruta)',
@@ -3346,8 +3351,18 @@ func GetUser(ctx context.Context, rawID string, db UsersReader) (*User, error) {
       document.querySelectorAll('.persona-tab').forEach((b) => b.classList.toggle('active', b.dataset.persona === currentPersona));
     }
 
+    let _exportCompiled = null;
     function renderExportPreview() {
-      document.getElementById('exportPreview').textContent = EXPORT_SNIPPETS[currentExport];
+      if (!_exportCompiled) _exportCompiled = compile(COMPILER_PRESETS.safe_api);
+      const map = {
+        ts: _exportCompiled.typescript,
+        go: _exportCompiled.go,
+        py: _exportCompiled.python,
+        rust: _exportCompiled.rust,
+        java: _exportCompiled.java,
+        php: _exportCompiled.php,
+      };
+      document.getElementById('exportPreview').textContent = map[currentExport] || EXPORT_SNIPPETS[currentExport] || '';
       document.querySelectorAll('.target-pill').forEach((b) => b.classList.toggle('active', b.dataset.export === currentExport));
     }
 
@@ -3480,15 +3495,34 @@ func GetUser(ctx context.Context, rawID string, db UsersReader) (*User, error) {
       document.getElementById('kpiSavedSub').textContent = lang === 'ru' ? `Экономия ${fmtUsd(saved)}/мес` : `Saves ${fmtUsd(saved)}/mo`;
     }
 
+    const TARGET_META = {
+      ts: { field: 'typescript', tokensKey: 'typescriptTokens', label: 'TS' },
+      go: { field: 'go', tokensKey: 'goTokens', label: 'Go' },
+      py: { field: 'python', tokensKey: 'pythonTokens', label: 'Py' },
+      rust: { field: 'rust', tokensKey: 'rustTokens', label: 'Rust' },
+      java: { field: 'java', tokensKey: 'javaTokens', label: 'Java' },
+      php: { field: 'php', tokensKey: 'phpTokens', label: 'PHP' },
+    };
+
+    function updateTargetTokenBadge() {
+      if (!lastResult) return;
+      if (!lastResult.ok) { tsTokenBadge.textContent = 'blocked'; return; }
+      const meta = TARGET_META[currentTab] || TARGET_META.ts;
+      const tTok = lastResult.metrics[meta.tokensKey] || lastResult.metrics.typescriptTokens;
+      const elTok = lastResult.metrics.elangueTokens;
+      const pct = tTok > 0 ? Math.max(0, Math.round((1 - elTok / tTok) * 100)) : 0;
+      tsTokenBadge.textContent = `${tTok} ${meta.label} (-${pct}%)`;
+    }
+
     function renderOutput() {
       if (!lastResult) return;
+      updateTargetTokenBadge();
       const renderDiags = () => `<div class="diag-list">${lastResult.diagnostics.map((d) => `
  <div class="diag-item">
  <div class="diag-code">✖ [${esc(d.code)}] line ${d.line}:${d.col}</div>
  <div>${esc(d.message)}</div>
  <div class="diag-fix">→ Fix: ${esc(d.fix)}</div>
  </div>`).join('')}</div>`;
-      if (currentTab === 'go') { outputContainer.innerHTML = lastResult.ok ? `<pre id="output">${esc(lastResult.go)}</pre>` : renderDiags(); return; }
       if (currentTab === 'json') { outputContainer.innerHTML = `<pre id="output">${esc(JSON.stringify(lastResult, null, 2))}</pre>`; return; }
       if (currentTab === 'audit') {
         if (!lastResult.ok) { outputContainer.innerHTML = renderDiags(); return; }
@@ -3497,13 +3531,14 @@ func GetUser(ctx context.Context, rawID string, db UsersReader) (*User, error) {
         outputContainer.innerHTML = `<pre id="output" style="color:#6ee7b7;">${esc(`✔ OWASP AUDIT PASSED\n\nFunctions: ${r.functionsChecked} · Routes: ${r.routesChecked} · Contracts: ${r.contractsChecked}\nTaint sources: ${r.taintSources} · Sanitizers: ${r.sanitizersUsed}\n\nCapabilities:\n${caps}`)}</pre>`;
         return;
       }
-      outputContainer.innerHTML = lastResult.ok ? `<pre id="output">${esc(lastResult.typescript)}</pre>` : renderDiags();
+      const meta = TARGET_META[currentTab] || TARGET_META.ts;
+      outputContainer.innerHTML = lastResult.ok ? `<pre id="output">${esc(lastResult[meta.field] || '')}</pre>` : renderDiags();
     }
 
     function runCompile() {
       lastResult = compile(editor.value);
       elTokenBadge.textContent = `${lastResult.metrics.elangueTokens} tokens`;
-      tsTokenBadge.textContent = lastResult.ok ? `${lastResult.metrics.typescriptTokens} TS (-${lastResult.metrics.tokenReductionPct}%)` : 'blocked';
+      updateTargetTokenBadge();
       statusPill.className = lastResult.ok ? 'status-pill status-ok' : 'status-pill status-err';
       statusPill.textContent = lastResult.ok
         ? (lang === 'ru' ? '✔ Скомпилировано' : '✔ Compiled safely')

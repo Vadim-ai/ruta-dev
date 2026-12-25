@@ -16,7 +16,7 @@ const targetArg = args[1];
 const isJson = args.includes('--json');
 
 if (!cmd || cmd === '--help' || cmd === '-h') {
-  console.log(`Ruta v0.9 — AI-Native Secure Language, Code Cleaner & Privacy Shield
+  console.log(`Ruta v1.0 — AI-Native Language (6 Targets), Code Cleaner & Privacy Shield
 
 Usage:
   ruta shield <file> [--restore] [--style code|brackets] [--terms a,b] [--out f]
@@ -30,7 +30,8 @@ Usage:
   ruta grammar                                       Print official GBNF grammar for constrained LLM decoding
   ruta test <file.ruta>                              Run inline test blocks in a .ruta file
   ruta check <file.ruta> [--json]                    Run multi-file OWASP, Taint, Capability & Contract check
-  ruta compile <file.ruta> [--target ts|go] [--out]  Compile multi-file .ruta project to TypeScript or Go
+  ruta compile <file.ruta> [--target ts|go|py|rust|java|php] [--out]
+                                                     Compile .ruta to TypeScript, Go, Python, Rust, Java, or PHP
   ruta metrics <file.ruta>                           Show token savings & 10x+ cost economics
 `);
   process.exit(0);
@@ -235,7 +236,7 @@ Always write backend handlers in .ruta files using Ruta v0.3:
     }
 
     const outIdx = args.indexOf('--out');
-    const codeOut = target === 'go' ? result.go : result.typescript;
+    const codeOut = result.output || result.typescript;
     if (outIdx !== -1 && args[outIdx + 1]) {
       writeFileSync(resolve(args[outIdx + 1]), codeOut, 'utf8');
       console.log(`✔ Compiled (${target}) to ${args[outIdx + 1]}`);

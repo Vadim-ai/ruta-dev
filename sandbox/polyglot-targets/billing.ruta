@@ -1,0 +1,22 @@
+# Ruta v1.0 Polyglot Sandbox — 1 source file compiles to TS, Go, Python, Rust, Java & PHP
+type Plan = "free" | "pro" | "team"
+type Invoice = { id: Uuid, amount: float, plan: Plan }
+type BillingErr = NotFound | InvalidUuid | Forbidden | DbError
+
+fn get_invoice(raw_id: Untrusted<str>) -> Result<Invoice, BillingErr>
+  uses db.read<Invoices>
+  limit time=500ms, mem=16mb
+:
+  id = parse.uuid(raw_id)?
+  row = db.one("SELECT id, amount, plan FROM invoices WHERE id = $1", id)?
+  return row ?? err(NotFound)
+
+fn calc_discount(plan: Plan, amount: float) -> Result<float, BillingErr>
+  require amount > 0
+:
+  match plan:
+    "team" => return ok(amount * 0.8)
+    "pro" => return ok(amount * 0.9)
+    _ => return ok(amount)
+
+route GET "/api/invoices/:id" -> get_invoice

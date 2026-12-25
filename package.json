@@ -1,7 +1,7 @@
 {
   "name": "ruta-dev",
   "version": "1.0.0",
-  "description": "Ruta — The first AI-native, secure-by-construction backend programming language that compiles to TypeScript.",
+  "description": "Ruta v1.0 — AI-native programming language (compiles to TS, Go, Python, Rust, Java & PHP), Code Cleaner (-94% tokens), MCP & 100% local Privacy Shield.",
   "type": "module",
   "author": "Vadim <vadim.phobia@gmail.com>",
   "homepage": "https://ruta-dev.space",

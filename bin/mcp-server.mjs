@@ -21,12 +21,12 @@ const TOOLS = [
   },
   {
     name: 'ruta_compile',
-    description: 'Compile verified Ruta (.ruta) source code into strict TypeScript or Go. Returns minified JSON.',
+    description: 'Compile verified Ruta (.ruta) source code into strict TypeScript, Go, Python, Rust, Java, or PHP. Returns minified JSON.',
     inputSchema: {
       type: 'object',
       properties: {
         code: { type: 'string', description: 'Ruta source code' },
-        target: { type: 'string', enum: ['ts', 'go'], description: 'Target: ts (default) or go' },
+        target: { type: 'string', enum: ['ts', 'go', 'py', 'rust', 'java', 'php'], description: 'Target: ts (default), go, py, rust, java, or php' },
       },
       required: ['code'],
     },
